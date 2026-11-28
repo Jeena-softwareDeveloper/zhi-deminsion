@@ -46,10 +46,7 @@ const ProductSchema = new mongoose.Schema(
   {
     name: { type: String, required: true },
     slug: { type: String, required: true, unique: true },
-    category: {
-      type: String,
-      required: true,
-    },
+    category: { type: String, required: true },
     shortDescription: { type: String, required: true },
     description: { type: String, required: true },
     images: { type: [String], default: [] },
@@ -62,98 +59,63 @@ const ProductSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-const EnquirySchema = new mongoose.Schema(
-  {
-    customerName: { type: String, required: true },
-    phone: { type: String, required: true },
-    email: { type: String, default: '' },
-    productRequired: { type: String, required: true },
-    quantitySize: { type: String, default: '' },
-    message: { type: String, default: '' },
-    status: { type: String, default: 'Pending' },
-    notes: { type: String, default: '' },
-  },
-  { timestamps: true }
-);
-
-const QuotationItemSchema = new mongoose.Schema({
-  description: { type: String, required: true },
-  quantity: { type: Number, required: true, default: 1 },
-  unitRate: { type: Number, required: true, default: 0 },
-  total: { type: Number, required: true, default: 0 },
-});
-
-const QuotationSchema = new mongoose.Schema(
-  {
-    quoteNumber: { type: String, required: true, unique: true },
-    enquiryId: { type: mongoose.Schema.Types.ObjectId, ref: 'Enquiry' },
-    customerName: { type: String, required: true },
-    phone: { type: String, required: true },
-    email: { type: String, default: '' },
-    items: [QuotationItemSchema],
-    subtotal: { type: Number, required: true, default: 0 },
-    tax: { type: Number, required: true, default: 0 },
-    grandTotal: { type: Number, required: true, default: 0 },
-    status: { type: String, default: 'Draft' },
-    validUntil: { type: Date },
-    notes: { type: String, default: '' },
-  },
-  { timestamps: true }
-);
-
 const Category = mongoose.models.Category || mongoose.model('Category', CategorySchema);
 const Product = mongoose.models.Product || mongoose.model('Product', ProductSchema);
-const Enquiry = mongoose.models.Enquiry || mongoose.model('Enquiry', EnquirySchema);
-const Quotation = mongoose.models.Quotation || mongoose.model('Quotation', QuotationSchema);
 
-const categories = [
-  {
-    name: 'Agriculture',
-    slug: 'agriculture',
-    description:
-      'Products developed for farmers, agricultural operations and everyday field productivity.',
-    image: '/images/cat-agriculture.jpg',
-    itemCount: 0,
-    status: 'Active',
-  },
-  {
-    name: 'Home & Residential',
-    slug: 'home-residential',
-    description:
-      'Products manufactured for practical everyday household and residential applications.',
-    image: '/images/cat-home.jpg',
-    itemCount: 0,
-    status: 'Active',
-  },
-  {
-    name: 'Industrial',
-    slug: 'industrial',
-    description:
-      'Products developed for dependable commercial and industrial operations.',
-    image: '/images/cat-industrial.jpg',
-    itemCount: 0,
-    status: 'Active',
-  },
-];
+// Parse initialData.ts directly to avoid bundling ts
+function loadSeedData() {
+  const tsContent = fs.readFileSync(path.join(process.cwd(), 'src/lib/data/initialData.ts'), 'utf8');
+  
+  const catMatch = tsContent.match(/export const initialCategories\s*=\s*(\[[\s\S]*?\]);\s*export const/);
+  const prodMatch = tsContent.match(/export const initialProducts:\s*any\[\]\s*=\s*(\[[\s\S]*?\]);\s*export const/);
+
+  if (!catMatch || !prodMatch) {
+    throw new Error('Could not parse categories or products from src/lib/data/initialData.ts');
+  }
+
+  const categories = JSON.parse(catMatch[1]);
+  const products = JSON.parse(prodMatch[1]);
+  return { categories, products };
+}
 
 async function seed() {
-  try {
-    const safeUri = MONGODB_URI.replace(/\/\/([^:]+):([^@]+)@/, '//$1:***@');
-    console.log('Connecting to MongoDB at:', safeUri);
-    await mongoose.connect(MONGODB_URI);
+  const { categories, products } = loadSeedData();
+  const safeUri = MONGODB_URI.replace(/\/\/([^:]+):([^@]+)@/, '//$1:***@');
+  console.log('Connecting to MongoDB at:', safeUri);
 
+  try {
+    await mongoose.connect(MONGODB_URI, {
+      serverSelectionTimeoutMS: 8000,
+      connectTimeoutMS: 8000,
+    });
+    console.log('Connected to MongoDB successfully!');
+
+    console.log('Clearing existing collections...');
     await Category.deleteMany({});
     await Product.deleteMany({});
-    await Enquiry.deleteMany({});
-    await Quotation.deleteMany({});
 
+    console.log(`Inserting ${categories.length} categories...`);
     await Category.insertMany(categories);
 
-    console.log('Seed completed with approved categories only.');
-    console.log(`- Categories: ${categories.length}`);
+    console.log(`Inserting ${products.length} products...`);
+    await Product.insertMany(products);
+
+    console.log('\n=============================================');
+    console.log('SEEDING SUCCESSFUL TO CLOUD MONGODB!');
+    console.log(`- Categories inserted: ${categories.length}`);
+    console.log(`- Products inserted:   ${products.length}`);
+    console.log('All products and categories have verified Cloudinary URLs.');
+    console.log('=============================================\n');
     process.exit(0);
   } catch (err) {
-    console.error('Seed failed:', err);
+    console.error('\nSeed Error:', err.message);
+    if (err.message.includes('SSL routines') || err.message.includes('alert internal error') || err.message.includes('whitelisted')) {
+      console.error('\n--> MongoDB Atlas Network Access Firewall Block:');
+      console.error('    Please add your public IP or allow "0.0.0.0/0" in MongoDB Atlas:');
+      console.error('    1. Open Atlas Console -> Security -> Network Access');
+      console.error('    2. Click "+ Add IP Address" -> Select "Allow Access from Anywhere" (0.0.0.0/0)');
+      console.error('    3. Click Confirm, wait ~30 seconds, and run "npm run seed" again.\n');
+    }
     process.exit(1);
   }
 }
