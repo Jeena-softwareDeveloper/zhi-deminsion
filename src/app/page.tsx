@@ -51,6 +51,22 @@ function getCategoryCardMeta(name: string) {
       shortTitle: ['Home', 'Products'],
     };
   }
+  if (lower.includes('kitchen') || lower.includes('food')) {
+    return {
+      Icon: Layers,
+      circleBg: 'bg-[#0284C7]',
+      fallbackImage: '/images/steel-framework.jpg',
+      shortTitle: ['Commercial', 'Kitchen'],
+    };
+  }
+  if (lower.includes('handling') || lower.includes('storage')) {
+    return {
+      Icon: Truck,
+      circleBg: 'bg-[#D97706]',
+      fallbackImage: '/images/hero-workshop.jpg',
+      shortTitle: ['Material', 'Handling'],
+    };
+  }
   if (lower.includes('indus') || lower.includes('commer')) {
     return {
       Icon: Building2,
