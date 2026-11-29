@@ -122,11 +122,26 @@ export function getProductWhatsAppUrl(
   quantity?: string
 ): string {
   const details = [
-    `Hello ZHI DIMENSION, I am interested in bulk orders for *${productName}*`,
+    `Hello ZHI DIMENSION, I am interested in a Bulk Order for *${productName}*`,
     category ? ` (${category})` : '',
     '. Please share bulk order details',
     quantity ? ` for quantity: ${quantity}` : '',
     '.',
+  ].join('');
+  return getWhatsAppUrl(details);
+}
+
+/**
+ * Build a product-specific WhatsApp individual unit order URL.
+ */
+export function getIndividualOrderWhatsAppUrl(
+  productName: string,
+  category?: string
+): string {
+  const details = [
+    `Hello ZHI DIMENSION, I would like to place an Individual Order (1 unit) for *${productName}*`,
+    category ? ` (${category})` : '',
+    '. Please share product availability and order details.',
   ].join('');
   return getWhatsAppUrl(details);
 }
