@@ -14,17 +14,24 @@ import {
   Instagram,
   Linkedin,
   Youtube,
+  Menu,
+  X,
 } from 'lucide-react';
 import { BRAND_INFO, DEFAULT_NAV_CATEGORIES, fetchActiveNavCategories, getWhatsAppUrl } from '@/lib/brand';
 
 export function Navbar() {
   const pathname = usePathname();
   const [productsMenuOpen, setProductsMenuOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [navCategories, setNavCategories] = useState(DEFAULT_NAV_CATEGORIES);
 
   useEffect(() => {
     fetchActiveNavCategories().then(setNavCategories);
   }, []);
+
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [pathname]);
 
   const isHome = pathname === '/';
   const isAbout = pathname.startsWith('/about');
@@ -196,7 +203,7 @@ export function Navbar() {
           </Link>
         </nav>
 
-        {/* Right Primary WhatsApp CTA */}
+        {/* Right Primary WhatsApp CTA (Desktop) */}
         <div className="hidden lg:flex items-center shrink-0">
           <a
             href={getWhatsAppUrl()}
@@ -208,7 +215,59 @@ export function Navbar() {
             <span>Enquire for Bulk Orders</span>
           </a>
         </div>
+
+        {/* Mobile Right-Side Menu Icon Button */}
+        <button
+          type="button"
+          onClick={() => setMobileMenuOpen((prev) => !prev)}
+          aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={mobileMenuOpen}
+          className="lg:hidden p-2.5 rounded-lg text-[#0B1E46] hover:bg-slate-100 border border-slate-200 transition-colors cursor-pointer shrink-0"
+        >
+          {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+        </button>
       </div>
+
+      {/* Mobile Navigation Drawer */}
+      {mobileMenuOpen && (
+        <div className="lg:hidden border-t border-slate-200 bg-white shadow-lg animate-fadeIn">
+          <nav className="max-w-[1520px] mx-auto px-4 py-4 space-y-1">
+            {[
+              { label: 'Home', href: '/', active: isHome },
+              { label: 'About Us', href: '/about', active: isAbout },
+              { label: 'Our Products', href: '/products', active: isProducts },
+              { label: 'Industries', href: '/products?category=Industrial', active: false },
+              { label: 'Contact Us', href: '/contact', active: isContact },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className={`block px-3.5 py-2.5 rounded-lg text-sm font-semibold transition-colors ${
+                  item.active
+                    ? 'bg-[#EFF6FF] text-[#0052CC]'
+                    : 'text-slate-700 hover:bg-slate-50 hover:text-[#0052CC]'
+                }`}
+              >
+                {item.label}
+              </Link>
+            ))}
+
+            <div className="pt-3 mt-2 border-t border-slate-100">
+              <a
+                href={getWhatsAppUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-full py-3 px-4 bg-[#157B3F] hover:bg-[#116433] text-white text-sm font-bold rounded-lg transition-colors inline-flex items-center justify-center gap-2 shadow-sm"
+              >
+                <MessageSquare className="w-4 h-4 fill-current shrink-0" />
+                <span>Enquire for Bulk Orders</span>
+              </a>
+            </div>
+          </nav>
+        </div>
+      )}
     </header>
   );
 }
