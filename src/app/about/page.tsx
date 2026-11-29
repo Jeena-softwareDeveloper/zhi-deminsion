@@ -18,12 +18,12 @@ import { BRAND_INFO, getWhatsAppUrl } from '@/lib/brand';
 export const metadata: Metadata = {
   title: 'About ZHI DIMENSION | Independent Product Manufacturing & Bulk Supply in India',
   description:
-    'Learn about ZHI DIMENSION, an independent product manufacturing brand in Erode, Tamil Nadu, India. We design and manufacture practical products for agriculture, home & residential, and industrial bulk orders.',
+    'Learn about ZHI DIMENSION, an independent product manufacturing brand at 76, Sathy-Athani Main Road, Vaniputhur 638506, Tamil Nadu. We design and manufacture practical products for agriculture, home & residential, and industrial bulk orders.',
   keywords: [
     'ZHI DIMENSION',
     'about ZHI DIMENSION',
     'independent product manufacturing brand India',
-    'product manufacturing company Erode Tamil Nadu',
+    'product manufacturing company Vaniputhur Erode Tamil Nadu',
     'agriculture product manufacturer India',
     'home and residential utility products manufacturer',
     'industrial product manufacturing India',
@@ -103,7 +103,7 @@ const ABOUT_FAQS = [
   },
   {
     q: 'Where is ZHI DIMENSION located?',
-    a: 'ZHI DIMENSION operates from Erode, Tamil Nadu, India, supporting bulk product enquiries and commercial buyers across the region and nationwide.',
+    a: 'ZHI DIMENSION operates from 76, Sathy-Athani Main Road, Vaniputhur 638506, Tamil Nadu, supporting bulk product enquiries and commercial buyers across the region and nationwide.',
   },
 ];
 

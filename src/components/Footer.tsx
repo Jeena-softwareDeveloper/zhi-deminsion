@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { ZhiLogo } from './ZhiLogo';
-import { Phone, Mail, Clock, ChevronRight, MessageSquare } from 'lucide-react';
+import { Phone, Mail, Clock, ChevronRight, MessageSquare, MapPin } from 'lucide-react';
 import { BRAND_INFO, DEFAULT_NAV_CATEGORIES, fetchActiveNavCategories, getWhatsAppUrl } from '@/lib/brand';
 
 export function Footer() {
@@ -101,8 +101,22 @@ export function Footer() {
             </h4>
             <div className="space-y-3 text-sm text-slate-200">
               <div className="flex items-start space-x-3">
+                <MapPin className="w-4 h-4 text-blue-300 shrink-0 mt-0.5" />
+                <div>
+                  <div>{BRAND_INFO.addressLine1},</div>
+                  <div>{BRAND_INFO.addressLine2}</div>
+                </div>
+              </div>
+              <div className="flex items-start space-x-3">
                 <Phone className="w-4 h-4 text-blue-300 shrink-0 mt-0.5" />
-                <span>{BRAND_INFO.phoneDisplay} ({BRAND_INFO.location})</span>
+                <div className="flex flex-col space-y-0.5">
+                  <a href={`tel:${BRAND_INFO.whatsappNumber}`} className="hover:text-white transition-colors">
+                    {BRAND_INFO.phoneDisplay} (WhatsApp)
+                  </a>
+                  <a href={`tel:${BRAND_INFO.secondaryPhoneNumber}`} className="hover:text-white transition-colors">
+                    {BRAND_INFO.secondaryPhoneDisplay}
+                  </a>
+                </div>
               </div>
               <div className="flex items-center space-x-3">
                 <Mail className="w-4 h-4 text-blue-300 shrink-0" />

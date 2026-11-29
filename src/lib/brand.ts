@@ -3,11 +3,15 @@ export const BRAND_INFO = {
   tagline: 'Built with Purpose. Made for Progress.',
   subtitle: 'Innovative Products for Agriculture, Homes & Industries.',
   positioning: 'An Independent Product Manufacturing Brand',
-  whatsappNumber: '919876543210',
-  phoneDisplay: '+91 98765 43210',
+  whatsappNumber: '919344335271',
+  phoneDisplay: '+91 93443 35271',
+  secondaryPhoneNumber: '916379923363',
+  secondaryPhoneDisplay: '+91 63799 23363',
   email: 'sales@zhidimension.com',
   hours: 'Mon - Sat: 9:00 AM - 6:00 PM',
-  location: 'Erode, Tamil Nadu, India',
+  addressLine1: '76, Sathy-Athani Main Road',
+  addressLine2: 'Vaniputhur 638506',
+  location: '76, Sathy-Athani Main Road, Vaniputhur 638506',
 } as const;
 
 export const APPROVED_CATEGORIES = [

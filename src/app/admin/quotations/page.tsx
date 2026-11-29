@@ -293,7 +293,7 @@ function AdminQuotationsContent() {
                 <input
                   type="text"
                   required
-                  placeholder="+91 98765 43210"
+                  placeholder="+91 93443 35271"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-blue-600 font-mono"
@@ -440,9 +440,9 @@ function AdminQuotationsContent() {
               <div>
                 <ZhiLogo variant="light" />
                 <p className="text-xs text-slate-500 mt-2">
-                  Plot 42-A, Heavy Industrial Growth Center, Phase II, Chennai, India
+                  76, Sathy-Athani Main Road, Vaniputhur 638506
                 </p>
-                <p className="text-xs text-slate-500">sales@zhidimension.com | +91 98765 43210</p>
+                <p className="text-xs text-slate-500">sales@zhidimension.com | +91 93443 35271 | +91 63799 23363</p>
               </div>
               <div className="text-right">
                 <span className="text-xs font-mono font-bold bg-blue-100 text-blue-800 px-2 py-1 rounded">

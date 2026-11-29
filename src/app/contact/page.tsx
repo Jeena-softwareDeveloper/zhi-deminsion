@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Phone, Mail, Clock, MessageSquare, CheckCircle, Loader2 } from 'lucide-react';
+import { Phone, Mail, Clock, MessageSquare, CheckCircle, Loader2, MapPin } from 'lucide-react';
 import { BRAND_INFO, getWhatsAppUrl } from '@/lib/brand';
 
 export default function ContactPage() {
@@ -59,12 +59,26 @@ export default function ContactPage() {
           {/* Contact Information & Primary WhatsApp CTA */}
           <div className="lg:col-span-5 space-y-5">
             <div className="bg-[#0B1320] text-white p-5 sm:p-7 rounded-2xl space-y-5 border border-slate-800">
-              <h2 className="text-lg sm:text-xl font-bold">{BRAND_INFO.name} — {BRAND_INFO.location}</h2>
+              <h2 className="text-lg sm:text-xl font-bold">{BRAND_INFO.name}</h2>
 
               <div className="space-y-4 text-sm text-slate-300">
-                <div className="flex items-center space-x-3">
-                  <Phone className="w-4 h-4 text-[#0052CC] shrink-0" />
-                  <span>{BRAND_INFO.phoneDisplay}</span>
+                <div className="flex items-start space-x-3">
+                  <MapPin className="w-4 h-4 text-[#0052CC] shrink-0 mt-0.5" />
+                  <div>
+                    <div>{BRAND_INFO.addressLine1},</div>
+                    <div>{BRAND_INFO.addressLine2}</div>
+                  </div>
+                </div>
+                <div className="flex items-start space-x-3">
+                  <Phone className="w-4 h-4 text-[#0052CC] shrink-0 mt-0.5" />
+                  <div className="flex flex-col space-y-1">
+                    <a href={`tel:${BRAND_INFO.whatsappNumber}`} className="hover:text-white transition-colors">
+                      {BRAND_INFO.phoneDisplay} (WhatsApp)
+                    </a>
+                    <a href={`tel:${BRAND_INFO.secondaryPhoneNumber}`} className="hover:text-white transition-colors">
+                      {BRAND_INFO.secondaryPhoneDisplay}
+                    </a>
+                  </div>
                 </div>
                 <div className="flex items-center space-x-3">
                   <Mail className="w-4 h-4 text-[#0052CC] shrink-0" />

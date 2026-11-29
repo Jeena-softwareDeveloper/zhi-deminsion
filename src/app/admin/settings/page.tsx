@@ -14,10 +14,10 @@ export default function AdminSettingsPage() {
   const [settings, setSettings] = useState({
     companyName: 'ZHI DIMENSION',
     tagline: 'Engineering Strength. Building Possibilities.',
-    phone: '+91 98765 43210',
-    whatsappNumber: '919876543210',
+    phone: '+91 93443 35271 / +91 63799 23363',
+    whatsappNumber: '919344335271',
     email: 'sales@zhidimension.com',
-    address: 'Plot 42-A, Heavy Industrial Growth Center, Phase II, Chennai, India',
+    address: '76, Sathy-Athani Main Road, Vaniputhur 638506',
     currency: 'INR (₹)',
     gstRate: '18%',
     mongoUri: 'mongodb://127.0.0.1:27017/zhi_dimension',
