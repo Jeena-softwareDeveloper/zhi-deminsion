@@ -168,33 +168,6 @@ export default function HomePage() {
                   <span>Enquire on WhatsApp</span>
                 </a>
               </div>
-
-              {/* Bottom 3 Trust Highlights */}
-              <div className="pt-1.5 sm:pt-3 flex flex-wrap items-center gap-y-2 gap-x-4 sm:gap-0">
-                <div className="flex items-center gap-1.5 sm:gap-2.5 sm:pr-5 sm:mr-5 sm:border-r sm:border-slate-300/80">
-                  <ShieldCheck className="w-4 h-4 sm:w-6 sm:h-6 text-[#0052CC] shrink-0 stroke-[1.8]" />
-                  <div className="text-[10px] sm:text-xs font-bold text-[#0F172A] leading-tight">
-                    <div>Quality</div>
-                    <div>Manufacturing</div>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-1.5 sm:gap-2.5 sm:pr-5 sm:mr-5 sm:border-r sm:border-slate-300/80">
-                  <CheckCircle2 className="w-4 h-4 sm:w-6 sm:h-6 text-[#0052CC] shrink-0 stroke-[1.8]" />
-                  <div className="text-[10px] sm:text-xs font-bold text-[#0F172A] leading-tight">
-                    <div>Long-Lasting</div>
-                    <div>Performance</div>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-1.5 sm:gap-2.5">
-                  <Truck className="w-4 h-4 sm:w-6 sm:h-6 text-[#0052CC] shrink-0 stroke-[1.8]" />
-                  <div className="text-[10px] sm:text-xs font-bold text-[#0F172A] leading-tight">
-                    <div>Bulk Orders</div>
-                    <div>Welcome</div>
-                  </div>
-                </div>
-              </div>
             </div>
           </div>
         </div>
