@@ -3,7 +3,8 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { ZhiLogo } from './ZhiLogo';
-import { Phone, Mail, Clock, ChevronRight, MessageSquare, MapPin } from 'lucide-react';
+import { Phone, Mail, Clock, ChevronRight, MapPin } from 'lucide-react';
+import { WhatsAppIcon } from './WhatsAppIcon';
 import { BRAND_INFO, DEFAULT_NAV_CATEGORIES, fetchActiveNavCategories, getWhatsAppUrl } from '@/lib/brand';
 
 export function Footer() {
@@ -87,7 +88,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="text-emerald-400 hover:text-emerald-300 font-bold transition-colors inline-flex items-center gap-1.5"
                 >
-                  <MessageSquare className="w-3.5 h-3.5" />
+                  <WhatsAppIcon className="w-3.5 h-3.5" />
                   <span>Enquire for Bulk Orders</span>
                 </a>
               </li>
@@ -133,7 +134,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white text-xs font-bold transition-colors shadow-sm"
                 >
-                  <MessageSquare className="w-3.5 h-3.5 fill-current" />
+                  <WhatsAppIcon className="w-3.5 h-3.5" />
                   <span>Chat on WhatsApp</span>
                 </a>
               </div>

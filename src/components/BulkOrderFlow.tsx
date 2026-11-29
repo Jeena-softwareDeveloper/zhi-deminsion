@@ -5,13 +5,13 @@ import {
   Compass,
   Layers,
   Package,
-  MessageSquare,
   PhoneCall,
   CheckCircle2,
   ChevronRight,
   ChevronDown,
   Rocket,
 } from 'lucide-react';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 const FLOW_STEPS = [
   {
@@ -36,7 +36,7 @@ const FLOW_STEPS = [
     step: '04',
     title: 'Enquire via WhatsApp',
     desc: 'Message our sales desk directly with one click.',
-    Icon: MessageSquare,
+    Icon: WhatsAppIcon,
   },
   {
     step: '05',

@@ -5,8 +5,6 @@ import Link from 'next/link';
 import Image from 'next/image';
 import {
   ArrowRight,
-  MessageSquare,
-  MessageCircle,
   ShieldCheck,
   CheckCircle2,
   Truck,
@@ -21,6 +19,7 @@ import {
   Award,
   Users,
 } from 'lucide-react';
+import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 import { QuoteModal } from '@/components/QuoteModal';
 import { ProductCard, ProductCardData } from '@/components/ProductCard';
 import { BulkOrderFlow } from '@/components/BulkOrderFlow';
@@ -155,7 +154,7 @@ export default function HomePage() {
                   rel="noopener noreferrer"
                   className="w-full sm:w-auto px-6 py-3 bg-white hover:bg-slate-50 text-[#0B1E46] border border-slate-300/90 text-sm font-bold rounded-lg shadow-xs transition-colors inline-flex items-center justify-center gap-2"
                 >
-                  <MessageCircle className="w-4 h-4 text-[#16A34A] shrink-0" />
+                  <WhatsAppIcon className="w-4 h-4 text-[#16A34A] shrink-0" />
                   <span>Enquire on WhatsApp</span>
                 </a>
               </div>
@@ -375,7 +374,7 @@ export default function HomePage() {
                   rel="noopener noreferrer"
                   className="w-full sm:w-auto justify-center px-5 py-2.5 bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs sm:text-sm font-bold rounded-xl inline-flex items-center gap-2 transition-colors"
                 >
-                  <MessageSquare className="w-4 h-4 fill-current shrink-0" />
+                  <WhatsAppIcon className="w-4 h-4 shrink-0" />
                   <span>Request Catalogue on WhatsApp</span>
                 </a>
                 <button

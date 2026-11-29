@@ -5,12 +5,12 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import {
-  MessageCircle,
   Loader2,
   FileText,
   Package,
   ArrowRight,
 } from 'lucide-react';
+import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 import { initialProducts } from '@/lib/data/initialData';
 import { getProductWhatsAppUrl } from '@/lib/brand';
 
@@ -158,7 +158,7 @@ export default function ProductDetailPage() {
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto sm:min-w-[260px] py-3.5 px-7 rounded-xl bg-[#0052CC] hover:bg-[#003D99] text-white text-sm sm:text-base font-bold shadow-md shadow-blue-700/20 transition-all inline-flex items-center justify-center gap-2.5 group"
               >
-                <MessageCircle className="w-5 h-5 shrink-0" />
+                <WhatsAppIcon className="w-5 h-5 shrink-0" />
                 <span>Place Bulk Order</span>
                 <ArrowRight className="w-4 h-4 shrink-0 group-hover:translate-x-0.5 transition-transform" />
               </a>

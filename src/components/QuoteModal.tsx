@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import { X, CheckCircle, MessageSquare, Phone, User, Package, Layers, Loader2 } from 'lucide-react';
+import { X, CheckCircle, Phone, User, Package, Layers, Loader2 } from 'lucide-react';
+import { WhatsAppIcon } from './WhatsAppIcon';
 import { getProductWhatsAppUrl, getWhatsAppUrl } from '@/lib/brand';
 
 interface QuoteModalProps {
@@ -114,7 +115,7 @@ export function QuoteModal({ isOpen, onClose, defaultProduct = '' }: QuoteModalP
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center w-full px-5 py-3 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-semibold shadow-sm transition-colors space-x-2"
                 >
-                  <MessageSquare className="w-5 h-5 fill-current" />
+                  <WhatsAppIcon className="w-5 h-5" />
                   <span>Continue on WhatsApp</span>
                 </a>
               </div>
@@ -137,7 +138,7 @@ export function QuoteModal({ isOpen, onClose, defaultProduct = '' }: QuoteModalP
                 rel="noopener noreferrer"
                 className="w-full py-3 px-4 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold rounded-xl transition-colors flex items-center justify-center gap-2 text-sm"
               >
-                <MessageSquare className="w-4 h-4 fill-current" />
+                <WhatsAppIcon className="w-4 h-4" />
                 <span>Instant Bulk Enquiry on WhatsApp</span>
               </a>
 

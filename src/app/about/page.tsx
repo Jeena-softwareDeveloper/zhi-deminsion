@@ -5,7 +5,6 @@ import {
   ShieldCheck,
   Layers,
   Lightbulb,
-  MessageSquare,
   ArrowRight,
   Sprout,
   Home,
@@ -13,6 +12,7 @@ import {
   CheckCircle2,
   Package,
 } from 'lucide-react';
+import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 import { BRAND_INFO, getWhatsAppUrl } from '@/lib/brand';
 
 export const metadata: Metadata = {
@@ -177,7 +177,7 @@ export default function AboutPage() {
               rel="noopener noreferrer"
               className="w-full py-3.5 px-5 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold rounded-xl transition-colors inline-flex items-center justify-center gap-2 text-sm"
             >
-              <MessageSquare className="w-4 h-4 fill-current" />
+              <WhatsAppIcon className="w-4 h-4" />
               <span>Enquire for Bulk Orders on WhatsApp</span>
             </a>
           </div>

@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Phone, Mail, Clock, MessageSquare, CheckCircle, Loader2, MapPin } from 'lucide-react';
+import { Phone, Mail, Clock, CheckCircle, Loader2, MapPin } from 'lucide-react';
+import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 import { BRAND_INFO, getWhatsAppUrl } from '@/lib/brand';
 
 export default function ContactPage() {
@@ -100,7 +101,7 @@ export default function ContactPage() {
                   rel="noopener noreferrer"
                   className="w-full py-3.5 px-4 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold rounded-xl transition-colors flex items-center justify-center gap-2 text-sm"
                 >
-                  <MessageSquare className="w-4 h-4 fill-current" />
+                  <WhatsAppIcon className="w-4 h-4" />
                   <span>Enquire for Bulk Orders on WhatsApp</span>
                 </a>
               </div>
@@ -137,7 +138,7 @@ export default function ContactPage() {
                     rel="noopener noreferrer"
                     className="px-5 py-2.5 bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs font-bold rounded-xl inline-flex items-center gap-2"
                   >
-                    <MessageSquare className="w-4 h-4 fill-current" />
+                    <WhatsAppIcon className="w-4 h-4" />
                     <span>Continue on WhatsApp</span>
                   </a>
                   <button

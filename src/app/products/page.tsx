@@ -4,7 +4,8 @@ import React, { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { QuoteModal } from '@/components/QuoteModal';
 import { ProductCard, ProductCardData } from '@/components/ProductCard';
-import { Search, Loader2, Package, MessageSquare } from 'lucide-react';
+import { Search, Loader2, Package } from 'lucide-react';
+import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 import { initialProducts } from '@/lib/data/initialData';
 import { APPROVED_CATEGORIES, getWhatsAppUrl } from '@/lib/brand';
 
@@ -168,7 +169,7 @@ function ProductsPageContent() {
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto justify-center px-5 py-2.5 bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs sm:text-sm font-bold rounded-xl inline-flex items-center gap-2 transition-colors text-center"
               >
-                <MessageSquare className="w-4 h-4 fill-current shrink-0" />
+                <WhatsAppIcon className="w-4 h-4 shrink-0" />
                 <span>Enquire on WhatsApp</span>
               </a>
               {(activeCategory !== 'All' || searchQuery) && (

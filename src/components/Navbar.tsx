@@ -2,10 +2,10 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { ZhiLogo } from './ZhiLogo';
+import { WhatsAppIcon } from './WhatsAppIcon';
 import {
-  MessageSquare,
   MapPin,
   Phone,
   Clock,
@@ -16,13 +16,17 @@ import {
   Youtube,
   Menu,
   X,
+  Search,
 } from 'lucide-react';
 import { BRAND_INFO, DEFAULT_NAV_CATEGORIES, fetchActiveNavCategories, getWhatsAppUrl } from '@/lib/brand';
 
 export function Navbar() {
   const pathname = usePathname();
+  const router = useRouter();
   const [productsMenuOpen, setProductsMenuOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
+  const [searchTerm, setSearchTerm] = useState('');
   const [navCategories, setNavCategories] = useState(DEFAULT_NAV_CATEGORIES);
 
   useEffect(() => {
@@ -31,7 +35,15 @@ export function Navbar() {
 
   useEffect(() => {
     setMobileMenuOpen(false);
+    setMobileSearchOpen(false);
   }, [pathname]);
+
+  const handleMobileSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const q = searchTerm.trim();
+    setMobileSearchOpen(false);
+    router.push(q ? `/products?search=${encodeURIComponent(q)}` : '/products');
+  };
 
   const isHome = pathname === '/';
   const isAbout = pathname.startsWith('/about');
@@ -40,10 +52,11 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
-      <div className="bg-[#092456] text-slate-100 text-[11px] sm:text-xs border-b border-blue-950/60">
-        <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10 h-9 flex items-center justify-between gap-2 overflow-hidden">
-          <div className="flex items-center gap-1.5 sm:gap-2 font-medium truncate">
-            <MapPin className="w-3.5 h-3.5 text-blue-300 shrink-0" />
+      {/* Top Dark Navy Contact Info Bar */}
+      <div className="bg-[#092456] text-slate-100 text-[10px] sm:text-xs border-b border-blue-950/60">
+        <div className="max-w-[1520px] mx-auto px-3 sm:px-6 lg:px-10 min-h-[34px] py-1.5 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5 font-medium min-w-0">
+            <MapPin className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-blue-300 shrink-0" />
             <span className="truncate">{BRAND_INFO.location}</span>
           </div>
 
@@ -57,9 +70,9 @@ export function Navbar() {
 
             <a
               href={`tel:${BRAND_INFO.whatsappNumber}`}
-              className="inline-flex items-center gap-1.5 hover:text-white transition-colors font-medium whitespace-nowrap"
+              className="inline-flex items-center gap-1 sm:gap-1.5 hover:text-white transition-colors font-medium whitespace-nowrap"
             >
-              <Phone className="w-3.5 h-3.5 text-blue-300 shrink-0" />
+              <Phone className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-blue-300 shrink-0" />
               <span>{BRAND_INFO.phoneDisplay}</span>
             </a>
 
@@ -109,7 +122,7 @@ export function Navbar() {
       </div>
 
       {/* Main White Navigation Bar */}
-      <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10 h-[68px] flex items-center justify-between gap-4 lg:gap-6">
+      <div className="max-w-[1520px] mx-auto px-3 sm:px-6 lg:px-10 h-[66px] sm:h-[68px] flex items-center justify-between gap-3 lg:gap-6">
         <ZhiLogo variant="light" />
 
         {/* Desktop Nav Links */}
@@ -211,22 +224,73 @@ export function Navbar() {
             rel="noopener noreferrer"
             className="px-4 py-2.5 bg-[#157B3F] hover:bg-[#116433] text-white text-[13px] font-bold rounded-lg transition-colors inline-flex items-center gap-2 whitespace-nowrap shadow-sm"
           >
-            <MessageSquare className="w-4 h-4 fill-current shrink-0" />
+            <WhatsAppIcon className="w-4 h-4 shrink-0" />
             <span>Enquire for Bulk Orders</span>
           </a>
         </div>
 
-        {/* Mobile Right-Side Menu Icon Button */}
-        <button
-          type="button"
-          onClick={() => setMobileMenuOpen((prev) => !prev)}
-          aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          aria-expanded={mobileMenuOpen}
-          className="lg:hidden p-2.5 rounded-lg text-[#0B1E46] hover:bg-slate-100 border border-slate-200 transition-colors cursor-pointer shrink-0"
-        >
-          {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-        </button>
+        {/* Mobile Right-Side Search & Menu Icon Buttons */}
+        <div className="lg:hidden flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => {
+              setMobileSearchOpen((prev) => !prev);
+              setMobileMenuOpen(false);
+            }}
+            aria-label="Search products"
+            aria-expanded={mobileSearchOpen}
+            className={`w-10 h-10 rounded-xl border flex items-center justify-center transition-colors cursor-pointer ${
+              mobileSearchOpen
+                ? 'bg-[#EFF6FF] border-[#0052CC] text-[#0052CC]'
+                : 'bg-white border-slate-200 text-[#0B1E46] hover:bg-slate-50'
+            }`}
+          >
+            <Search className="w-4 h-4" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setMobileMenuOpen((prev) => !prev);
+              setMobileSearchOpen(false);
+            }}
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileMenuOpen}
+            className={`w-10 h-10 rounded-xl border flex items-center justify-center transition-colors cursor-pointer ${
+              mobileMenuOpen
+                ? 'bg-[#EFF6FF] border-[#0052CC] text-[#0052CC]'
+                : 'bg-white border-slate-200 text-[#0B1E46] hover:bg-slate-50'
+            }`}
+          >
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
       </div>
+
+      {/* Mobile Inline Search Bar */}
+      {mobileSearchOpen && (
+        <div className="lg:hidden border-t border-slate-200 bg-[#F8FAFC] px-4 py-3 animate-fadeIn">
+          <form onSubmit={handleMobileSearchSubmit} className="flex items-center gap-2">
+            <div className="relative flex-1">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                autoFocus
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                placeholder="Search ZHI DIMENSION products..."
+                className="w-full pl-9 pr-3 py-2 bg-white border border-slate-200 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#0052CC]"
+              />
+            </div>
+            <button
+              type="submit"
+              className="px-4 py-2 bg-[#0052CC] hover:bg-[#003D99] text-white text-xs font-bold rounded-xl transition-colors cursor-pointer shrink-0"
+            >
+              Search
+            </button>
+          </form>
+        </div>
+      )}
 
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
@@ -261,7 +325,7 @@ export function Navbar() {
                 onClick={() => setMobileMenuOpen(false)}
                 className="w-full py-3 px-4 bg-[#157B3F] hover:bg-[#116433] text-white text-sm font-bold rounded-lg transition-colors inline-flex items-center justify-center gap-2 shadow-sm"
               >
-                <MessageSquare className="w-4 h-4 fill-current shrink-0" />
+                <WhatsAppIcon className="w-4 h-4 shrink-0" />
                 <span>Enquire for Bulk Orders</span>
               </a>
             </div>
