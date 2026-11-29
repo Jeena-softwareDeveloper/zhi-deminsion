@@ -6,19 +6,12 @@ import { usePathname, useRouter } from 'next/navigation';
 import { ZhiLogo } from './ZhiLogo';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import {
-  MapPin,
-  Phone,
-  Clock,
-  Mail,
   ChevronDown,
-  Instagram,
-  Linkedin,
-  Youtube,
   Menu,
   X,
   Search,
 } from 'lucide-react';
-import { BRAND_INFO, DEFAULT_NAV_CATEGORIES, fetchActiveNavCategories, getWhatsAppUrl } from '@/lib/brand';
+import { DEFAULT_NAV_CATEGORIES, fetchActiveNavCategories, getWhatsAppUrl } from '@/lib/brand';
 
 export function Navbar() {
   const pathname = usePathname();
@@ -52,75 +45,6 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
-      {/* Top Dark Navy Contact Info Bar */}
-      <div className="bg-[#092456] text-slate-100 text-[10px] sm:text-xs border-b border-blue-950/60">
-        <div className="max-w-[1520px] mx-auto px-3 sm:px-6 lg:px-10 min-h-[34px] py-1.5 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5 font-medium min-w-0">
-            <MapPin className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-blue-300 shrink-0" />
-            <span className="truncate">{BRAND_INFO.location}</span>
-          </div>
-
-          <div className="flex items-center gap-3 sm:gap-4 shrink-0">
-            <div className="hidden md:flex items-center gap-1.5 text-slate-200 whitespace-nowrap">
-              <Clock className="w-3.5 h-3.5 text-blue-300 shrink-0" />
-              <span>{BRAND_INFO.hours}</span>
-            </div>
-
-            <span className="hidden md:inline-block h-3.5 w-px bg-white/20" />
-
-            <a
-              href={`tel:${BRAND_INFO.whatsappNumber}`}
-              className="inline-flex items-center gap-1 sm:gap-1.5 hover:text-white transition-colors font-medium whitespace-nowrap"
-            >
-              <Phone className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-blue-300 shrink-0" />
-              <span>{BRAND_INFO.phoneDisplay}</span>
-            </a>
-
-            <span className="hidden sm:inline-block h-3.5 w-px bg-white/20" />
-
-            <a
-              href={`mailto:${BRAND_INFO.email}`}
-              className="hidden sm:inline-flex items-center gap-1.5 hover:text-white transition-colors font-medium whitespace-nowrap"
-            >
-              <Mail className="w-3.5 h-3.5 text-blue-300 shrink-0" />
-              <span>{BRAND_INFO.email}</span>
-            </a>
-
-            <span className="hidden lg:inline-block h-3.5 w-px bg-white/20" />
-
-            <div className="hidden lg:flex items-center gap-3 text-slate-200">
-              <a
-                href={getWhatsAppUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                className="hover:text-white transition-colors"
-              >
-                <Linkedin className="w-3.5 h-3.5" />
-              </a>
-              <a
-                href={getWhatsAppUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                className="hover:text-white transition-colors"
-              >
-                <Instagram className="w-3.5 h-3.5" />
-              </a>
-              <a
-                href={getWhatsAppUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="YouTube"
-                className="hover:text-white transition-colors"
-              >
-                <Youtube className="w-4 h-4" />
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-
       {/* Main White Navigation Bar */}
       <div className="max-w-[1520px] mx-auto px-3 sm:px-6 lg:px-10 h-[66px] sm:h-[68px] flex items-center justify-between gap-3 lg:gap-6">
         <ZhiLogo variant="light" />

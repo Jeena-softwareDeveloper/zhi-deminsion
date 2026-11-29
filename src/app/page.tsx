@@ -139,8 +139,11 @@ export default function HomePage() {
           <div className="relative z-10 max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10 pt-7 pb-44 sm:py-16 lg:py-20 w-full">
             <div className="max-w-lg lg:max-w-xl space-y-3 sm:space-y-5">
               {/* Primary Display Headline */}
-              <h1 className="text-[28px] sm:text-[46px] lg:text-[54px] font-extrabold tracking-tight leading-[1.08] text-[#0B1E46]">
-                MADE FOR <span className="text-[#0052CC]">ZHI DIMENSION</span>
+              <h1 className="text-[32px] sm:text-[46px] lg:text-[54px] font-extrabold tracking-tight leading-[1.08] text-[#0B1E46]">
+                Made for Real
+                <span className="block">
+                  World <span className="text-[#0052CC]">Applications</span>
+                </span>
               </h1>
 
               {/* Subtitle */}
