@@ -159,7 +159,7 @@ function ProductsPageContent() {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto justify-center px-5 py-2.5 bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs sm:text-sm font-bold rounded-xl inline-flex items-center gap-2 transition-colors text-center"
+                className="w-full sm:w-auto justify-center px-5 py-2.5 bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs sm:text-sm font-bold rounded-lg inline-flex items-center gap-2 transition-colors text-center"
               >
                 <WhatsAppIcon className="w-4 h-4 shrink-0" />
                 <span>Enquire on WhatsApp</span>
@@ -170,7 +170,7 @@ function ProductsPageContent() {
                     setActiveCategory('All');
                     setSearchQuery('');
                   }}
-                  className="w-full sm:w-auto px-5 py-2.5 bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 text-xs sm:text-sm font-semibold rounded-xl cursor-pointer text-center"
+                  className="w-full sm:w-auto px-5 py-2.5 bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 text-xs sm:text-sm font-semibold rounded-lg cursor-pointer text-center"
                 >
                   Show All Categories
                 </button>

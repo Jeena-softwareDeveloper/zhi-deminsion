@@ -89,7 +89,7 @@ function AdminQuotationsContent() {
       <div className="flex items-center space-x-2">
         <button
           onClick={() => setIsCreating((prev) => !prev)}
-          className="flex items-center space-x-1.5 px-3.5 py-2 bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold rounded-xl shadow-xs transition-colors cursor-pointer"
+          className="flex items-center space-x-1.5 px-3.5 py-2 bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold rounded-lg shadow-xs transition-colors cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           <span>{isCreating ? 'Close Form' : 'New Quotation'}</span>
@@ -98,7 +98,7 @@ function AdminQuotationsContent() {
         <button
           onClick={fetchQuotations}
           disabled={loading}
-          className="p-2 text-slate-600 hover:text-slate-900 bg-slate-50 border border-slate-200 rounded-xl hover:bg-slate-100 transition-colors shadow-2xs cursor-pointer"
+          className="p-2 text-slate-600 hover:text-slate-900 bg-slate-50 border border-slate-200 rounded-lg hover:bg-slate-100 transition-colors shadow-2xs cursor-pointer"
           title="Refresh Quotations"
         >
           <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-[#0066FF]' : ''}`} />
@@ -405,13 +405,13 @@ function AdminQuotationsContent() {
               <button
                 type="button"
                 onClick={() => setIsCreating(false)}
-                className="px-4 py-2 border border-slate-200 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100"
+                className="px-4 py-2 border border-slate-200 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="px-6 py-2 bg-[#0066FF] hover:bg-[#0052CC] text-white rounded-xl text-xs font-bold shadow-xs transition-colors"
+                className="px-6 py-2 bg-[#0066FF] hover:bg-[#0052CC] text-white rounded-lg text-xs font-bold shadow-xs transition-colors"
               >
                 Save & Issue Quotation
               </button>
@@ -518,13 +518,13 @@ function AdminQuotationsContent() {
             <div className="mt-8 pt-4 border-t border-slate-100 flex items-center justify-between print:hidden">
               <button
                 onClick={() => setPreviewQuote(null)}
-                className="px-4 py-2 border border-slate-200 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100"
+                className="px-4 py-2 border border-slate-200 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100"
               >
                 Close Preview
               </button>
               <button
                 onClick={() => window.print()}
-                className="px-5 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold flex items-center space-x-1.5 shadow-md"
+                className="px-5 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-xs font-bold flex items-center space-x-1.5 shadow-md"
               >
                 <Printer className="w-4 h-4" />
                 <span>Print Document</span>

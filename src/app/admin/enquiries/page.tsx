@@ -89,7 +89,7 @@ export default function AdminEnquiriesPage() {
       <button
         onClick={fetchEnquiries}
         disabled={loading}
-        className="p-2 text-slate-600 hover:text-slate-900 bg-slate-50 border border-slate-200 rounded-xl hover:bg-slate-100 transition-colors shadow-2xs cursor-pointer"
+        className="p-2 text-slate-600 hover:text-slate-900 bg-slate-50 border border-slate-200 rounded-lg hover:bg-slate-100 transition-colors shadow-2xs cursor-pointer"
         title="Refresh Enquiries"
       >
         <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-[#0066FF]' : ''}`} />
@@ -323,7 +323,7 @@ export default function AdminEnquiriesPage() {
                     <button
                       key={st}
                       onClick={() => handleUpdateStatus(selected._id, st)}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
+                      className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                         selected.status === st
                           ? 'bg-[#0066FF] text-white shadow-2xs'
                           : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200'
@@ -342,7 +342,7 @@ export default function AdminEnquiriesPage() {
                   )}&phone=${encodeURIComponent(selected.phone)}&email=${encodeURIComponent(
                     selected.email || ''
                   )}&product=${encodeURIComponent(selected.productRequired)}`}
-                  className="px-4 py-2 bg-slate-900 hover:bg-[#0066FF] text-white rounded-xl text-xs font-bold transition-colors flex items-center space-x-1.5"
+                  className="px-4 py-2 bg-slate-900 hover:bg-[#0066FF] text-white rounded-lg text-xs font-bold transition-colors flex items-center space-x-1.5"
                 >
                   <FileSpreadsheet className="w-4 h-4" />
                   <span>Generate Quotation</span>
@@ -350,7 +350,7 @@ export default function AdminEnquiriesPage() {
 
                 <button
                   onClick={() => setSelected(null)}
-                  className="px-4 py-2 border border-slate-200 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100"
+                  className="px-4 py-2 border border-slate-200 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100"
                 >
                   Close
                 </button>

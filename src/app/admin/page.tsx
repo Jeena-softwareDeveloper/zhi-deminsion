@@ -426,7 +426,7 @@ export default function AdminDashboardPage() {
               <div className="pt-2 border-t border-slate-100 flex flex-wrap gap-3">
                 <a
                   href={`tel:${selectedEnquiry.phone}`}
-                  className="flex-1 py-2.5 px-3 bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold rounded-xl text-center flex items-center justify-center space-x-1.5"
+                  className="flex-1 py-2.5 px-3 bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold rounded-lg text-center flex items-center justify-center space-x-1.5"
                 >
                   <Phone className="w-3.5 h-3.5" />
                   <span>Call Customer</span>
@@ -437,7 +437,7 @@ export default function AdminDashboardPage() {
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 py-2.5 px-3 bg-[#25D366] hover:bg-[#20ba59] text-white text-xs font-semibold rounded-xl text-center flex items-center justify-center space-x-1.5"
+                  className="flex-1 py-2.5 px-3 bg-[#25D366] hover:bg-[#20ba59] text-white text-xs font-semibold rounded-lg text-center flex items-center justify-center space-x-1.5"
                 >
                   <MessageSquare className="w-3.5 h-3.5" />
                   <span>WhatsApp</span>
@@ -448,7 +448,7 @@ export default function AdminDashboardPage() {
                   )}&phone=${encodeURIComponent(selectedEnquiry.phone)}&item=${encodeURIComponent(
                     selectedEnquiry.productRequired
                   )}`}
-                  className="flex-1 py-2.5 px-3 bg-[#0052CC] hover:bg-blue-700 text-white text-xs font-semibold rounded-xl text-center"
+                  className="flex-1 py-2.5 px-3 bg-[#0052CC] hover:bg-blue-700 text-white text-xs font-semibold rounded-lg text-center"
                 >
                   Create Quotation
                 </Link>

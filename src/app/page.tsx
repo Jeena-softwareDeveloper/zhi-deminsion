@@ -355,7 +355,7 @@ export default function HomePage() {
                   href={getWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto justify-center px-5 py-2.5 bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs sm:text-sm font-bold rounded-xl inline-flex items-center gap-2 transition-colors"
+                  className="w-full sm:w-auto justify-center px-5 py-2.5 bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs sm:text-sm font-bold rounded-lg inline-flex items-center gap-2 transition-colors"
                 >
                   <WhatsAppIcon className="w-4 h-4 shrink-0" />
                   <span>Request Catalogue on WhatsApp</span>
@@ -363,7 +363,7 @@ export default function HomePage() {
                 <button
                   type="button"
                   onClick={() => openBulkEnquiryFor('Product Range')}
-                  className="w-full sm:w-auto px-5 py-2.5 bg-[#0052CC] hover:bg-[#003D99] text-white text-xs sm:text-sm font-bold rounded-xl transition-colors cursor-pointer text-center"
+                  className="w-full sm:w-auto px-5 py-2.5 bg-[#0052CC] hover:bg-[#003D99] text-white text-xs sm:text-sm font-bold rounded-lg transition-colors cursor-pointer text-center"
                 >
                   Enquire for Bulk Orders
                 </button>

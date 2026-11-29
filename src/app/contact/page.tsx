@@ -99,7 +99,7 @@ export default function ContactPage() {
                   href={getWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-3.5 px-4 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold rounded-xl transition-colors flex items-center justify-center gap-2 text-sm"
+                  className="w-full py-3.5 px-4 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold rounded-lg transition-colors flex items-center justify-center gap-2 text-sm"
                 >
                   <WhatsAppIcon className="w-4 h-4" />
                   <span>Enquire for Bulk Orders on WhatsApp</span>
@@ -136,7 +136,7 @@ export default function ContactPage() {
                     href={getWhatsAppUrl()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-5 py-2.5 bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs font-bold rounded-xl inline-flex items-center gap-2"
+                    className="px-5 py-2.5 bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs font-bold rounded-lg inline-flex items-center gap-2"
                   >
                     <WhatsAppIcon className="w-4 h-4" />
                     <span>Continue on WhatsApp</span>
@@ -153,7 +153,7 @@ export default function ContactPage() {
                         message: '',
                       });
                     }}
-                    className="px-5 py-2.5 bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-semibold rounded-xl"
+                    className="px-5 py-2.5 bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-semibold rounded-lg"
                   >
                     Submit Another Enquiry
                   </button>
@@ -255,7 +255,7 @@ export default function ContactPage() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-3.5 bg-[#0052CC] hover:bg-[#003D99] text-white font-bold rounded-xl text-sm transition-colors flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
+                  className="w-full py-3.5 bg-[#0052CC] hover:bg-[#003D99] text-white font-bold rounded-lg text-sm transition-colors flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
                 >
                   {loading ? (
                     <>

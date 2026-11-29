@@ -77,7 +77,7 @@ export default function ProductDetailPage() {
         </p>
         <Link
           href="/products"
-          className="mt-5 inline-block px-6 py-2.5 bg-[#0052CC] text-white rounded-xl text-sm font-semibold"
+          className="mt-5 inline-block px-6 py-2.5 bg-[#0052CC] text-white rounded-lg text-sm font-semibold"
         >
           Back to Our Products
         </Link>
@@ -156,7 +156,7 @@ export default function ProductDetailPage() {
                 href={bulkWhatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto sm:min-w-[260px] py-3.5 px-7 rounded-xl bg-[#0052CC] hover:bg-[#003D99] text-white text-sm sm:text-base font-bold shadow-md shadow-blue-700/20 transition-all inline-flex items-center justify-center gap-2.5 group"
+                className="w-full sm:w-auto sm:min-w-[260px] py-3.5 px-7 rounded-lg bg-[#0052CC] hover:bg-[#003D99] text-white text-sm sm:text-base font-bold shadow-md shadow-blue-700/20 transition-all inline-flex items-center justify-center gap-2.5 group"
               >
                 <WhatsAppIcon className="w-5 h-5 shrink-0" />
                 <span>Place Bulk Order</span>

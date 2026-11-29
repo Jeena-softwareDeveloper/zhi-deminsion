@@ -175,7 +175,7 @@ export default function AboutPage() {
               href={getWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full py-3.5 px-5 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold rounded-xl transition-colors inline-flex items-center justify-center gap-2 text-sm"
+              className="w-full py-3.5 px-5 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold rounded-lg transition-colors inline-flex items-center justify-center gap-2 text-sm"
             >
               <WhatsAppIcon className="w-4 h-4" />
               <span>Enquire for Bulk Orders on WhatsApp</span>
@@ -325,14 +325,14 @@ export default function AboutPage() {
           <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 shrink-0 w-full md:w-auto">
             <Link
               href="/products"
-              className="w-full sm:w-auto justify-center px-5 py-2.5 bg-[#0052CC] hover:bg-[#003D99] text-white text-sm font-bold rounded-xl inline-flex items-center gap-1.5 transition-colors text-center"
+              className="w-full sm:w-auto justify-center px-5 py-2.5 bg-[#0052CC] hover:bg-[#003D99] text-white text-sm font-bold rounded-lg inline-flex items-center gap-1.5 transition-colors text-center"
             >
               <span>Our Products</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
               href="/contact"
-              className="w-full sm:w-auto justify-center px-5 py-2.5 bg-white hover:bg-slate-50 text-[#0B1320] border border-slate-300 text-sm font-bold rounded-xl transition-colors text-center inline-flex items-center"
+              className="w-full sm:w-auto justify-center px-5 py-2.5 bg-white hover:bg-slate-50 text-[#0B1320] border border-slate-300 text-sm font-bold rounded-lg transition-colors text-center inline-flex items-center"
             >
               Contact Sales Team
             </Link>

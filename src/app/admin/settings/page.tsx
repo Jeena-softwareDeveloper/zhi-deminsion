@@ -120,7 +120,7 @@ export default function AdminSettingsPage() {
         <div className="pt-2 flex justify-end">
           <button
             type="submit"
-            className="px-6 py-2.5 bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold rounded-xl shadow-md transition-colors flex items-center space-x-2 cursor-pointer"
+            className="px-6 py-2.5 bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold rounded-lg shadow-md transition-colors flex items-center space-x-2 cursor-pointer"
           >
             <Save className="w-4 h-4" />
             <span>Save Settings</span>

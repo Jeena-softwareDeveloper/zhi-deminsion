@@ -239,7 +239,7 @@ export function Navbar() {
             }}
             aria-label="Search products"
             aria-expanded={mobileSearchOpen}
-            className={`w-10 h-10 rounded-xl border flex items-center justify-center transition-colors cursor-pointer ${
+            className={`w-10 h-10 rounded-lg border flex items-center justify-center transition-colors cursor-pointer ${
               mobileSearchOpen
                 ? 'bg-[#EFF6FF] border-[#0052CC] text-[#0052CC]'
                 : 'bg-white border-slate-200 text-[#0B1E46] hover:bg-slate-50'
@@ -256,7 +256,7 @@ export function Navbar() {
             }}
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
-            className={`w-10 h-10 rounded-xl border flex items-center justify-center transition-colors cursor-pointer ${
+            className={`w-10 h-10 rounded-lg border flex items-center justify-center transition-colors cursor-pointer ${
               mobileMenuOpen
                 ? 'bg-[#EFF6FF] border-[#0052CC] text-[#0052CC]'
                 : 'bg-white border-slate-200 text-[#0B1E46] hover:bg-slate-50'
@@ -284,7 +284,7 @@ export function Navbar() {
             </div>
             <button
               type="submit"
-              className="px-4 py-2 bg-[#0052CC] hover:bg-[#003D99] text-white text-xs font-bold rounded-xl transition-colors cursor-pointer shrink-0"
+              className="px-4 py-2 bg-[#0052CC] hover:bg-[#003D99] text-white text-xs font-bold rounded-lg transition-colors cursor-pointer shrink-0"
             >
               Search
             </button>

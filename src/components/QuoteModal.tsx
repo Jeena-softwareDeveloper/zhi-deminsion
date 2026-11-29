@@ -113,7 +113,7 @@ export function QuoteModal({ isOpen, onClose, defaultProduct = '' }: QuoteModalP
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center w-full px-5 py-3 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-semibold shadow-sm transition-colors space-x-2"
+                  className="inline-flex items-center justify-center w-full px-5 py-3 rounded-lg bg-[#25D366] hover:bg-[#1ebe5d] text-white font-semibold shadow-sm transition-colors space-x-2"
                 >
                   <WhatsAppIcon className="w-5 h-5" />
                   <span>Continue on WhatsApp</span>
@@ -124,7 +124,7 @@ export function QuoteModal({ isOpen, onClose, defaultProduct = '' }: QuoteModalP
                 <button
                   type="button"
                   onClick={resetAndClose}
-                  className="w-full px-4 py-2.5 text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors"
+                  className="w-full px-4 py-2.5 text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors"
                 >
                   Close
                 </button>
@@ -136,7 +136,7 @@ export function QuoteModal({ isOpen, onClose, defaultProduct = '' }: QuoteModalP
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-3 px-4 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold rounded-xl transition-colors flex items-center justify-center gap-2 text-sm"
+                className="w-full py-3 px-4 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold rounded-lg transition-colors flex items-center justify-center gap-2 text-sm"
               >
                 <WhatsAppIcon className="w-4 h-4" />
                 <span>Instant Bulk Enquiry on WhatsApp</span>
@@ -227,7 +227,7 @@ export function QuoteModal({ isOpen, onClose, defaultProduct = '' }: QuoteModalP
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-3 bg-[#0052CC] hover:bg-[#003D99] text-white font-bold rounded-xl text-sm transition-colors flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
+                  className="w-full py-3 bg-[#0052CC] hover:bg-[#003D99] text-white font-bold rounded-lg text-sm transition-colors flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
                 >
                   {loading ? (
                     <>

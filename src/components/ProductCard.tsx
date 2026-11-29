@@ -86,13 +86,13 @@ export function ProductCard({ product, onBulkEnquiry }: ProductCardProps) {
           <button
             type="button"
             onClick={() => onBulkEnquiry(product.name)}
-            className="py-2.5 px-3 bg-[#0052CC] hover:bg-[#003D99] text-white text-xs font-semibold rounded-xl transition-colors cursor-pointer"
+            className="py-2.5 px-3 bg-[#0052CC] hover:bg-[#003D99] text-white text-xs font-semibold rounded-lg transition-colors cursor-pointer"
           >
             Bulk Enquiry
           </button>
           <Link
             href={`/products/${product.slug}`}
-            className="py-2.5 px-3 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold rounded-xl transition-colors flex items-center justify-center gap-1"
+            className="py-2.5 px-3 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold rounded-lg transition-colors flex items-center justify-center gap-1"
           >
             <span>View Details</span>
             <ArrowRight className="w-3.5 h-3.5" />
