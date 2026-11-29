@@ -12,16 +12,58 @@ import {
   Truck,
   Package,
   PhoneCall,
+  Settings,
+  Layers,
+  Factory,
+  Leaf,
+  Home,
+  Building2,
+  Award,
+  Users,
 } from 'lucide-react';
 import { QuoteModal } from '@/components/QuoteModal';
 import { ProductCard, ProductCardData } from '@/components/ProductCard';
 import { BulkOrderFlow } from '@/components/BulkOrderFlow';
 import { getWhatsAppUrl } from '@/lib/brand';
-import { initialProducts } from '@/lib/data/initialData';
+import { initialCategories, initialProducts } from '@/lib/data/initialData';
+
+interface CategoryItem {
+  _id?: string;
+  name: string;
+  slug: string;
+  image?: string;
+}
+
+function getCategoryStyle(name: string) {
+  const lower = name.toLowerCase();
+  if (lower.includes('agri') || lower.includes('farm')) {
+    return {
+      Icon: Leaf,
+      iconBg: 'bg-[#16A34A]',
+      gradient: 'from-[#062E14]/95 via-[#062E14]/55 to-transparent',
+      fallbackImage: 'https://res.cloudinary.com/dsqtpwbdt/image/upload/v1795886086/zhi-dimension/cat-agriculture.jpg',
+    };
+  }
+  if (lower.includes('home') || lower.includes('residen')) {
+    return {
+      Icon: Home,
+      iconBg: 'bg-[#0052CC]',
+      gradient: 'from-[#061838]/95 via-[#061838]/55 to-transparent',
+      fallbackImage: 'https://res.cloudinary.com/dsqtpwbdt/image/upload/v1795886087/zhi-dimension/cat-home.jpg',
+    };
+  }
+  return {
+    Icon: Building2,
+    iconBg: 'bg-[#0052CC]',
+    gradient: 'from-[#061838]/95 via-[#061838]/55 to-transparent',
+    fallbackImage: 'https://res.cloudinary.com/dsqtpwbdt/image/upload/v1795886088/zhi-dimension/cat-industrial.jpg',
+  };
+}
 
 export default function HomePage() {
   const [isBulkModalOpen, setIsBulkModalOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState('');
+  const [categories, setCategories] = useState<CategoryItem[]>(initialCategories);
   const [products, setProducts] = useState<ProductCardData[]>(initialProducts);
   const [loadingProducts, setLoadingProducts] = useState(true);
 
@@ -29,13 +71,19 @@ export default function HomePage() {
     async function loadHomepageData() {
       setLoadingProducts(true);
       try {
-        const prodRes = await fetch('/api/products?limit=100', { cache: 'no-store' });
-        const prodData = await prodRes.json();
+        const [catRes, prodRes] = await Promise.all([
+          fetch('/api/categories?activeOnly=true', { cache: 'no-store' }),
+          fetch('/api/products?limit=100', { cache: 'no-store' }),
+        ]);
+        const [catData, prodData] = await Promise.all([catRes.json(), prodRes.json()]);
+        if (catData.success && Array.isArray(catData.categories) && catData.categories.length > 0) {
+          setCategories(catData.categories);
+        }
         if (prodData.success && Array.isArray(prodData.products) && prodData.products.length > 0) {
           setProducts(prodData.products);
         }
       } catch {
-        // Keep initialProducts fallback if DB is offline
+        // Keep initialCategories / initialProducts fallback if DB is offline
       } finally {
         setLoadingProducts(false);
       }
@@ -144,29 +192,125 @@ export default function HomePage() {
       </section>
 
       {/* 2. KEY HIGHLIGHTS / STATS STRIP */}
-      <section className="bg-[#F8FAFC] py-8 sm:py-10 border-b border-slate-200/80">
+      <section className="bg-white py-8 sm:py-10 border-b border-slate-200/80">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 text-center">
+          <div className="grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-slate-200 text-center">
             {[
-              { value: `${products.length}+`, label: 'Manufactured Products' },
-              { value: '5', label: 'Product Lines' },
-              { value: '100%', label: 'Direct Manufacturer' },
-              { value: 'Pan India', label: 'Bulk Order Supply' },
-            ].map((stat) => (
-              <div key={stat.label} className="space-y-1">
-                <div className="text-[28px] sm:text-4xl lg:text-[42px] font-extrabold text-[#0052CC] tracking-tight leading-none whitespace-nowrap">
-                  {stat.value}
+              { value: `${products.length}+`, label: 'Products', Icon: Settings },
+              { value: `${categories.length}`, label: 'Product Lines', Icon: Layers },
+              { value: '100%', label: 'Direct Manufacturer', Icon: Factory },
+              { value: 'Pan India', label: 'Bulk Supply', Icon: Truck },
+            ].map((stat) => {
+              const StatIcon = stat.Icon;
+              return (
+                <div key={stat.label} className="py-4 md:py-1 px-3 flex flex-col items-center justify-center space-y-1.5">
+                  <StatIcon className="w-6 h-6 sm:w-7 sm:h-7 text-[#0052CC] stroke-[1.7] mb-0.5" />
+                  <div className="text-2xl sm:text-3xl font-extrabold text-[#0052CC] tracking-tight leading-none whitespace-nowrap">
+                    {stat.value}
+                  </div>
+                  <div className="text-xs sm:text-sm font-medium text-slate-600">
+                    {stat.label}
+                  </div>
                 </div>
-                <div className="text-xs sm:text-sm font-medium text-slate-700 pt-1">
-                  {stat.label}
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* 3. APPROVED PRODUCT CATALOGUE SHOWCASE (WITHOUT CATEGORY PILLS) */}
+      {/* 3. OUR PRODUCT CATEGORIES + WHY CHOOSE ZHI DIMENSION BLUE BANNER */}
+      <section className="bg-[#F8FAFC] py-10 sm:py-14 border-b border-slate-200">
+        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10">
+          {/* Centered Heading */}
+          <div className="text-center mb-8">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1320] tracking-tight">
+              Our Product Categories
+            </h2>
+            <div className="w-14 h-1 bg-[#0052CC] rounded-full mx-auto mt-2.5" />
+          </div>
+
+          {/* 3 Clean Category Photo Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+            {categories.slice(0, 3).map((cat) => {
+              const { Icon, iconBg, gradient, fallbackImage } = getCategoryStyle(cat.name);
+              const cardImg = cat.image || fallbackImage;
+
+              return (
+                <Link
+                  key={cat._id || cat.slug || cat.name}
+                  href={`/products?category=${encodeURIComponent(cat.name)}`}
+                  className="group relative h-[185px] sm:h-[200px] lg:h-[215px] rounded-2xl overflow-hidden shadow-md border border-slate-200/80 hover:shadow-xl hover:-translate-y-0.5 transition-all block"
+                >
+                  <Image
+                    src={cardImg}
+                    alt={cat.name}
+                    fill
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className={`absolute inset-0 bg-gradient-to-t ${gradient}`} />
+
+                  <div className="relative z-10 h-full p-5 flex items-end justify-between gap-3">
+                    <div className="space-y-2.5">
+                      <span
+                        className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full ${iconBg} text-white flex items-center justify-center shadow-md`}
+                      >
+                        <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
+                      </span>
+                      <h3 className="text-base sm:text-lg font-extrabold text-white leading-tight tracking-tight">
+                        {cat.name}
+                      </h3>
+                    </div>
+
+                    <span className="w-9 h-9 rounded-full bg-white text-[#0B1E46] shadow-md flex items-center justify-center shrink-0 group-hover:bg-[#0052CC] group-hover:text-white transition-colors">
+                      <ArrowRight className="w-4 h-4" />
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+
+          {/* Blue Why Choose ZHI DIMENSION Banner Bar */}
+          <div className="mt-7 sm:mt-8 rounded-2xl bg-gradient-to-r from-[#092456] via-[#0B2B68] to-[#0052CC] text-white px-6 py-6 sm:px-8 sm:py-7 shadow-lg">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+              <div className="lg:col-span-4 text-center lg:text-left">
+                <div className="text-xl sm:text-2xl font-extrabold leading-tight tracking-tight">
+                  <span className="block text-white">Why Choose</span>
+                  <span className="block text-sky-300">ZHI DIMENSION?</span>
+                </div>
+              </div>
+
+              <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-0 sm:divide-x sm:divide-white/20 text-center">
+                <div className="px-4 flex flex-col items-center justify-center space-y-1.5">
+                  <Award className="w-7 h-7 text-sky-200 stroke-[1.6]" />
+                  <div className="text-xs sm:text-sm font-semibold text-white leading-snug">
+                    <div>Quality</div>
+                    <div>Manufacturing</div>
+                  </div>
+                </div>
+
+                <div className="px-4 flex flex-col items-center justify-center space-y-1.5">
+                  <ShieldCheck className="w-7 h-7 text-sky-200 stroke-[1.6]" />
+                  <div className="text-xs sm:text-sm font-semibold text-white leading-snug">
+                    <div>Durable &amp;</div>
+                    <div>Long Lasting</div>
+                  </div>
+                </div>
+
+                <div className="px-4 flex flex-col items-center justify-center space-y-1.5">
+                  <Users className="w-7 h-7 text-sky-200 stroke-[1.6]" />
+                  <div className="text-xs sm:text-sm font-semibold text-white leading-snug">
+                    <div>Bulk Orders</div>
+                    <div>Welcome</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. APPROVED PRODUCT CATALOGUE SHOWCASE (WITHOUT CATEGORY PILLS) */}
       <section className="bg-white py-12 sm:py-16 border-b border-slate-200">
         <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="mb-8">
