@@ -245,13 +245,13 @@ export default function HomePage() {
       </section>
 
       {/* 3. BULK ORDER CUSTOMER JOURNEY */}
-      <section className="bg-[#F8FAFC] py-12 sm:py-16 border-b border-slate-200">
+      <section className="bg-gradient-to-br from-[#092456] via-[#0B2B68] to-[#003D99] py-12 sm:py-16 border-y border-blue-900">
         <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1320]">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
               How Bulk Orders Work
             </h2>
-            <p className="text-sm text-slate-600 mt-1.5 font-medium">
+            <p className="text-sm text-blue-100/90 mt-1.5 font-medium">
               From product discovery to confirmed bulk dispatch via direct WhatsApp communication.
             </p>
           </div>

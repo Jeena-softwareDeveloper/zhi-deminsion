@@ -74,9 +74,9 @@ export function BulkOrderFlow() {
       onMouseLeave={() => setIsPaused(false)}
     >
       {/* Desktop Animated Connector Track */}
-      <div className="hidden lg:block absolute top-6 left-[8%] right-[8%] h-0.5 bg-slate-200 z-0 overflow-hidden rounded-full">
+      <div className="hidden lg:block absolute top-6 left-[8%] right-[8%] h-0.5 bg-white/20 z-0 overflow-hidden rounded-full">
         <div
-          className="h-full bg-gradient-to-r from-[#0052CC] via-[#3B82F6] to-[#25D366] transition-all duration-700 ease-out"
+          className="h-full bg-gradient-to-r from-[#60A5FA] via-[#3B82F6] to-[#25D366] transition-all duration-700 ease-out"
           style={{ width: `${progressPercent}%` }}
         />
       </div>
@@ -94,10 +94,10 @@ export function BulkOrderFlow() {
               onClick={() => setActiveStep(idx)}
               className={`relative rounded-xl p-4 border transition-all duration-500 flex flex-col cursor-pointer ${
                 isActive
-                  ? 'bg-white border-[#0052CC] shadow-lg shadow-blue-900/10 -translate-y-1'
+                  ? 'bg-white border-blue-400 ring-2 ring-blue-300/60 shadow-xl shadow-black/25 -translate-y-1'
                   : isCompleted
-                  ? 'bg-white border-blue-200 shadow-2xs'
-                  : 'bg-white/90 border-slate-200 hover:border-slate-300'
+                  ? 'bg-white border-blue-200 shadow-md shadow-black/15'
+                  : 'bg-white/95 border-white/20 shadow-sm shadow-black/10 hover:bg-white'
               }`}
             >
               {/* Step Node Badge + Animated Pulse */}
@@ -158,10 +158,10 @@ export function BulkOrderFlow() {
                   aria-hidden="true"
                   className={`hidden lg:block absolute -right-3 top-4 w-4 h-4 transition-all duration-500 ${
                     isActive
-                      ? 'text-[#0052CC] translate-x-0.5 scale-110'
+                      ? 'text-white translate-x-0.5 scale-110'
                       : isCompleted
-                      ? 'text-blue-400'
-                      : 'text-slate-300'
+                      ? 'text-blue-200'
+                      : 'text-blue-300/60'
                   }`}
                 />
               )}
