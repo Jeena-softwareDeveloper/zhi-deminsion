@@ -218,92 +218,95 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. OUR PRODUCT CATEGORIES + WHY CHOOSE ZHI DIMENSION BLUE BANNER */}
-      <section className="bg-[#F8FAFC] py-10 sm:py-14 border-b border-slate-200">
+      {/* 3. CATEGORY PHOTO CARDS + SINGLE-ROW BLUE WHY CHOOSE BANNER */}
+      <section className="bg-[#F8FAFC] py-6 sm:py-12 border-b border-slate-200">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10">
-          {/* Centered Heading */}
-          <div className="text-center mb-8">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1320] tracking-tight">
-              Our Product Categories
-            </h2>
-            <div className="w-14 h-1 bg-[#0052CC] rounded-full mx-auto mt-2.5" />
-          </div>
+          {(() => {
+            const displayedCategories = categories.slice(0, 3);
+            const gridColsClass =
+              displayedCategories.length === 2
+                ? 'grid grid-cols-2 gap-3 sm:gap-5'
+                : 'grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-5';
 
-          {/* 3 Clean Category Photo Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-            {categories.slice(0, 3).map((cat) => {
-              const { Icon, iconBg, gradient, fallbackImage } = getCategoryStyle(cat.name);
-              const cardImg = cat.image || fallbackImage;
+            return (
+              <div className={gridColsClass}>
+                {displayedCategories.map((cat, idx) => {
+                  const { Icon, iconBg, gradient, fallbackImage } = getCategoryStyle(cat.name);
+                  const cardImg = cat.image || fallbackImage;
+                  const isLoneItem =
+                    displayedCategories.length === 1 ||
+                    (idx === displayedCategories.length - 1 && displayedCategories.length % 2 === 1);
+                  const colSpanClass =
+                    displayedCategories.length === 1
+                      ? 'col-span-2 sm:col-span-3'
+                      : isLoneItem
+                      ? 'col-span-2 sm:col-span-1'
+                      : 'col-span-1';
 
-              return (
-                <Link
-                  key={cat._id || cat.slug || cat.name}
-                  href={`/products?category=${encodeURIComponent(cat.name)}`}
-                  className="group relative h-[185px] sm:h-[200px] lg:h-[215px] rounded-2xl overflow-hidden shadow-md border border-slate-200/80 hover:shadow-xl hover:-translate-y-0.5 transition-all block"
-                >
-                  <Image
-                    src={cardImg}
-                    alt={cat.name}
-                    fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className={`absolute inset-0 bg-gradient-to-t ${gradient}`} />
+                  return (
+                    <Link
+                      key={cat._id || cat.slug || cat.name}
+                      href={`/products?category=${encodeURIComponent(cat.name)}`}
+                      className={`group relative h-[145px] sm:h-[200px] lg:h-[215px] rounded-2xl overflow-hidden shadow-md border border-slate-200/80 hover:shadow-xl hover:-translate-y-0.5 transition-all block ${colSpanClass}`}
+                    >
+                      <Image
+                        src={cardImg}
+                        alt={cat.name}
+                        fill
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <div className={`absolute inset-0 bg-gradient-to-t ${gradient}`} />
 
-                  <div className="relative z-10 h-full p-5 flex items-end justify-between gap-3">
-                    <div className="space-y-2.5">
-                      <span
-                        className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full ${iconBg} text-white flex items-center justify-center shadow-md`}
-                      >
-                        <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
-                      </span>
-                      <h3 className="text-base sm:text-lg font-extrabold text-white leading-tight tracking-tight">
-                        {cat.name}
-                      </h3>
-                    </div>
+                      <div className="relative z-10 h-full p-3.5 sm:p-5 flex items-end justify-between gap-2 sm:gap-3">
+                        <div className="space-y-1.5 sm:space-y-2.5 min-w-0">
+                          <span
+                            className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full ${iconBg} text-white flex items-center justify-center shadow-md`}
+                          >
+                            <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
+                          </span>
+                          <h3 className="text-xs sm:text-base lg:text-lg font-extrabold text-white leading-tight tracking-tight">
+                            {cat.name}
+                          </h3>
+                        </div>
 
-                    <span className="w-9 h-9 rounded-full bg-white text-[#0B1E46] shadow-md flex items-center justify-center shrink-0 group-hover:bg-[#0052CC] group-hover:text-white transition-colors">
-                      <ArrowRight className="w-4 h-4" />
-                    </span>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
+                        <span className="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-white text-[#0B1E46] shadow-md flex items-center justify-center shrink-0 group-hover:bg-[#0052CC] group-hover:text-white transition-colors">
+                          <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                        </span>
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
+            );
+          })()}
 
-          {/* Blue Why Choose ZHI DIMENSION Banner Bar */}
-          <div className="mt-7 sm:mt-8 rounded-2xl bg-gradient-to-r from-[#092456] via-[#0B2B68] to-[#0052CC] text-white px-6 py-6 sm:px-8 sm:py-7 shadow-lg">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-              <div className="lg:col-span-4 text-center lg:text-left">
-                <div className="text-xl sm:text-2xl font-extrabold leading-tight tracking-tight">
+          {/* Blue Why Choose ZHI DIMENSION Banner Bar (Single Horizontal Row on Mobile & Desktop) */}
+          <div className="mt-5 sm:mt-8 rounded-2xl bg-gradient-to-r from-[#092456] via-[#0B2B68] to-[#0052CC] text-white px-3 py-4 sm:px-8 sm:py-7 shadow-lg">
+            <div className="flex flex-row items-center justify-between gap-2 sm:gap-6">
+              <div className="shrink-0 pr-2.5 sm:pr-4 border-r border-white/20 lg:border-r-0">
+                <div className="text-[11px] sm:text-xl lg:text-2xl font-extrabold leading-tight tracking-tight whitespace-nowrap">
                   <span className="block text-white">Why Choose</span>
                   <span className="block text-sky-300">ZHI DIMENSION?</span>
                 </div>
               </div>
 
-              <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-0 sm:divide-x sm:divide-white/20 text-center">
-                <div className="px-4 flex flex-col items-center justify-center space-y-1.5">
-                  <Award className="w-7 h-7 text-sky-200 stroke-[1.6]" />
-                  <div className="text-xs sm:text-sm font-semibold text-white leading-snug">
-                    <div>Quality</div>
-                    <div>Manufacturing</div>
+              <div className="flex-1 grid grid-cols-3 divide-x divide-white/20 text-center">
+                {[
+                  { Icon: Award, line1: 'Quality', line2: 'Manufacturing' },
+                  { Icon: ShieldCheck, line1: 'Durable &', line2: 'Long Lasting' },
+                  { Icon: Users, line1: 'Bulk Orders', line2: 'Welcome' },
+                ].map(({ Icon, line1, line2 }) => (
+                  <div
+                    key={line1}
+                    className="px-1 sm:px-4 flex flex-col items-center justify-center space-y-1 sm:space-y-1.5"
+                  >
+                    <Icon className="w-4 h-4 sm:w-7 sm:h-7 text-sky-200 stroke-[1.7] shrink-0" />
+                    <div className="text-[9px] sm:text-xs lg:text-sm font-semibold text-white leading-tight">
+                      <div>{line1}</div>
+                      <div>{line2}</div>
+                    </div>
                   </div>
-                </div>
-
-                <div className="px-4 flex flex-col items-center justify-center space-y-1.5">
-                  <ShieldCheck className="w-7 h-7 text-sky-200 stroke-[1.6]" />
-                  <div className="text-xs sm:text-sm font-semibold text-white leading-snug">
-                    <div>Durable &amp;</div>
-                    <div>Long Lasting</div>
-                  </div>
-                </div>
-
-                <div className="px-4 flex flex-col items-center justify-center space-y-1.5">
-                  <Users className="w-7 h-7 text-sky-200 stroke-[1.6]" />
-                  <div className="text-xs sm:text-sm font-semibold text-white leading-snug">
-                    <div>Bulk Orders</div>
-                    <div>Welcome</div>
-                  </div>
-                </div>
+                ))}
               </div>
             </div>
           </div>
