@@ -118,7 +118,7 @@ export function BulkOrderFlow() {
                   </span>
                   <span
                     className={`text-[11px] font-extrabold tracking-wider transition-colors ${
-                      isActive ? 'text-[#0052CC]' : 'text-[#F97316]'
+                      isActive ? 'text-[#0052CC]' : 'text-slate-500'
                     }`}
                   >
                     STEP {item.step}

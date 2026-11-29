@@ -154,7 +154,7 @@ export default function HomePage() {
               { value: 'Pan India', label: 'Bulk Order Supply' },
             ].map((stat) => (
               <div key={stat.label} className="space-y-1">
-                <div className="text-[28px] sm:text-4xl lg:text-[42px] font-extrabold text-[#F97316] tracking-tight leading-none whitespace-nowrap">
+                <div className="text-[28px] sm:text-4xl lg:text-[42px] font-extrabold text-[#0052CC] tracking-tight leading-none whitespace-nowrap">
                   {stat.value}
                 </div>
                 <div className="text-xs sm:text-sm font-medium text-slate-700 pt-1">
@@ -321,7 +321,7 @@ export default function HomePage() {
               </div>
 
               <div className="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200 flex items-start gap-3.5">
-                <PhoneCall className="w-5 h-5 text-[#F97316] shrink-0 mt-0.5" />
+                <PhoneCall className="w-5 h-5 text-[#0052CC] shrink-0 mt-0.5" />
                 <div>
                   <h3 className="text-sm font-bold text-[#0B1320]">Direct Customer Relationships</h3>
                   <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
