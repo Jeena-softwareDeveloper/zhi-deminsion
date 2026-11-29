@@ -169,22 +169,13 @@ export default function HomePage() {
       {/* 3. APPROVED PRODUCT CATALOGUE SHOWCASE (WITHOUT CATEGORY PILLS) */}
       <section className="bg-white py-12 sm:py-16 border-b border-slate-200">
         <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
-            <div>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0B1320] tracking-tight">
-                ZHI DIMENSION Product Range
-              </h2>
-              <p className="text-sm sm:text-base text-slate-600 mt-1.5 font-medium">
-                Thoughtfully manufactured products for agriculture, home &amp; residential, and industrial use.
-              </p>
-            </div>
-            <Link
-              href="/products"
-              className="text-sm font-bold text-[#0052CC] hover:text-[#003D99] inline-flex items-center gap-1.5 shrink-0 group"
-            >
-              <span>View All Products</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-            </Link>
+          <div className="mb-8">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0B1320] tracking-tight">
+              ZHI DIMENSION Product Range
+            </h2>
+            <p className="text-sm sm:text-base text-slate-600 mt-1.5 font-medium">
+              Thoughtfully manufactured products for agriculture, home &amp; residential, and industrial use.
+            </p>
           </div>
 
           {loadingProducts ? (
