@@ -47,6 +47,14 @@ export function ZhiLogo({
           sizes="(max-width: 768px) 44px, 56px"
           className="object-contain transition-transform duration-200 group-hover:scale-105"
         />
+        <span
+          aria-label="Trademark"
+          className={`absolute -top-0.5 -right-1.5 text-[6.5px] sm:text-[7.5px] font-extrabold tracking-tight leading-none pointer-events-none ${
+            isDark ? 'text-blue-300' : 'text-[#0066FF]'
+          }`}
+        >
+          TM
+        </span>
       </div>
 
       <div className="flex flex-col min-w-0">
