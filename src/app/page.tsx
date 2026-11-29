@@ -253,10 +253,10 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* 3 Category Cards Strip Positioned Cleanly Below Hero Banner */}
-        <div className="relative z-20 bg-[#F8FAFC] py-8 sm:py-10 lg:py-12">
+        {/* Category Cards Strip Positioned Cleanly Below Hero Banner */}
+        <div className="relative z-20 bg-[#F8FAFC] py-8 sm:py-10 lg:py-12 border-b border-slate-200/80">
           <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10">
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 lg:gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
               {categories.slice(0, 3).map((cat) => {
                 const { Icon, circleBg, fallbackImage, shortTitle } = getCategoryCardMeta(cat.name);
                 const categoryHref = `/products?category=${encodeURIComponent(cat.name)}`;
@@ -266,47 +266,49 @@ export default function HomePage() {
                   <Link
                     key={cat._id || cat.slug || cat.name}
                     href={categoryHref}
-                    className="group relative h-[190px] sm:h-[220px] lg:h-[245px] rounded-2xl overflow-hidden bg-white border border-slate-200/90 shadow-md shadow-slate-900/5 hover:shadow-xl hover:border-[#0052CC]/40 hover:-translate-y-0.5 transition-all flex items-center justify-between p-5 sm:p-6 lg:p-7 cursor-pointer"
+                    className="group relative h-[190px] sm:h-[220px] lg:h-[240px] rounded-2xl overflow-hidden bg-white border border-slate-200/90 shadow-md shadow-slate-900/5 hover:shadow-xl hover:border-[#0052CC]/50 hover:-translate-y-0.5 transition-all flex items-center justify-between p-5 sm:p-6 lg:p-7 cursor-pointer"
                   >
-                    {/* Category Background Photo */}
-                    <Image
-                      src={cardImg}
-                      alt={cat.name}
-                      fill
-                      className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                    />
-                    {/* Light Translucent Left Mist (Keeps Card Image Vibrant) */}
-                    <div
-                      className="absolute inset-0"
-                      style={{
-                        background:
-                          'linear-gradient(to right, rgba(255,255,255,0.74) 0%, rgba(255,255,255,0.48) 34%, rgba(255,255,255,0.14) 58%, rgba(255,255,255,0) 78%)',
-                      }}
-                    />
-
-                    {/* Top-Left Icon Badge + Title & Concise Subtitle */}
-                    <div className="relative z-10 flex flex-col justify-between h-full max-w-[68%]">
+                    {/* Category Background Photo with 100% Solid Crisp White Left Zone */}
+                    <div className="absolute inset-0 z-0">
+                      <Image
+                        src={cardImg}
+                        alt={cat.name}
+                        fill
+                        className="object-cover object-[80%_center] group-hover:scale-105 transition-transform duration-500"
+                      />
+                      {/* Solid White Left Zone for 100% Text Legibility */}
                       <div
-                        className={`w-11 h-11 sm:w-12 sm:h-12 rounded-full ${circleBg} text-white flex items-center justify-center shadow-md`}
+                        className="absolute inset-0"
+                        style={{
+                          background:
+                            'linear-gradient(to right, #ffffff 0%, #ffffff 44%, rgba(255,255,255,0.92) 58%, rgba(255,255,255,0.25) 78%, transparent 100%)',
+                        }}
+                      />
+                    </div>
+
+                    {/* Left Content: Solid High Contrast Dark Text, Zero Blur Aura */}
+                    <div className="relative z-10 flex flex-col justify-between h-full max-w-[62%]">
+                      <div
+                        className={`w-11 h-11 sm:w-12 sm:h-12 rounded-xl ${circleBg} text-white flex items-center justify-center shadow-xs shrink-0`}
                       >
                         <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
                       </div>
-                      <div className="space-y-1.5 [text-shadow:0_1px_10px_rgba(255,255,255,0.9)]">
-                        <h2 className="text-lg sm:text-xl lg:text-[22px] font-extrabold text-[#0B1E46] leading-tight group-hover:text-[#0052CC] transition-colors">
+                      <div className="space-y-1">
+                        <h3 className="text-base sm:text-lg lg:text-xl font-extrabold text-[#0B1E46] leading-tight tracking-tight group-hover:text-[#0052CC] transition-colors">
                           <span className="block">{shortTitle[0]}</span>
                           <span className="block">{shortTitle[1]}</span>
-                        </h2>
+                        </h3>
                         {cat.description && (
-                          <p className="text-xs sm:text-[13px] font-medium text-slate-800 leading-relaxed line-clamp-2">
+                          <p className="text-xs sm:text-[13px] font-medium text-slate-700 leading-snug line-clamp-2">
                             {cat.description}
                           </p>
                         )}
                       </div>
                     </div>
 
-                    {/* Bottom-Right White Circular Arrow */}
+                    {/* Bottom-Right Circular Arrow */}
                     <div className="relative z-10 self-end">
-                      <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white shadow-md border border-slate-100 flex items-center justify-center text-[#0B1E46] group-hover:bg-[#0052CC] group-hover:text-white transition-all">
+                      <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white shadow-md border border-slate-200/90 flex items-center justify-center text-[#0B1E46] group-hover:bg-[#0052CC] group-hover:text-white group-hover:border-[#0052CC] transition-all">
                         <ArrowRight className="w-4 h-4" />
                       </span>
                     </div>

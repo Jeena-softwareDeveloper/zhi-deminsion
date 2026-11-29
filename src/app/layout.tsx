@@ -1,19 +1,12 @@
 import type { Metadata } from 'next';
-import { DM_Sans, Tinos, JetBrains_Mono } from 'next/font/google';
+import { Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { AppShell } from '@/components/AppShell';
 
-const dmSans = DM_Sans({
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
   variable: '--font-sans',
-  display: 'swap',
-});
-
-const tinos = Tinos({
-  subsets: ['latin'],
-  weight: ['400', '700'],
-  fallback: ['Times New Roman', 'Georgia', 'serif'],
-  variable: '--font-heading',
   display: 'swap',
 });
 
@@ -50,13 +43,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${dmSans.variable} ${tinos.variable} ${jetbrainsMono.variable}`}
+      className={`${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
     >
       <head>
         <link rel="icon" href="/images/logo.png" />
       </head>
       <body
-        className={`${dmSans.className} font-sans antialiased text-slate-900 bg-white selection:bg-[#0052CC] selection:text-white`}
+        className={`${plusJakartaSans.className} font-sans antialiased text-slate-900 bg-white selection:bg-[#0052CC] selection:text-white`}
       >
         <AppShell>{children}</AppShell>
       </body>

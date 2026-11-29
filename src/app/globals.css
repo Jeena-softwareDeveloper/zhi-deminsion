@@ -17,10 +17,10 @@ html, body {
   text-rendering: optimizeLegibility;
 }
 
-/* Classic authoritative serif headings via Next.js font variable */
+/* Modern, sharp, bold sans-serif typography */
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-heading), 'Times New Roman', Georgia, serif;
-  letter-spacing: -0.015em;
+  font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  letter-spacing: -0.02em;
 }
 
 button, input, select, textarea {
