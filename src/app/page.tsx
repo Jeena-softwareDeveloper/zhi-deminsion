@@ -99,15 +99,15 @@ export default function HomePage() {
     <div className="flex flex-col bg-white text-slate-900">
       {/* 1. SUNLIT PRODUCT SHOWCASE HERO SECTION */}
       <section className="relative bg-white border-b border-slate-200/80">
-        <div className="relative min-h-[500px] sm:min-h-[560px] lg:min-h-[620px] flex items-center overflow-hidden bg-[#EAF3FF]">
-          {/* Full-Bleed Sunlit Outdoor Showcase Photo (Machinery, Table & Rack Fully Visible) */}
-          <div className="absolute inset-0 z-0">
+        <div className="relative sm:min-h-[560px] lg:min-h-[620px] flex flex-col sm:flex-row sm:items-center overflow-hidden bg-gradient-to-b from-[#EAF3FF] via-[#F4F9FF] to-white sm:bg-[#EAF3FF]">
+          {/* Desktop / Tablet Full-Bleed Sunlit Outdoor Showcase Photo */}
+          <div className="hidden sm:block absolute inset-0 z-0">
             <Image
               src="/images/Blue Agricultural Machine in Sunny Fields.png"
               alt="ZHI DIMENSION blue agricultural machine, stainless workbench, and heavy-duty shelving rack"
               fill
               priority
-              className="object-cover object-[70%_54%] sm:object-[72%_52%] lg:object-[75%_50%]"
+              className="object-cover object-[72%_52%] lg:object-[75%_50%]"
             />
             {/* Soft Frosted Readability Mist on Left (Keeps Natural Blue Sky & Horizon Visible) */}
             <div
@@ -126,10 +126,10 @@ export default function HomePage() {
             />
           </div>
 
-          <div className="relative z-10 max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-16 lg:py-20 w-full">
+          <div className="relative z-10 max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10 pt-8 pb-5 sm:py-16 lg:py-20 w-full">
             <div className="max-w-lg lg:max-w-xl space-y-4 sm:space-y-5">
               {/* Primary Display Headline */}
-              <h1 className="text-[34px] sm:text-[46px] lg:text-[54px] font-extrabold tracking-tight leading-[1.08] text-[#0B1E46]">
+              <h1 className="text-[32px] sm:text-[46px] lg:text-[54px] font-extrabold tracking-tight leading-[1.08] text-[#0B1E46]">
                 MADE FOR <span className="text-[#0052CC]">ZHI DIMENSION</span>
               </h1>
 
@@ -139,7 +139,7 @@ export default function HomePage() {
               </p>
 
               {/* Action Buttons: Blue Solid + White Outlined WhatsApp Quote */}
-              <div className="pt-1 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
+              <div className="pt-1 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
                 <Link
                   href="/products"
                   className="w-full sm:w-auto px-6 py-3 bg-[#0052CC] hover:bg-[#0044B8] text-white text-sm font-bold rounded-lg shadow-md shadow-blue-700/20 transition-colors inline-flex items-center justify-center gap-2"
@@ -160,32 +160,44 @@ export default function HomePage() {
               </div>
 
               {/* Bottom 3 Trust Highlights */}
-              <div className="pt-3 flex flex-wrap items-center gap-y-3 gap-x-5 sm:gap-x-0">
-                <div className="flex items-center gap-2.5 sm:pr-5 sm:mr-5 sm:border-r sm:border-slate-300/80">
-                  <ShieldCheck className="w-5 h-5 sm:w-6 sm:h-6 text-[#0052CC] shrink-0 stroke-[1.8]" />
-                  <div className="text-[11px] sm:text-xs font-bold text-[#0F172A] leading-tight">
+              <div className="pt-2 sm:pt-3 grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-0">
+                <div className="flex items-center gap-1.5 sm:gap-2.5 sm:pr-5 sm:mr-5 sm:border-r sm:border-slate-300/80">
+                  <ShieldCheck className="w-4 h-4 sm:w-6 sm:h-6 text-[#0052CC] shrink-0 stroke-[1.8]" />
+                  <div className="text-[10px] sm:text-xs font-bold text-[#0F172A] leading-tight">
                     <div>Quality</div>
                     <div>Manufacturing</div>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2.5 sm:pr-5 sm:mr-5 sm:border-r sm:border-slate-300/80">
-                  <CheckCircle2 className="w-5 h-5 sm:w-6 sm:h-6 text-[#0052CC] shrink-0 stroke-[1.8]" />
-                  <div className="text-[11px] sm:text-xs font-bold text-[#0F172A] leading-tight">
+                <div className="flex items-center gap-1.5 sm:gap-2.5 sm:pr-5 sm:mr-5 sm:border-r sm:border-slate-300/80">
+                  <CheckCircle2 className="w-4 h-4 sm:w-6 sm:h-6 text-[#0052CC] shrink-0 stroke-[1.8]" />
+                  <div className="text-[10px] sm:text-xs font-bold text-[#0F172A] leading-tight">
                     <div>Long-Lasting</div>
                     <div>Performance</div>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2.5">
-                  <Truck className="w-5 h-5 sm:w-6 sm:h-6 text-[#0052CC] shrink-0 stroke-[1.8]" />
-                  <div className="text-[11px] sm:text-xs font-bold text-[#0F172A] leading-tight">
+                <div className="flex items-center gap-1.5 sm:gap-2.5">
+                  <Truck className="w-4 h-4 sm:w-6 sm:h-6 text-[#0052CC] shrink-0 stroke-[1.8]" />
+                  <div className="text-[10px] sm:text-xs font-bold text-[#0F172A] leading-tight">
                     <div>Bulk Orders</div>
                     <div>Welcome</div>
                   </div>
                 </div>
               </div>
             </div>
+          </div>
+
+          {/* Mobile Showcase Photo: Unobstructed Clean View of Machine, Table & Rack */}
+          <div className="sm:hidden relative w-full aspect-[16/9] overflow-hidden bg-[#EAF3FF]">
+            <Image
+              src="/images/Blue Agricultural Machine in Sunny Fields.png"
+              alt="ZHI DIMENSION blue agricultural machine, stainless workbench, and heavy-duty shelving rack"
+              fill
+              priority
+              className="object-cover object-[76%_58%]"
+            />
+            <div className="absolute inset-x-0 top-0 h-8 bg-gradient-to-b from-white via-white/30 to-transparent pointer-events-none" />
           </div>
         </div>
       </section>
