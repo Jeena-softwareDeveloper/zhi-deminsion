@@ -10,8 +10,6 @@ import {
   Truck,
   Package,
   PhoneCall,
-  Settings,
-  Layers,
   Factory,
   Leaf,
   Home,
@@ -175,18 +173,16 @@ export default function HomePage() {
       </section>
 
       {/* 2. KEY HIGHLIGHTS / STATS STRIP */}
-      <section className="bg-white py-8 sm:py-10 border-b border-slate-200/80">
+      <section className="bg-white py-6 sm:py-8 border-b border-slate-200/80">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10">
-          <div className="grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-slate-200 text-center">
+          <div className="grid grid-cols-2 divide-x divide-slate-200 text-center max-w-2xl mx-auto">
             {[
-              { value: `${products.length}+`, label: 'Products', Icon: Settings },
-              { value: `${categories.length}`, label: 'Product Lines', Icon: Layers },
               { value: '100%', label: 'Direct Manufacturer', Icon: Factory },
               { value: 'Pan India', label: 'Bulk Supply', Icon: Truck },
             ].map((stat) => {
               const StatIcon = stat.Icon;
               return (
-                <div key={stat.label} className="py-4 md:py-1 px-3 flex flex-col items-center justify-center space-y-1.5">
+                <div key={stat.label} className="py-2 px-3 flex flex-col items-center justify-center space-y-1.5">
                   <StatIcon className="w-6 h-6 sm:w-7 sm:h-7 text-[#0052CC] stroke-[1.7] mb-0.5" />
                   <div className="text-2xl sm:text-3xl font-extrabold text-[#0052CC] tracking-tight leading-none whitespace-nowrap">
                     {stat.value}
@@ -223,8 +219,8 @@ export default function HomePage() {
                     displayedCategories.length === 1
                       ? 'col-span-2 sm:col-span-3'
                       : isLoneItem
-                      ? 'col-span-2 sm:col-span-1'
-                      : 'col-span-1';
+                        ? 'col-span-2 sm:col-span-1'
+                        : 'col-span-1';
 
                   return (
                     <Link
