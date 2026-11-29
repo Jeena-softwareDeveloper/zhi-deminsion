@@ -9,7 +9,7 @@ import {
   PhoneCall,
   CheckCircle2,
   ChevronRight,
-  ArrowDown,
+  ChevronDown,
   Rocket,
 } from 'lucide-react';
 
@@ -53,7 +53,7 @@ const FLOW_STEPS = [
 ];
 
 /**
- * Interactive animated 6-step bulk ordering pipeline with flying rocket progress indicator across all viewports.
+ * Interactive animated 6-step bulk ordering pipeline with rocket indicator pulling downward through each step.
  */
 export function BulkOrderFlow() {
   const [activeStep, setActiveStep] = useState(0);
@@ -75,54 +75,16 @@ export function BulkOrderFlow() {
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
-      {/* Animated Rocket Progress Track (Visible on Mobile, Tablet & Desktop) */}
-      <div className="max-w-4xl mx-auto mb-8 sm:mb-10 px-4">
-        <div className="flex items-center justify-between text-[11px] sm:text-xs font-semibold text-blue-100/90 mb-3">
-          <span>Step {FLOW_STEPS[activeStep].step} of 06</span>
-          <span className="text-white font-bold">{FLOW_STEPS[activeStep].title}</span>
-        </div>
-
-        <div className="relative h-2 bg-white/15 rounded-full flex items-center">
-          {/* Glowing Animated Progress Fill */}
-          <div
-            className="h-full bg-gradient-to-r from-[#60A5FA] via-[#3B82F6] to-[#25D366] rounded-full transition-all duration-700 ease-out"
-            style={{ width: `${progressPercent}%` }}
-          />
-
-          {/* Milestone Dots */}
-          <div className="absolute inset-0 flex items-center justify-between">
-            {FLOW_STEPS.map((item, idx) => (
-              <button
-                key={item.step}
-                type="button"
-                onClick={() => setActiveStep(idx)}
-                aria-label={`Go to Step ${item.step}: ${item.title}`}
-                className={`w-3 h-3 rounded-full transition-all duration-300 cursor-pointer ${
-                  idx <= activeStep
-                    ? 'bg-white scale-110 shadow-xs'
-                    : 'bg-blue-200/40 hover:bg-white/70'
-                }`}
-              />
-            ))}
-          </div>
-
-          {/* Flying Rocket Indicator Riding the Progress Tip */}
-          <div
-            className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 transition-all duration-700 ease-out z-20 pointer-events-none"
-            style={{ left: `${progressPercent}%` }}
-          >
-            <div className="relative flex items-center justify-center">
-              <span className="absolute w-9 h-9 rounded-full bg-sky-400/40 animate-ping" />
-              <span className="relative w-8 h-8 rounded-full bg-white text-[#0052CC] shadow-[0_0_16px_rgba(96,165,250,0.9)] border border-blue-200 flex items-center justify-center">
-                <Rocket className="w-4 h-4 rotate-45" />
-              </span>
-            </div>
-          </div>
-        </div>
+      {/* Desktop Animated Connector Track Behind Cards */}
+      <div className="hidden lg:block absolute top-6 left-[8%] right-[8%] h-0.5 bg-white/20 z-0 overflow-hidden rounded-full">
+        <div
+          className="h-full bg-gradient-to-r from-[#60A5FA] via-[#3B82F6] to-[#25D366] transition-all duration-700 ease-out"
+          style={{ width: `${progressPercent}%` }}
+        />
       </div>
 
       {/* Step Cards Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-3.5 relative z-10">
+      <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-6 gap-1.5 sm:gap-3.5 relative z-10">
         {FLOW_STEPS.map((item, idx) => {
           const Icon = item.Icon;
           const isActive = idx === activeStep;
@@ -135,13 +97,13 @@ export function BulkOrderFlow() {
                 onClick={() => setActiveStep(idx)}
                 className={`relative rounded-xl p-4 border transition-all duration-500 flex flex-col cursor-pointer ${
                   isActive
-                    ? 'bg-white border-sky-300 ring-2 ring-sky-300/70 shadow-xl shadow-black/25 -translate-y-1'
+                    ? 'bg-white border-sky-300 ring-2 ring-sky-300/70 shadow-xl shadow-black/25 -translate-y-0.5'
                     : isCompleted
                     ? 'bg-white border-blue-200 shadow-md shadow-black/15'
                     : 'bg-white/95 border-white/20 shadow-sm shadow-black/10 hover:bg-white'
                 }`}
               >
-                {/* Step Node Badge + Animated Pulse */}
+                {/* Step Node Badge + Rocket Animation in Dot Position */}
                 <div className="flex items-center justify-between mb-3">
                   <div className="relative flex items-center gap-2">
                     <span
@@ -166,19 +128,28 @@ export function BulkOrderFlow() {
                     </span>
                   </div>
 
-                  {isActive && (
-                    <span className="relative flex h-2.5 w-2.5">
+                  {/* Rocket Indicator Placed Directly Where the Dot Was */}
+                  {isActive ? (
+                    <span className="relative flex items-center justify-center w-7 h-7 animate-rocket-down">
                       <span
-                        className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${
+                        className={`animate-ping absolute inline-flex h-6 w-6 rounded-full opacity-50 ${
                           isWhatsAppStep ? 'bg-[#25D366]' : 'bg-[#0052CC]'
                         }`}
                       />
                       <span
-                        className={`relative inline-flex rounded-full h-2.5 w-2.5 ${
-                          isWhatsAppStep ? 'bg-[#25D366]' : 'bg-[#0052CC]'
+                        className={`relative inline-flex items-center justify-center w-7 h-7 rounded-full shadow-sm ${
+                          isWhatsAppStep
+                            ? 'bg-[#25D366] text-white'
+                            : 'bg-[#0052CC] text-white'
                         }`}
-                      />
+                      >
+                        <Rocket className="w-3.5 h-3.5 rotate-[135deg] lg:rotate-45" />
+                      </span>
                     </span>
+                  ) : isCompleted ? (
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#0052CC]/30" />
+                  ) : (
+                    <span className="w-2 h-2 rounded-full bg-slate-200" />
                   )}
                 </div>
 
@@ -208,14 +179,23 @@ export function BulkOrderFlow() {
                 )}
               </div>
 
-              {/* Mobile Vertical Flow Arrow Connector Between Cards */}
+              {/* Mobile Vertical Downward Flow Trail Pulling Down Step-by-Step */}
               {idx < FLOW_STEPS.length - 1 && (
-                <div className="flex sm:hidden items-center justify-center py-0.5">
-                  <ArrowDown
-                    aria-hidden="true"
-                    className={`w-4 h-4 transition-all duration-500 ${
+                <div className="flex sm:hidden flex-col items-center justify-center py-0.5">
+                  <div
+                    className={`w-0.5 h-3 rounded-full transition-colors duration-500 ${
                       isActive
-                        ? 'text-sky-300 animate-bounce'
+                        ? 'bg-sky-300'
+                        : isCompleted
+                        ? 'bg-blue-200/80'
+                        : 'bg-white/25'
+                    }`}
+                  />
+                  <ChevronDown
+                    aria-hidden="true"
+                    className={`w-4 h-4 -mt-1 transition-all duration-500 ${
+                      isActive
+                        ? 'text-sky-300 animate-rocket-down'
                         : isCompleted
                         ? 'text-blue-200'
                         : 'text-white/35'
