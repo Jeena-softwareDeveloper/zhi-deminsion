@@ -83,37 +83,40 @@ function ProductsPageContent() {
     setIsBulkModalOpen(true);
   };
 
-  const activeCategoryNames = categories.filter((c) => c !== 'All');
-  const categorySummary =
-    activeCategoryNames.length > 1
-      ? `${activeCategoryNames.slice(0, -1).join(', ')}, and ${activeCategoryNames[activeCategoryNames.length - 1]}`
-      : activeCategoryNames[0] || 'manufactured';
-
   return (
-    <div className="bg-white min-h-screen py-6 lg:py-8">
+    <div className="bg-white min-h-screen py-4 sm:py-6 lg:py-8">
       <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10">
-        {/* Page Header */}
-        <div className="mb-4 max-w-3xl">
+        {/* Compact Page Header + Search */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
           <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0B1320] tracking-tight">
             Our Products
           </h1>
-          <p className="text-slate-600 text-sm mt-1">
-            Practical, reliable products manufactured under the ZHI DIMENSION brand across {categorySummary} for bulk orders.
-          </p>
+
+          <div className="relative w-full sm:w-72">
+            <Search className="absolute left-3.5 top-2.5 w-4 h-4 text-slate-400" />
+            <input
+              type="text"
+              placeholder="Search products..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full pl-10 pr-4 py-2 bg-[#F8FAFC] border border-slate-200 rounded-xl text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0052CC]/20 focus:border-[#0052CC]"
+            />
+          </div>
         </div>
 
-        {/* Category Filter Tabs & Search */}
-        <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 mb-6 pb-3.5 border-b border-slate-200">
-          <div className="flex flex-wrap items-center gap-2">
+        {/* Double-Row Horizontally Scrollable Category Filter Pills */}
+        <div className="mb-5 pb-3 border-b border-slate-200 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+          <div className="grid grid-rows-2 lg:grid-rows-1 grid-flow-col auto-cols-max gap-2 w-max min-w-full">
             {categories.map((cat) => {
               const isActive = activeCategory === cat;
               return (
                 <button
                   key={cat}
+                  type="button"
                   onClick={() => setActiveCategory(cat)}
-                  className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                  className={`px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                     isActive
-                      ? 'bg-[#0052CC] text-white'
+                      ? 'bg-[#0052CC] text-white shadow-xs'
                       : 'bg-[#F8FAFC] text-slate-700 hover:bg-slate-100 border border-slate-200'
                   }`}
                 >
@@ -121,17 +124,6 @@ function ProductsPageContent() {
                 </button>
               );
             })}
-          </div>
-
-          <div className="relative w-full md:w-72">
-            <Search className="absolute left-3.5 top-2.5 w-4 h-4 text-slate-400" />
-            <input
-              type="text"
-              placeholder="Search products..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 bg-[#F8FAFC] border border-slate-200 rounded-lg text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0052CC]/20 focus:border-[#0052CC]"
-            />
           </div>
         </div>
 
