@@ -81,14 +81,6 @@ export default function HomePage() {
 
           <div className="relative z-10 max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-16 lg:py-20 w-full">
             <div className="max-w-lg lg:max-w-xl space-y-4 sm:space-y-5">
-              {/* Eyebrow Label + Horizontal Accent Line */}
-              <div className="flex items-center gap-3">
-                <span className="text-[11px] sm:text-xs font-bold tracking-[0.16em] uppercase text-[#1E3A5F]">
-                  Industrial &amp; Agriculture Solutions
-                </span>
-                <span className="h-[1px] w-12 sm:w-16 bg-blue-300" />
-              </div>
-
               {/* Primary Display Headline */}
               <h1 className="text-[34px] sm:text-[46px] lg:text-[54px] font-extrabold tracking-tight leading-[1.08] text-[#0B1E46]">
                 MADE FOR <span className="text-[#0052CC]">ZHI DIMENSION</span>
@@ -156,9 +148,6 @@ export default function HomePage() {
         <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
             <div>
-              <span className="text-xs font-bold tracking-[0.16em] uppercase text-[#0052CC] block mb-1">
-                Direct Manufacturer Catalogue
-              </span>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0B1320] tracking-tight">
                 ZHI DIMENSION Product Range
               </h2>
@@ -245,9 +234,6 @@ export default function HomePage() {
       <section className="bg-[#F8FAFC] py-12 sm:py-16 border-b border-slate-200">
         <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
-            <span className="text-xs font-bold tracking-[0.16em] uppercase text-[#0052CC] block mb-1">
-              Transparent &amp; Reliable
-            </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1320]">
               How Bulk Orders Work
             </h2>
@@ -265,9 +251,6 @@ export default function HomePage() {
         <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-4">
-              <span className="text-xs font-bold tracking-[0.16em] uppercase text-[#0052CC] block mb-1">
-                About ZHI DIMENSION
-              </span>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1320] leading-tight">
                 Practical Products. Powerful Solutions.
               </h2>
