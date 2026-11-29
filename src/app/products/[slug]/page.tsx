@@ -9,10 +9,10 @@ import {
   Loader2,
   FileText,
   Package,
-  Layers,
+  ArrowRight,
 } from 'lucide-react';
 import { initialProducts } from '@/lib/data/initialData';
-import { getProductWhatsAppUrl, getIndividualOrderWhatsAppUrl } from '@/lib/brand';
+import { getProductWhatsAppUrl } from '@/lib/brand';
 
 export default function ProductDetailPage() {
   const params = useParams();
@@ -89,7 +89,6 @@ export default function ProductDetailPage() {
     ? Object.entries(product.specifications).filter(([, val]) => String(val).trim() !== '')
     : [];
   const bulkWhatsappHref = getProductWhatsAppUrl(product.name, product.category);
-  const individualWhatsappHref = getIndividualOrderWhatsAppUrl(product.name, product.category);
 
   return (
     <div className="bg-white min-h-screen py-5 sm:py-8 lg:py-10">
@@ -151,26 +150,17 @@ export default function ProductDetailPage() {
               </p>
             </div>
 
-            {/* Order Options: Clean Same-Row Buttons (Bulk Order & Place Order) */}
-            <div className="grid grid-cols-2 gap-3 pt-1">
+            {/* Single Clean Primary Action: Place Bulk Order */}
+            <div className="pt-1">
               <a
                 href={bulkWhatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-3.5 px-4 rounded-xl bg-[#0052CC] hover:bg-[#003D99] text-white text-xs sm:text-sm font-bold shadow-md shadow-blue-700/15 transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap"
+                className="w-full sm:w-auto sm:min-w-[260px] py-3.5 px-7 rounded-xl bg-[#0052CC] hover:bg-[#003D99] text-white text-sm sm:text-base font-bold shadow-md shadow-blue-700/20 transition-all inline-flex items-center justify-center gap-2.5 group"
               >
-                <Layers className="w-4 h-4 shrink-0" />
-                <span>Bulk Order</span>
-              </a>
-
-              <a
-                href={individualWhatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full py-3.5 px-4 rounded-xl bg-white hover:bg-[#EFF6FF] text-[#0052CC] border-2 border-[#0052CC] text-xs sm:text-sm font-bold transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap"
-              >
-                <MessageCircle className="w-4 h-4 shrink-0" />
-                <span>Place Order</span>
+                <MessageCircle className="w-5 h-5 shrink-0" />
+                <span>Place Bulk Order</span>
+                <ArrowRight className="w-4 h-4 shrink-0 group-hover:translate-x-0.5 transition-transform" />
               </a>
             </div>
 
