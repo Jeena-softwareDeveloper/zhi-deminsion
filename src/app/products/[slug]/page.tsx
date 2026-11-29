@@ -151,46 +151,26 @@ export default function ProductDetailPage() {
               </p>
             </div>
 
-            {/* Order Options: Only Bulk Order & Individual Order */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
+            {/* Order Options: Clean Same-Row Buttons (Bulk Order & Place Order) */}
+            <div className="grid grid-cols-2 gap-3 pt-1">
               <a
                 href={bulkWhatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex flex-col justify-between p-4 sm:p-5 rounded-2xl bg-[#0052CC] hover:bg-[#003D99] text-white shadow-md shadow-blue-700/15 transition-all group"
+                className="w-full py-3.5 px-4 rounded-xl bg-[#0052CC] hover:bg-[#003D99] text-white text-xs sm:text-sm font-bold shadow-md shadow-blue-700/15 transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap"
               >
-                <div className="flex items-center justify-between gap-2 mb-2">
-                  <span className="text-base font-extrabold tracking-tight">Bulk Order</span>
-                  <Layers className="w-5 h-5 text-blue-200 shrink-0" />
-                </div>
-                <p className="text-xs text-blue-100 leading-snug mb-3">
-                  Commercial &amp; wholesale volume enquiries directly on WhatsApp.
-                </p>
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-white">
-                  <MessageCircle className="w-4 h-4 shrink-0" />
-                  <span>Order via WhatsApp</span>
-                </span>
+                <Layers className="w-4 h-4 shrink-0" />
+                <span>Bulk Order</span>
               </a>
 
               <a
                 href={individualWhatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex flex-col justify-between p-4 sm:p-5 rounded-2xl bg-white hover:bg-[#EFF6FF] text-[#0B1320] border-2 border-[#0052CC] transition-all group"
+                className="w-full py-3.5 px-4 rounded-xl bg-white hover:bg-[#EFF6FF] text-[#0052CC] border-2 border-[#0052CC] text-xs sm:text-sm font-bold transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap"
               >
-                <div className="flex items-center justify-between gap-2 mb-2">
-                  <span className="text-base font-extrabold tracking-tight text-[#0B1E46]">
-                    Direct Unit Order
-                  </span>
-                  <Package className="w-5 h-5 text-[#0052CC] shrink-0" />
-                </div>
-                <p className="text-xs text-slate-600 leading-snug mb-3">
-                  Order a single unit or product sample directly with our team.
-                </p>
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0052CC]">
-                  <MessageCircle className="w-4 h-4 shrink-0" />
-                  <span>Order 1 Unit on WhatsApp</span>
-                </span>
+                <MessageCircle className="w-4 h-4 shrink-0" />
+                <span>Place Order</span>
               </a>
             </div>
 

@@ -139,7 +139,7 @@ export function getIndividualOrderWhatsAppUrl(
   category?: string
 ): string {
   const details = [
-    `Hello ZHI DIMENSION, I would like to place an Individual Order (1 unit) for *${productName}*`,
+    `Hello ZHI DIMENSION, I would like to place an order for *${productName}*`,
     category ? ` (${category})` : '',
     '. Please share product availability and order details.',
   ].join('');
