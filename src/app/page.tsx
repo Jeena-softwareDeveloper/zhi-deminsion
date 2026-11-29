@@ -29,7 +29,7 @@ export default function HomePage() {
     async function loadHomepageData() {
       setLoadingProducts(true);
       try {
-        const prodRes = await fetch('/api/products?limit=12', { cache: 'no-store' });
+        const prodRes = await fetch('/api/products?limit=100', { cache: 'no-store' });
         const prodData = await prodRes.json();
         if (prodData.success && Array.isArray(prodData.products) && prodData.products.length > 0) {
           setProducts(prodData.products);
@@ -143,7 +143,30 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. APPROVED PRODUCT CATALOGUE SHOWCASE (WITHOUT CATEGORY PILLS) */}
+      {/* 2. KEY HIGHLIGHTS / STATS STRIP */}
+      <section className="bg-[#F8FAFC] py-8 sm:py-10 border-b border-slate-200/80">
+        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 text-center">
+            {[
+              { value: `${products.length}+`, label: 'Manufactured Products' },
+              { value: '5', label: 'Product Lines' },
+              { value: '100%', label: 'Direct Manufacturer' },
+              { value: 'Pan India', label: 'Bulk Order Supply' },
+            ].map((stat) => (
+              <div key={stat.label} className="space-y-1">
+                <div className="text-[28px] sm:text-4xl lg:text-[42px] font-extrabold text-[#F97316] tracking-tight leading-none whitespace-nowrap">
+                  {stat.value}
+                </div>
+                <div className="text-xs sm:text-sm font-medium text-slate-700 pt-1">
+                  {stat.label}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. APPROVED PRODUCT CATALOGUE SHOWCASE (WITHOUT CATEGORY PILLS) */}
       <section className="bg-white py-12 sm:py-16 border-b border-slate-200">
         <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
