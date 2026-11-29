@@ -99,26 +99,36 @@ export default function HomePage() {
     <div className="flex flex-col bg-white text-slate-900">
       {/* 1. SUNLIT PRODUCT SHOWCASE HERO SECTION */}
       <section className="relative bg-white border-b border-slate-200/80">
-        <div className="relative sm:min-h-[560px] lg:min-h-[620px] flex flex-col sm:flex-row sm:items-center overflow-hidden bg-gradient-to-b from-[#EAF3FF] via-[#F4F9FF] to-white sm:bg-[#EAF3FF]">
-          {/* Desktop / Tablet Full-Bleed Sunlit Outdoor Showcase Photo */}
-          <div className="hidden sm:block absolute inset-0 z-0">
+        <div className="relative min-h-[430px] sm:min-h-[560px] lg:min-h-[620px] flex items-start sm:items-center overflow-hidden bg-[#EAF3FF]">
+          {/* Full-Bleed Sunlit Outdoor Showcase Photo (Unified Desktop & Mobile) */}
+          <div className="absolute inset-0 z-0">
             <Image
               src="/images/Blue Agricultural Machine in Sunny Fields.png"
               alt="ZHI DIMENSION blue agricultural machine, stainless workbench, and heavy-duty shelving rack"
               fill
               priority
-              className="object-cover object-[72%_52%] lg:object-[75%_50%]"
+              className="object-cover object-[76%_92%] sm:object-[72%_52%] lg:object-[75%_50%]"
             />
-            {/* Soft Frosted Readability Mist on Left (Keeps Natural Blue Sky & Horizon Visible) */}
+
+            {/* Mobile Top-Down Readability Fade (Keeps Machinery Clear Below Text) */}
             <div
-              className="absolute inset-0 backdrop-blur-[1.5px]"
+              className="sm:hidden absolute inset-0"
+              style={{
+                background:
+                  'linear-gradient(to bottom, rgba(244,249,255,0.92) 0%, rgba(255,255,255,0.86) 36%, rgba(255,255,255,0.56) 54%, rgba(255,255,255,0.12) 72%, rgba(255,255,255,0) 88%)',
+              }}
+            />
+
+            {/* Desktop Soft Frosted Readability Mist on Left */}
+            <div
+              className="hidden sm:block absolute inset-0 backdrop-blur-[1.5px]"
               style={{
                 maskImage: 'linear-gradient(to right, black 0%, black 20%, transparent 42%)',
                 WebkitMaskImage: 'linear-gradient(to right, black 0%, black 20%, transparent 42%)',
               }}
             />
             <div
-              className="absolute inset-0"
+              className="hidden sm:block absolute inset-0"
               style={{
                 background:
                   'linear-gradient(to right, rgba(244,249,255,0.85) 0%, rgba(255,255,255,0.78) 22%, rgba(255,255,255,0.45) 36%, rgba(255,255,255,0.1) 48%, rgba(255,255,255,0) 60%)',
@@ -126,41 +136,41 @@ export default function HomePage() {
             />
           </div>
 
-          <div className="relative z-10 max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10 pt-8 pb-5 sm:py-16 lg:py-20 w-full">
-            <div className="max-w-lg lg:max-w-xl space-y-4 sm:space-y-5">
+          <div className="relative z-10 max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10 pt-7 pb-44 sm:py-16 lg:py-20 w-full">
+            <div className="max-w-lg lg:max-w-xl space-y-3 sm:space-y-5">
               {/* Primary Display Headline */}
-              <h1 className="text-[32px] sm:text-[46px] lg:text-[54px] font-extrabold tracking-tight leading-[1.08] text-[#0B1E46]">
+              <h1 className="text-[28px] sm:text-[46px] lg:text-[54px] font-extrabold tracking-tight leading-[1.08] text-[#0B1E46]">
                 MADE FOR <span className="text-[#0052CC]">ZHI DIMENSION</span>
               </h1>
 
               {/* Subtitle */}
-              <p className="text-sm sm:text-base lg:text-[17px] text-slate-700 font-medium leading-relaxed max-w-md">
+              <p className="text-xs sm:text-base lg:text-[17px] text-slate-700 font-medium leading-relaxed max-w-md">
                 Thoughtfully manufactured products for agriculture, home, and industrial use.
               </p>
 
-              {/* Action Buttons: Blue Solid + White Outlined WhatsApp Quote */}
-              <div className="pt-1 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
+              {/* Action Buttons: Compact Side-by-Side on Mobile & Desktop */}
+              <div className="pt-0.5 sm:pt-1 flex flex-row flex-wrap items-center gap-2.5 sm:gap-3">
                 <Link
                   href="/products"
-                  className="w-full sm:w-auto px-6 py-3 bg-[#0052CC] hover:bg-[#0044B8] text-white text-sm font-bold rounded-lg shadow-md shadow-blue-700/20 transition-colors inline-flex items-center justify-center gap-2"
+                  className="px-4 py-2.5 sm:px-6 sm:py-3 bg-[#0052CC] hover:bg-[#0044B8] text-white text-xs sm:text-sm font-bold rounded-lg shadow-md shadow-blue-700/20 transition-colors inline-flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap"
                 >
                   <span>Explore Our Products</span>
-                  <ArrowRight className="w-4 h-4 shrink-0" />
+                  <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                 </Link>
 
                 <a
                   href={getWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto px-6 py-3 bg-white hover:bg-slate-50 text-[#0B1E46] border border-slate-300/90 text-sm font-bold rounded-lg shadow-xs transition-colors inline-flex items-center justify-center gap-2"
+                  className="px-4 py-2.5 sm:px-6 sm:py-3 bg-white/95 hover:bg-slate-50 text-[#0B1E46] border border-slate-300/90 text-xs sm:text-sm font-bold rounded-lg shadow-xs transition-colors inline-flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap"
                 >
-                  <WhatsAppIcon className="w-4 h-4 text-[#16A34A] shrink-0" />
+                  <WhatsAppIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#16A34A] shrink-0" />
                   <span>Enquire on WhatsApp</span>
                 </a>
               </div>
 
               {/* Bottom 3 Trust Highlights */}
-              <div className="pt-2 sm:pt-3 grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-0">
+              <div className="pt-1.5 sm:pt-3 flex flex-wrap items-center gap-y-2 gap-x-4 sm:gap-0">
                 <div className="flex items-center gap-1.5 sm:gap-2.5 sm:pr-5 sm:mr-5 sm:border-r sm:border-slate-300/80">
                   <ShieldCheck className="w-4 h-4 sm:w-6 sm:h-6 text-[#0052CC] shrink-0 stroke-[1.8]" />
                   <div className="text-[10px] sm:text-xs font-bold text-[#0F172A] leading-tight">
@@ -186,18 +196,6 @@ export default function HomePage() {
                 </div>
               </div>
             </div>
-          </div>
-
-          {/* Mobile Showcase Photo: Unobstructed Clean View of Machine, Table & Rack */}
-          <div className="sm:hidden relative w-full aspect-[16/9] overflow-hidden bg-[#EAF3FF]">
-            <Image
-              src="/images/Blue Agricultural Machine in Sunny Fields.png"
-              alt="ZHI DIMENSION blue agricultural machine, stainless workbench, and heavy-duty shelving rack"
-              fill
-              priority
-              className="object-cover object-[76%_58%]"
-            />
-            <div className="absolute inset-x-0 top-0 h-8 bg-gradient-to-b from-white via-white/30 to-transparent pointer-events-none" />
           </div>
         </div>
       </section>
