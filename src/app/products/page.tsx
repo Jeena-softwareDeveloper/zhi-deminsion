@@ -4,7 +4,7 @@ import React, { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { QuoteModal } from '@/components/QuoteModal';
 import { ProductCard, ProductCardData } from '@/components/ProductCard';
-import { Search, Loader2, Package } from 'lucide-react';
+import { Loader2, Package } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 import { initialProducts } from '@/lib/data/initialData';
 import { APPROVED_CATEGORIES, getWhatsAppUrl } from '@/lib/brand';
@@ -84,25 +84,22 @@ function ProductsPageContent() {
   };
 
   return (
-    <div className="bg-white min-h-screen py-4 sm:py-6 lg:py-8">
+    <div className="bg-white min-h-screen py-4 sm:py-6">
       <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10">
-        {/* Compact Page Header + Search */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0B1320] tracking-tight">
-            Our Products
-          </h1>
-
-          <div className="relative w-full sm:w-72">
-            <Search className="absolute left-3.5 top-2.5 w-4 h-4 text-slate-400" />
-            <input
-              type="text"
-              placeholder="Search products..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 bg-[#F8FAFC] border border-slate-200 rounded-xl text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0052CC]/20 focus:border-[#0052CC]"
-            />
+        {searchQuery.trim() && (
+          <div className="mb-3 flex items-center justify-between bg-[#F8FAFC] border border-slate-200 rounded-lg px-3.5 py-2 text-xs text-slate-600">
+            <span>
+              Showing results for <strong className="text-[#0B1320]">&ldquo;{searchQuery}&rdquo;</strong>
+            </span>
+            <button
+              type="button"
+              onClick={() => setSearchQuery('')}
+              className="text-[#0052CC] font-bold hover:underline cursor-pointer rounded-lg"
+            >
+              Clear
+            </button>
           </div>
-        </div>
+        )}
 
         {/* Double-Row Horizontally Scrollable Category Filter Pills */}
         <div className="mb-5 pb-3 border-b border-slate-200 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
