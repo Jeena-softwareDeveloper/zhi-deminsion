@@ -9,9 +9,7 @@ import {
   Package,
   Layers,
   Boxes,
-  ClipboardList,
   FileSpreadsheet,
-  Users,
   Settings,
   LogOut,
   Menu,
@@ -26,9 +24,7 @@ const navItems = [
   { label: 'Products', href: '/admin/products', icon: Package },
   { label: 'Categories', href: '/admin/categories', icon: Layers },
   { label: 'Inventory', href: '/admin/inventory', icon: Boxes },
-  { label: 'Enquiries', href: '/admin/enquiries', icon: ClipboardList },
   { label: 'Quotations', href: '/admin/quotations', icon: FileSpreadsheet },
-  { label: 'Users', href: '/admin/users', icon: Users },
   { label: 'Settings', href: '/admin/settings', icon: Settings },
 ];
 
