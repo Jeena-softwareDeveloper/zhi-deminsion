@@ -31,9 +31,10 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ["var(--font-sans)", "system-ui", "-apple-system", "BlinkMacSystemFont", '"Segoe UI"', "Roboto", "sans-serif"],
-        heading: ["var(--font-sans)", "system-ui", "-apple-system", "BlinkMacSystemFont", '"Segoe UI"', "Roboto", "sans-serif"],
-        display: ["var(--font-sans)", "system-ui", "-apple-system", "BlinkMacSystemFont", '"Segoe UI"', "Roboto", "sans-serif"],
+        sans: ["var(--font-sans)", '"Times New Roman"', "Georgia", "serif"],
+        heading: ["var(--font-sans)", '"Times New Roman"', "Georgia", "serif"],
+        display: ["var(--font-sans)", '"Times New Roman"', "Georgia", "serif"],
+        serif: ["var(--font-sans)", '"Times New Roman"', "Georgia", "serif"],
         mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
       },
       letterSpacing: {

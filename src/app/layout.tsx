@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
-import { Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
+import { Tinos, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { AppShell } from '@/components/AppShell';
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const tinos = Tinos({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
+  weight: ['400', '700'],
+  style: ['normal', 'italic'],
+  fallback: ['Times New Roman', 'Georgia', 'serif'],
   variable: '--font-sans',
   display: 'swap',
 });
@@ -43,13 +45,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
+      className={`${tinos.variable} ${jetbrainsMono.variable}`}
     >
       <head>
         <link rel="icon" href="/images/logo.png" />
       </head>
       <body
-        className={`${plusJakartaSans.className} font-sans antialiased text-slate-900 bg-white selection:bg-[#0052CC] selection:text-white`}
+        className={`${tinos.className} font-sans antialiased text-slate-900 bg-white selection:bg-[#0052CC] selection:text-white`}
       >
         <AppShell>{children}</AppShell>
       </body>
