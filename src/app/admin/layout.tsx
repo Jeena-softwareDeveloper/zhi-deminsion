@@ -151,10 +151,12 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
         </div>
       )}
 
-      {/* 2. RIGHT CONTAINER (HEADER + SCROLLABLE MAIN CONTENT) */}
+      {/* 2. RIGHT CONTAINER (STICKY HEADER + SCROLLABLE MAIN CONTENT) */}
       <div className="flex-1 min-h-screen lg:h-screen flex flex-col min-w-0 lg:overflow-hidden">
-        {/* FIXED TOP HEADER (Contains Title, Badge/Alert, Controls & Actions with rounded-lg buttons) */}
-        <header className="h-16 bg-white border-b border-slate-200 px-3 sm:px-6 lg:px-8 flex items-center justify-between shrink-0 z-30 gap-2 sm:gap-3">
+        {/* STICKY TOP HEADER WRAPPER (Keeps Header & Mobile Controls Pinned on Scroll) */}
+        <div className="sticky top-0 z-30 shrink-0 bg-white shadow-2xs">
+          {/* TOP HEADER (Contains Title, Badge/Alert, Controls & Actions with rounded-lg buttons) */}
+          <header className="h-16 bg-white border-b border-slate-200 px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-3">
           {/* Left: Mobile Menu + Single Title + Badge/Alert */}
           <div className={`${displayTitle || badge ? 'flex' : 'flex lg:hidden'} items-center space-x-2 sm:space-x-3 min-w-0`}>
             <button
@@ -241,14 +243,15 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
               )}
             </div>
           </div>
-        </header>
+          </header>
 
-        {/* Mobile controls bar (if controls exist, displayed under header on small screens) */}
-        {controls && (
-          <div className="md:hidden shrink-0 bg-white border-b border-slate-200 px-3 py-2 flex items-center overflow-x-auto gap-2 [&_button]:!rounded-lg [&_a]:!rounded-lg [&_input]:!rounded-lg [&_select]:!rounded-lg [&_.rounded-xl]:!rounded-lg">
-            {controls}
-          </div>
-        )}
+          {/* Mobile controls bar (displayed under header and pinned with sticky wrapper on small screens) */}
+          {controls && (
+            <div className="md:hidden bg-white border-b border-slate-200 px-3 py-2 flex items-center overflow-x-auto gap-2 [&_button]:!rounded-lg [&_a]:!rounded-lg [&_input]:!rounded-lg [&_select]:!rounded-lg [&_.rounded-xl]:!rounded-lg">
+              {controls}
+            </div>
+          )}
+        </div>
 
         {/* 3. VIEWPORT CONTAINER (Mobile scrolls smoothly; desktop keeps fixed layout with internal table/card scroll) */}
         <main className="flex-1 min-h-0 overflow-y-visible lg:overflow-hidden p-3.5 sm:p-5 lg:p-6 flex flex-col">

@@ -410,35 +410,35 @@ export default function AdminInventoryPage() {
 
   return (
     <div className="h-full flex flex-col min-h-0 space-y-3.5">
-      {/* Metrics Summary Strip */}
-      <div className="shrink-0 grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-        <div className="bg-white p-3.5 rounded-lg border border-slate-200 shadow-2xs flex items-center space-x-3">
-          <div className="w-9 h-9 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+      {/* Metrics Summary Strip (2 stats per row on mobile matching Dashboard) */}
+      <div className="shrink-0 grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3.5">
+        <div className="bg-white p-3 sm:p-3.5 rounded-lg border border-slate-200 shadow-2xs flex items-center space-x-2.5 sm:space-x-3">
+          <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
             <Boxes className="w-4 h-4" />
           </div>
-          <div>
-            <p className="text-[10px] font-bold text-slate-400 uppercase">Total Catalog Items</p>
-            <p className="text-base font-black text-slate-900 leading-tight">{products.length}</p>
+          <div className="min-w-0">
+            <p className="text-[10px] font-bold text-slate-400 uppercase truncate">Catalog Items</p>
+            <p className="text-base sm:text-lg font-black text-slate-900 leading-tight">{products.length}</p>
           </div>
         </div>
 
-        <div className="bg-white p-3.5 rounded-lg border border-slate-200 shadow-2xs flex items-center space-x-3">
-          <div className="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+        <div className="bg-white p-3 sm:p-3.5 rounded-lg border border-slate-200 shadow-2xs flex items-center space-x-2.5 sm:space-x-3">
+          <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
             <CheckCircle className="w-4 h-4" />
           </div>
-          <div>
-            <p className="text-[10px] font-bold text-slate-400 uppercase">Total Units in Stock</p>
-            <p className="text-base font-black text-slate-900 leading-tight">{totalUnits}</p>
+          <div className="min-w-0">
+            <p className="text-[10px] font-bold text-slate-400 uppercase truncate">Units in Stock</p>
+            <p className="text-base sm:text-lg font-black text-slate-900 leading-tight">{totalUnits}</p>
           </div>
         </div>
 
-        <div className="bg-white p-3.5 rounded-lg border border-slate-200 shadow-2xs flex items-center space-x-3">
-          <div className="w-9 h-9 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
+        <div className="col-span-2 lg:col-span-1 bg-white p-3 sm:p-3.5 rounded-lg border border-slate-200 shadow-2xs flex items-center space-x-2.5 sm:space-x-3">
+          <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
             <TrendingDown className="w-4 h-4" />
           </div>
-          <div>
-            <p className="text-[10px] font-bold text-slate-400 uppercase">Low Stock Alerts</p>
-            <p className="text-base font-black text-amber-600 leading-tight">{lowStockCount}</p>
+          <div className="min-w-0">
+            <p className="text-[10px] font-bold text-slate-400 uppercase truncate">Low Stock Alerts</p>
+            <p className="text-base sm:text-lg font-black text-amber-600 leading-tight">{lowStockCount}</p>
           </div>
         </div>
       </div>
