@@ -144,7 +144,16 @@ export function Footer() {
 
         <div className="mt-10 pt-6 border-t border-white/15 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-slate-300">
           <p className="text-center md:text-left">
-            © {new Date().getFullYear()} {BRAND_INFO.name}. {BRAND_INFO.tagline}
+            © {new Date().getFullYear()} {BRAND_INFO.name}. {BRAND_INFO.tagline}{' '}
+            <span className="text-white/30 mx-1.5">|</span> Powered by{' '}
+            <a
+              href="https://jeenora.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white font-semibold hover:text-blue-300 transition-colors"
+            >
+              Jeenora
+            </a>
           </p>
           <div className="flex flex-wrap items-center justify-center md:justify-end gap-x-2.5 gap-y-1.5">
             <Link href="/privacy-policy" className="hover:text-white transition-colors">
