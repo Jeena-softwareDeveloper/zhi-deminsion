@@ -143,7 +143,7 @@ export default function HomePage() {
               </h1>
 
               {/* Subtitle */}
-              <p className="text-xs sm:text-base lg:text-[17px] text-slate-700 font-medium leading-relaxed max-w-md">
+              <p className="text-[13px] sm:text-base lg:text-[17px] text-[#1E293B] font-semibold leading-relaxed max-w-md">
                 Thoughtfully manufactured products for agriculture, home, and industrial use.
               </p>
 
@@ -187,7 +187,7 @@ export default function HomePage() {
                   <div className="text-2xl sm:text-3xl font-extrabold text-[#0052CC] tracking-tight leading-none whitespace-nowrap">
                     {stat.value}
                   </div>
-                  <div className="text-xs sm:text-sm font-medium text-slate-600">
+                  <div className="text-xs sm:text-sm font-semibold text-slate-800">
                     {stat.label}
                   </div>
                 </div>

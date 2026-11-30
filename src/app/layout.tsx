@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
-import { Tinos, JetBrains_Mono } from 'next/font/google';
+import { Noto_Serif, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { AppShell } from '@/components/AppShell';
 
-const tinos = Tinos({
+const notoSerif = Noto_Serif({
   subsets: ['latin'],
-  weight: ['400', '700'],
+  weight: ['400', '500', '600', '700', '800'],
   style: ['normal', 'italic'],
   fallback: ['Times New Roman', 'Georgia', 'serif'],
   variable: '--font-sans',
@@ -45,13 +45,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${tinos.variable} ${jetbrainsMono.variable}`}
+      className={`${notoSerif.variable} ${jetbrainsMono.variable}`}
     >
       <head>
         <link rel="icon" href="/images/logo.png" />
       </head>
       <body
-        className={`${tinos.className} font-sans antialiased text-slate-900 bg-white selection:bg-[#0052CC] selection:text-white`}
+        className={`${notoSerif.className} font-sans text-slate-900 bg-white selection:bg-[#0052CC] selection:text-white`}
       >
         <AppShell>{children}</AppShell>
       </body>

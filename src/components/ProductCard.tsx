@@ -65,7 +65,7 @@ export function ProductCard({ product, onBulkEnquiry }: ProductCardProps) {
             </h3>
           </Link>
 
-          <p className="text-sm text-slate-600 mt-2 line-clamp-3 leading-relaxed">
+          <p className="text-sm font-medium text-slate-700 mt-2 line-clamp-3 leading-relaxed">
             {product.shortDescription || product.description}
           </p>
 
@@ -73,8 +73,8 @@ export function ProductCard({ product, onBulkEnquiry }: ProductCardProps) {
             <div className="mt-4 pt-3 border-t border-slate-100 space-y-1.5">
               {specs.map(([key, value]) => (
                 <div key={key} className="flex items-center justify-between text-xs gap-2">
-                  <span className="font-semibold text-slate-700">{key}</span>
-                  <span className="text-slate-600 text-right">{String(value)}</span>
+                  <span className="font-bold text-[#0B1320]">{key}</span>
+                  <span className="text-slate-800 font-medium text-right">{String(value)}</span>
                 </div>
               ))}
             </div>

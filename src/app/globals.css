@@ -12,15 +12,13 @@ html, body {
   background-color: #FAFAFA;
   font-family: var(--font-sans), 'Times New Roman', Georgia, serif;
   overflow-x: clip;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
 
-/* Classic authoritative serif typography applied globally */
+/* Classic authoritative serif typography applied globally with crisp readability */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-sans), 'Times New Roman', Georgia, serif;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.01em;
 }
 
 button, input, select, textarea {

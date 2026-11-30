@@ -31,10 +31,10 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ["var(--font-sans)", '"Times New Roman"', "Georgia", "serif"],
-        heading: ["var(--font-sans)", '"Times New Roman"', "Georgia", "serif"],
-        display: ["var(--font-sans)", '"Times New Roman"', "Georgia", "serif"],
-        serif: ["var(--font-sans)", '"Times New Roman"', "Georgia", "serif"],
+        sans: ["var(--font-sans)", "Georgia", '"Times New Roman"', "serif"],
+        heading: ["var(--font-sans)", "Georgia", '"Times New Roman"', "serif"],
+        display: ["var(--font-sans)", "Georgia", '"Times New Roman"', "serif"],
+        serif: ["var(--font-sans)", "Georgia", '"Times New Roman"', "serif"],
         mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
       },
       letterSpacing: {
