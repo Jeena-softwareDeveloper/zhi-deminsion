@@ -130,10 +130,11 @@ export default function AdminProductsPage() {
       <div className="flex items-center space-x-2">
         <button
           onClick={handleOpenAdd}
-          className="flex items-center space-x-1.5 px-3.5 py-2 bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold rounded-lg shadow-xs transition-colors cursor-pointer"
+          className="flex items-center space-x-1.5 px-2.5 sm:px-3.5 py-2 bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold rounded-lg shadow-xs transition-colors cursor-pointer whitespace-nowrap"
         >
-          <Plus className="w-4 h-4" />
-          <span>Add New Product</span>
+          <Plus className="w-4 h-4 shrink-0" />
+          <span className="hidden sm:inline">Add New Product</span>
+          <span className="sm:hidden">Add</span>
         </button>
 
         <button
@@ -372,15 +373,95 @@ export default function AdminProductsPage() {
 
   return (
     <div className="h-full flex flex-col min-h-0">
-      {/* Products DataTable: Toolbar is in top layout header, table starts immediately */}
+      {/* Products DataTable: Defaults to Card Layout with Cards|Table switcher */}
       <DataTable
         columns={columns}
         data={filteredProducts}
         loading={loading}
         hideToolbar={true}
-        pageSize={8}
+        pageSize={9}
         emptyTitle="No products match your criteria"
         emptySubtitle="Try selecting another category or clearing your search."
+        renderCard={(prod) => {
+          const img = prod.images?.[0] || '/images/logo.png';
+          const isLow = prod.stockStatus === 'Low Stock';
+          const isOut = prod.stockStatus === 'Out of Stock';
+
+          return (
+            <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-2xs hover:shadow-md hover:border-blue-200 transition-all flex flex-col justify-between space-y-3.5">
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex items-center space-x-3 min-w-0">
+                  <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-slate-100 border border-slate-200 shrink-0">
+                    <Image
+                      src={img}
+                      alt={prod.name}
+                      fill
+                      className="object-cover"
+                      onError={(e: any) => {
+                        e.target.src = '/images/logo.png';
+                      }}
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <h4 className="font-bold text-slate-900 text-sm leading-snug line-clamp-1">
+                      {prod.name}
+                    </h4>
+                    <span className="inline-block mt-1 font-semibold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-md text-[11px]">
+                      {prod.category}
+                    </span>
+                  </div>
+                </div>
+
+                <span
+                  className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full shrink-0 ${
+                    isOut
+                      ? 'bg-slate-100 text-slate-700'
+                      : isLow
+                      ? 'bg-red-100 text-red-800'
+                      : 'bg-emerald-100 text-emerald-800'
+                  }`}
+                >
+                  {prod.stockStatus || 'In Stock'} ({prod.stockQuantity ?? 10})
+                </span>
+              </div>
+
+              {prod.shortDescription && (
+                <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
+                  {prod.shortDescription}
+                </p>
+              )}
+
+              <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                <div>
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                    Est. Price
+                  </span>
+                  <span className="font-bold text-slate-900 text-xs">
+                    {prod.priceEstimate || 'On Request'}
+                  </span>
+                </div>
+
+                <div className="flex items-center space-x-1.5">
+                  <button
+                    onClick={() => handleOpenEdit(prod)}
+                    className="px-2.5 py-1.5 text-xs font-bold text-[#0052CC] bg-blue-50 hover:bg-blue-100 rounded-lg inline-flex items-center gap-1 transition-colors cursor-pointer"
+                    title="Edit Product"
+                  >
+                    <Edit2 className="w-3.5 h-3.5" />
+                    <span>Edit</span>
+                  </button>
+                  <button
+                    onClick={() => setDeleteId(prod._id || prod.slug)}
+                    className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors cursor-pointer"
+                    title="Delete Product"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          );
+        }}
       />
 
       {/* Product Add / Edit Modal */}

@@ -101,6 +101,31 @@ export default function AdminUsersPage() {
         searchPlaceholder="Search admin users..."
         pageSize={10}
         emptyTitle="No users found"
+        renderCard={(u) => (
+          <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-2xs hover:shadow-md hover:border-blue-200 transition-all flex flex-col justify-between space-y-3.5">
+            <div className="flex items-start justify-between gap-2.5">
+              <div className="flex items-center space-x-3 min-w-0">
+                <div className="w-10 h-10 rounded-xl bg-slate-900 text-white font-bold text-xs flex items-center justify-center shrink-0">
+                  {u.name.substring(0, 2).toUpperCase()}
+                </div>
+                <div className="min-w-0">
+                  <h4 className="font-bold text-slate-900 text-sm truncate">{u.name}</h4>
+                  <p className="text-xs text-slate-500 font-mono truncate">{u.email}</p>
+                </div>
+              </div>
+              <span className="px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 shrink-0">
+                {u.status}
+              </span>
+            </div>
+
+            <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs">
+              <span className="font-semibold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-lg">
+                {u.role}
+              </span>
+              <span className="text-slate-500 font-medium">{u.lastLogin}</span>
+            </div>
+          </div>
+        )}
       />
     </div>
   );

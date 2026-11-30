@@ -45,7 +45,7 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
   const displayTitle = title === null ? '' : title || currentNav?.label || 'Dashboard';
 
   return (
-    <div className="h-screen w-screen overflow-hidden flex bg-[#F1F5F9]">
+    <div className="min-h-screen lg:h-screen w-full overflow-x-clip lg:overflow-hidden flex bg-[#F1F5F9]">
       {/* 1. FIXED SIDEBAR (Desktop) - Slim Light-Blue Theme with Single Curved Corner */}
       <aside className="hidden lg:flex flex-col w-56 h-screen bg-gradient-to-b from-[#EFF6FF] to-[#DFECFF] text-slate-700 border-r border-blue-200/90 rounded-br-[28px] overflow-hidden shadow-sm shrink-0 select-none">
         {/* Logo header */}
@@ -152,21 +152,22 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
       )}
 
       {/* 2. RIGHT CONTAINER (HEADER + SCROLLABLE MAIN CONTENT) */}
-      <div className="flex-1 h-screen flex flex-col min-w-0 overflow-hidden">
+      <div className="flex-1 min-h-screen lg:h-screen flex flex-col min-w-0 lg:overflow-hidden">
         {/* FIXED TOP HEADER (Contains Title, Badge/Alert, Controls & Actions with rounded-lg buttons) */}
-        <header className="h-16 bg-white border-b border-slate-200 px-4 sm:px-6 lg:px-8 flex items-center justify-between shrink-0 z-30 gap-3">
+        <header className="h-16 bg-white border-b border-slate-200 px-3 sm:px-6 lg:px-8 flex items-center justify-between shrink-0 z-30 gap-2 sm:gap-3">
           {/* Left: Mobile Menu + Single Title + Badge/Alert */}
-          <div className={`${displayTitle || badge ? 'flex' : 'flex lg:hidden'} items-center space-x-3 shrink-0`}>
+          <div className={`${displayTitle || badge ? 'flex' : 'flex lg:hidden'} items-center space-x-2 sm:space-x-3 min-w-0`}>
             <button
               onClick={() => setMobileSidebarOpen(true)}
-              className="lg:hidden p-2 text-slate-600 hover:text-slate-900 rounded-lg hover:bg-slate-100"
+              className="lg:hidden p-2 text-slate-600 hover:text-slate-900 rounded-lg hover:bg-slate-100 shrink-0"
+              aria-label="Open menu"
             >
               <Menu className="w-5 h-5" />
             </button>
             {(displayTitle || badge) && (
-              <div className="flex items-center space-x-2.5">
+              <div className="flex items-center space-x-2 min-w-0">
                 {displayTitle && (
-                  <h1 className="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight whitespace-nowrap">
+                  <h1 className="text-base sm:text-xl font-extrabold text-slate-900 tracking-tight truncate">
                     {displayTitle}
                   </h1>
                 )}
@@ -183,9 +184,9 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
           )}
 
           {/* Right: Actions, Live Site, Profile */}
-          <div className="flex items-center space-x-2 sm:space-x-3 shrink-0">
+          <div className="flex items-center space-x-1.5 sm:space-x-3 shrink-0">
             {actions && (
-              <div className="flex items-center space-x-2 [&_button]:!rounded-lg [&_a]:!rounded-lg [&_input]:!rounded-lg [&_select]:!rounded-lg [&_.rounded-xl]:!rounded-lg">
+              <div className="flex items-center space-x-1.5 sm:space-x-2 [&_button]:!rounded-lg [&_a]:!rounded-lg [&_input]:!rounded-lg [&_select]:!rounded-lg [&_.rounded-xl]:!rounded-lg">
                 {actions}
               </div>
             )}
@@ -204,7 +205,7 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
             <div className="relative">
               <button
                 onClick={() => setUserDropdownOpen(!userDropdownOpen)}
-                className="flex items-center space-x-2.5 p-1.5 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"
+                className="flex items-center space-x-2 p-1 sm:p-1.5 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"
               >
                 <div className="w-8 h-8 rounded-lg bg-[#0052CC] text-white font-bold text-xs flex items-center justify-center">
                   AD
@@ -213,7 +214,7 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
                   <span className="text-xs font-bold text-slate-800 leading-tight">Admin</span>
                   <span className="text-[10px] text-slate-500">Super Administrator</span>
                 </div>
-                <ChevronDown className="w-4 h-4 text-slate-400" />
+                <ChevronDown className="hidden sm:block w-4 h-4 text-slate-400" />
               </button>
 
               {userDropdownOpen && (
@@ -244,13 +245,13 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
 
         {/* Mobile controls bar (if controls exist, displayed under header on small screens) */}
         {controls && (
-          <div className="md:hidden shrink-0 bg-white border-b border-slate-200 px-4 py-2 flex items-center overflow-x-auto gap-2 [&_button]:!rounded-lg [&_a]:!rounded-lg [&_input]:!rounded-lg [&_select]:!rounded-lg [&_.rounded-xl]:!rounded-lg">
+          <div className="md:hidden shrink-0 bg-white border-b border-slate-200 px-3 py-2 flex items-center overflow-x-auto gap-2 [&_button]:!rounded-lg [&_a]:!rounded-lg [&_input]:!rounded-lg [&_select]:!rounded-lg [&_.rounded-xl]:!rounded-lg">
             {controls}
           </div>
         )}
 
-        {/* 3. FIXED VIEWPORT CONTAINER (NO PAGE SCROLL - TABLE ROWS SCROLL INTERNALLY) */}
-        <main className="flex-1 min-h-0 overflow-hidden p-4 sm:p-6 flex flex-col">
+        {/* 3. VIEWPORT CONTAINER (Mobile scrolls smoothly; desktop keeps fixed layout with internal table/card scroll) */}
+        <main className="flex-1 min-h-0 overflow-y-visible lg:overflow-hidden p-3.5 sm:p-5 lg:p-6 flex flex-col">
           {children}
         </main>
       </div>

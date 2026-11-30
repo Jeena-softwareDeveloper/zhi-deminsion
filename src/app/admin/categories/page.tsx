@@ -451,6 +451,8 @@ export default function AdminCategoriesPage() {
           data={filteredCategories}
           loading={loading}
           hideToolbar={true}
+          defaultViewMode="table"
+          showViewToggle={false}
           pageSize={8}
           emptyTitle="No categories found"
           emptySubtitle="Click 'Add Category' to create one."

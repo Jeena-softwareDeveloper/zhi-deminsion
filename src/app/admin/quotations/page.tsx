@@ -330,13 +330,13 @@ function AdminQuotationsContent() {
                 </button>
               </div>
 
-              <div className="space-y-2">
+              <div className="space-y-2.5">
                 {items.map((item, idx) => (
                   <div
                     key={idx}
-                    className="grid grid-cols-12 gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200 items-center text-xs"
+                    className="grid grid-cols-1 sm:grid-cols-12 gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200 items-center text-xs"
                   >
-                    <div className="col-span-6">
+                    <div className="sm:col-span-6">
                       <input
                         type="text"
                         placeholder="Item description & specification"
@@ -345,35 +345,37 @@ function AdminQuotationsContent() {
                         className="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs"
                       />
                     </div>
-                    <div className="col-span-2">
-                      <input
-                        type="number"
-                        placeholder="Qty"
-                        value={item.quantity}
-                        onChange={(e) => handleItemChange(idx, 'quantity', Number(e.target.value))}
-                        className="w-full px-2 py-1.5 bg-white border border-slate-200 rounded-lg text-xs text-center"
-                      />
-                    </div>
-                    <div className="col-span-2">
-                      <input
-                        type="number"
-                        placeholder="Rate (₹)"
-                        value={item.unitRate}
-                        onChange={(e) => handleItemChange(idx, 'unitRate', Number(e.target.value))}
-                        className="w-full px-2 py-1.5 bg-white border border-slate-200 rounded-lg text-xs text-right"
-                      />
-                    </div>
-                    <div className="col-span-1 text-right font-bold text-slate-800">
-                      ₹{item.total.toLocaleString()}
-                    </div>
-                    <div className="col-span-1 text-center">
-                      <button
-                        type="button"
-                        onClick={() => removeItem(idx)}
-                        className="text-slate-400 hover:text-red-600"
-                      >
-                        <Trash2 className="w-4 h-4 mx-auto" />
-                      </button>
+                    <div className="grid grid-cols-4 sm:contents gap-2 items-center">
+                      <div className="sm:col-span-2">
+                        <input
+                          type="number"
+                          placeholder="Qty"
+                          value={item.quantity}
+                          onChange={(e) => handleItemChange(idx, 'quantity', Number(e.target.value))}
+                          className="w-full px-2 py-1.5 bg-white border border-slate-200 rounded-lg text-xs text-center"
+                        />
+                      </div>
+                      <div className="sm:col-span-2">
+                        <input
+                          type="number"
+                          placeholder="Rate (₹)"
+                          value={item.unitRate}
+                          onChange={(e) => handleItemChange(idx, 'unitRate', Number(e.target.value))}
+                          className="w-full px-2 py-1.5 bg-white border border-slate-200 rounded-lg text-xs text-right"
+                        />
+                      </div>
+                      <div className="sm:col-span-1 text-right font-bold text-slate-800 truncate">
+                        ₹{item.total.toLocaleString()}
+                      </div>
+                      <div className="sm:col-span-1 text-center">
+                        <button
+                          type="button"
+                          onClick={() => removeItem(idx)}
+                          className="text-slate-400 hover:text-red-600 p-1"
+                        >
+                          <Trash2 className="w-4 h-4 mx-auto" />
+                        </button>
+                      </div>
                     </div>
                   </div>
                 ))}
@@ -420,23 +422,70 @@ function AdminQuotationsContent() {
         </div>
       )}
 
-      {/* Quotations DataTable */}
+      {/* Quotations DataTable (Card Layout default + Table toggle) */}
       <DataTable
         columns={columns}
         data={filteredQuotations}
         loading={loading}
         hideToolbar={true}
-        pageSize={8}
+        pageSize={9}
         emptyTitle="No quotations generated yet"
+        renderCard={(q) => (
+          <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-2xs hover:shadow-md hover:border-blue-200 transition-all flex flex-col justify-between space-y-3.5">
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <span className="font-mono font-bold text-xs text-blue-600 bg-blue-50 px-2 py-0.5 rounded-md">
+                  {q.quoteNumber}
+                </span>
+                <h4 className="font-bold text-sm text-slate-900 mt-1.5 truncate">
+                  {q.customerName}
+                </h4>
+                <p className="font-mono text-xs text-slate-500">{q.phone}</p>
+              </div>
+              <span className="px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 shrink-0">
+                {q.status || 'Sent'}
+              </span>
+            </div>
+
+            <div className="bg-slate-50 rounded-lg p-3 border border-slate-100 flex items-center justify-between gap-2">
+              <div>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                  Items
+                </span>
+                <span className="text-xs font-semibold text-slate-700">
+                  {q.items?.length || 1} item(s)
+                </span>
+              </div>
+              <div className="text-right">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                  Grand Total
+                </span>
+                <span className="font-black text-base text-slate-900">
+                  ₹{q.grandTotal?.toLocaleString()}
+                </span>
+              </div>
+            </div>
+
+            <div className="pt-2.5 border-t border-slate-100">
+              <button
+                onClick={() => setPreviewQuote(q)}
+                className="w-full py-2 px-3 bg-slate-900 hover:bg-[#0066FF] text-white text-xs font-bold rounded-lg flex items-center justify-center space-x-1.5 transition-colors cursor-pointer"
+              >
+                <Printer className="w-3.5 h-3.5" />
+                <span>Print Sheet</span>
+              </button>
+            </div>
+          </div>
+        )}
         emptySubtitle="Click 'New Quotation' to create and calculate a custom pricing sheet."
       />
 
       {/* PRINTABLE QUOTE MODAL */}
       {previewQuote && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in">
-          <div className="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl p-8 border border-slate-200 max-h-[90vh] overflow-y-auto">
+          <div className="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl p-5 sm:p-8 border border-slate-200 max-h-[90vh] overflow-y-auto">
             {/* Header */}
-            <div className="flex items-start justify-between border-b border-slate-200 pb-6">
+            <div className="flex flex-col sm:flex-row items-start justify-between gap-4 border-b border-slate-200 pb-6">
               <div>
                 <ZhiLogo variant="light" />
                 <p className="text-xs text-slate-500 mt-2">
