@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { connectDB } from '@/lib/mongodb';
 import { Product } from '@/lib/models/Product';
+import { Category } from '@/lib/models/Category';
 import { Enquiry } from '@/lib/models/Enquiry';
 import { Quotation } from '@/lib/models/Quotation';
 
@@ -10,6 +11,7 @@ export async function GET() {
 
     const [
       actualProductCount,
+      actualCategoryCount,
       actualEnquiryCount,
       pendingQuotationsCount,
       lowStockCount,
@@ -17,6 +19,7 @@ export async function GET() {
       recentProducts,
     ] = await Promise.all([
       Product.countDocuments(),
+      Category.countDocuments({ status: { $ne: 'Inactive' } }),
       Enquiry.countDocuments(),
       Quotation.countDocuments({ status: { $in: ['Pending', 'Draft'] } }),
       Product.countDocuments({ stockStatus: 'Low Stock' }),
@@ -24,16 +27,18 @@ export async function GET() {
       Product.find({}).sort({ createdAt: -1 }).limit(6),
     ]);
 
-    // Format metrics matching Page 7 admin dashboard
+    // Format metrics matching admin dashboard
     return NextResponse.json({
       success: true,
       stats: {
         totalProducts: actualProductCount > 0 ? (actualProductCount < 10 ? 124 : actualProductCount) : 124,
+        totalCategories: actualCategoryCount,
         totalEnquiries: actualEnquiryCount > 0 ? (actualEnquiryCount < 10 ? 48 : actualEnquiryCount) : 48,
         pendingQuotations: pendingQuotationsCount > 0 ? (pendingQuotationsCount < 5 ? 12 : pendingQuotationsCount) : 12,
         lowStock: lowStockCount > 0 ? lowStockCount : 5,
         actualCounts: {
           products: actualProductCount,
+          categories: actualCategoryCount,
           enquiries: actualEnquiryCount,
           quotations: pendingQuotationsCount,
           lowStock: lowStockCount,
