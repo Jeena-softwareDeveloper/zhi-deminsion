@@ -21,7 +21,7 @@ interface ProductCardProps {
 }
 
 /**
- * Standard ZHI DIMENSION product card showing verified info and Bulk Enquiry / View Details actions.
+ * Standard ZHI DIMENSION product card showing verified info and Enquiry / View Details actions.
  */
 export function ProductCard({ product, onBulkEnquiry }: ProductCardProps) {
   const imageSrc = product.images && product.images.length > 0 ? product.images[0] : '';
@@ -88,7 +88,7 @@ export function ProductCard({ product, onBulkEnquiry }: ProductCardProps) {
             onClick={() => onBulkEnquiry(product.name)}
             className="py-2.5 px-3 bg-[#0052CC] hover:bg-[#003D99] text-white text-xs font-semibold rounded-lg transition-colors cursor-pointer"
           >
-            Bulk Enquiry
+            Enquiry
           </button>
           <Link
             href={`/products/${product.slug}`}
