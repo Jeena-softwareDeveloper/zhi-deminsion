@@ -15,7 +15,7 @@ export function Footer() {
   }, []);
 
   return (
-    <footer className="bg-[#092456] text-slate-200 pt-12 pb-10 border-t border-blue-950/70">
+    <footer className="bg-[#092456] text-slate-200 pt-12 pb-24 lg:pb-10 border-t border-blue-950/70">
       <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
           {/* Brand Column */}
@@ -142,19 +142,23 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-300">
-          <p>
+        <div className="mt-10 pt-6 border-t border-white/15 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-slate-300">
+          <p className="text-center md:text-left">
             © {new Date().getFullYear()} {BRAND_INFO.name}. {BRAND_INFO.tagline}
           </p>
-          <div className="flex items-center space-x-4 mt-3 sm:mt-0">
-            <Link href="/about" className="hover:text-white transition-colors">
-              About ZHI DIMENSION
+          <div className="flex flex-wrap items-center justify-center md:justify-end gap-x-2.5 gap-y-1.5">
+            <Link href="/privacy-policy" className="hover:text-white transition-colors">
+              Privacy Policy
             </Link>
-            <span className="text-white/30">•</span>
-            <Link href="/contact" className="hover:text-white transition-colors">
-              Contact Sales
+            <span className="text-white/40">·</span>
+            <Link href="/terms" className="hover:text-white transition-colors">
+              Terms &amp; Conditions
             </Link>
-            <span className="text-white/30">•</span>
+            <span className="text-white/40">·</span>
+            <Link href="/disclaimer" className="hover:text-white transition-colors">
+              Disclaimer
+            </Link>
+            <span className="text-white/40">·</span>
             <Link href="/admin" className="text-blue-300 hover:text-white font-semibold transition-colors">
               Admin Portal
             </Link>

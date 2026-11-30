@@ -58,6 +58,19 @@ export function MobileBottomNav() {
               </Link>
             ))}
           </div>
+          <div className="mt-2 pt-2 border-t border-slate-100 flex flex-wrap items-center gap-x-2 gap-y-1 px-3.5 py-1 text-xs text-slate-500">
+            <Link href="/privacy-policy" onClick={() => setMoreOpen(false)} className="hover:text-[#0052CC]">
+              Privacy Policy
+            </Link>
+            <span>·</span>
+            <Link href="/terms" onClick={() => setMoreOpen(false)} className="hover:text-[#0052CC]">
+              Terms &amp; Conditions
+            </Link>
+            <span>·</span>
+            <Link href="/disclaimer" onClick={() => setMoreOpen(false)} className="hover:text-[#0052CC]">
+              Disclaimer
+            </Link>
+          </div>
         </div>
       )}
 
