@@ -114,13 +114,6 @@ export function Navbar() {
           </div>
 
           <Link
-            href="/products?category=Industrial"
-            className="text-sm font-semibold whitespace-nowrap text-slate-700 hover:text-[#0052CC] transition-colors py-1.5"
-          >
-            Industries
-          </Link>
-
-          <Link
             href="/contact"
             className={`text-sm font-semibold whitespace-nowrap transition-colors relative py-1.5 ${isContact ? 'text-[#0052CC]' : 'text-slate-700 hover:text-[#0052CC]'
               }`}

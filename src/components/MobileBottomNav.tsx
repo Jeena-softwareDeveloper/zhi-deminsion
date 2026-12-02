@@ -41,7 +41,6 @@ export function MobileBottomNav() {
           <div className="space-y-0.5">
             {[
               { label: 'About Us', href: '/about', active: isAbout },
-              { label: 'Industries', href: '/products?category=Industrial', active: false },
               { label: 'Contact Us', href: '/contact', active: isContact },
             ].map((item) => (
               <Link
