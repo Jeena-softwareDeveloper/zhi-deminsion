@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useRef, useCallback, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { QuoteModal } from '@/components/QuoteModal';
 import { ProductCard, ProductCardData } from '@/components/ProductCard';
 import { Loader2, Package } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/WhatsAppIcon';
@@ -36,8 +35,6 @@ function ProductsPageContent() {
   const [hasMore, setHasMore] = useState(false);
   const [loading, setLoading] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
-  const [isBulkModalOpen, setIsBulkModalOpen] = useState(false);
-  const [selectedProduct, setSelectedProduct] = useState('');
 
   const loadMoreRef = useRef<HTMLDivElement>(null);
   const loadingMoreRef = useRef(false);
@@ -163,11 +160,6 @@ function ProductsPageContent() {
     return () => observer.disconnect();
   }, [hasMore, loading, loadMoreProducts]);
 
-  const handleBulkEnquiry = (productName: string) => {
-    setSelectedProduct(productName);
-    setIsBulkModalOpen(true);
-  };
-
   return (
     <div className="bg-white min-h-screen py-4 sm:py-6">
       <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10">
@@ -281,7 +273,6 @@ function ProductsPageContent() {
                 <ProductCard
                   key={product.slug}
                   product={product}
-                  onBulkEnquiry={handleBulkEnquiry}
                 />
               ))}
             </div>
@@ -298,12 +289,6 @@ function ProductsPageContent() {
           </>
         )}
       </div>
-
-      <QuoteModal
-        isOpen={isBulkModalOpen}
-        onClose={() => setIsBulkModalOpen(false)}
-        defaultProduct={selectedProduct}
-      />
     </div>
   );
 }

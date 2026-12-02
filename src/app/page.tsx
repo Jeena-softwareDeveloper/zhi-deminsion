@@ -21,7 +21,6 @@ import {
   UtensilsCrossed,
 } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/WhatsAppIcon';
-import { QuoteModal } from '@/components/QuoteModal';
 import { ProductCard, ProductCardData } from '@/components/ProductCard';
 import { BulkOrderFlow } from '@/components/BulkOrderFlow';
 import { getWhatsAppUrl } from '@/lib/brand';
@@ -77,8 +76,6 @@ function getCategoryStyle(name: string) {
 }
 
 export default function HomePage() {
-  const [isBulkModalOpen, setIsBulkModalOpen] = useState(false);
-  const [selectedProduct, setSelectedProduct] = useState('');
   const [categories, setCategories] = useState<CategoryItem[]>(initialCategories);
   const [products, setProducts] = useState<ProductCardData[]>(initialProducts);
   const [loadingProducts, setLoadingProducts] = useState(true);
@@ -129,11 +126,6 @@ export default function HomePage() {
     }
     loadHomepageData();
   }, []);
-
-  const openBulkEnquiryFor = (productName: string) => {
-    setSelectedProduct(productName);
-    setIsBulkModalOpen(true);
-  };
 
   return (
     <div className="flex flex-col bg-white text-slate-900">
@@ -368,7 +360,6 @@ export default function HomePage() {
                   <ProductCard
                     key={product.slug}
                     product={product}
-                    onBulkEnquiry={openBulkEnquiryFor}
                   />
                 ))}
               </div>
@@ -410,13 +401,14 @@ export default function HomePage() {
                   <WhatsAppIcon className="w-4 h-4 shrink-0" />
                   <span>Request Catalogue on WhatsApp</span>
                 </a>
-                <button
-                  type="button"
-                  onClick={() => openBulkEnquiryFor('Product Range')}
-                  className="w-full sm:w-auto px-5 py-2.5 bg-[#0052CC] hover:bg-[#003D99] text-white text-xs sm:text-sm font-bold rounded-lg transition-colors cursor-pointer text-center"
+                <a
+                  href={getWhatsAppUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full sm:w-auto px-5 py-2.5 bg-[#0052CC] hover:bg-[#003D99] text-white text-xs sm:text-sm font-bold rounded-lg transition-colors text-center"
                 >
-                  Enquire for Bulk Orders
-                </button>
+                  Enquire on WhatsApp
+                </a>
               </div>
             </div>
           )}
@@ -503,12 +495,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
-      <QuoteModal
-        isOpen={isBulkModalOpen}
-        onClose={() => setIsBulkModalOpen(false)}
-        defaultProduct={selectedProduct}
-      />
     </div>
   );
 }
