@@ -1,10 +1,12 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
   ArrowRight,
+  ChevronLeft,
+  ChevronRight,
   ShieldCheck,
   CheckCircle2,
   Truck,
@@ -80,6 +82,29 @@ export default function HomePage() {
   const [categories, setCategories] = useState<CategoryItem[]>(initialCategories);
   const [products, setProducts] = useState<ProductCardData[]>(initialProducts);
   const [loadingProducts, setLoadingProducts] = useState(true);
+  const categoryScrollRef = useRef<HTMLDivElement>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
+
+  const updateCategoryScrollState = useCallback(() => {
+    const el = categoryScrollRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 4);
+    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+  }, []);
+
+  useEffect(() => {
+    updateCategoryScrollState();
+    window.addEventListener('resize', updateCategoryScrollState);
+    return () => window.removeEventListener('resize', updateCategoryScrollState);
+  }, [categories, updateCategoryScrollState]);
+
+  const scrollCategories = (direction: 'left' | 'right') => {
+    const el = categoryScrollRef.current;
+    if (!el) return;
+    const step = Math.max(el.clientWidth * 0.65, 420);
+    el.scrollBy({ left: direction === 'left' ? -step : step, behavior: 'smooth' });
+  };
 
   useEffect(() => {
     async function loadHomepageData() {
@@ -217,46 +242,74 @@ export default function HomePage() {
       {/* 3. CATEGORY PHOTO CARDS + SINGLE-ROW BLUE WHY CHOOSE BANNER */}
       <section className="bg-[#F8FAFC] py-6 sm:py-12 border-b border-slate-200">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10">
-          <div className="overflow-x-auto snap-x snap-mandatory pb-1 sm:pb-2.5 [scrollbar-width:none] sm:[scrollbar-width:thin] [-ms-overflow-style:none] sm:[-ms-overflow-style:auto] [&::-webkit-scrollbar]:hidden sm:[&::-webkit-scrollbar]:block">
-            <div className="grid grid-rows-2 grid-flow-col auto-cols-[230px] sm:auto-cols-[310px] lg:auto-cols-[460px] gap-3 sm:gap-5 w-max min-w-full">
-              {categories.map((cat) => {
-                const { Icon, iconBg, gradient, fallbackImage } = getCategoryStyle(cat.name);
-                const cardImg = cat.image || fallbackImage;
+          <div className="relative">
+            {canScrollLeft && (
+              <button
+                type="button"
+                onClick={() => scrollCategories('left')}
+                aria-label="Scroll categories left"
+                className="hidden sm:flex absolute -left-3 lg:-left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-lg bg-white/95 hover:bg-[#0052CC] text-[#0B1E46] hover:text-white border border-slate-200 shadow-lg items-center justify-center transition-colors cursor-pointer"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+            )}
 
-                return (
-                  <Link
-                    key={cat._id || cat.slug || cat.name}
-                    href={`/products?category=${encodeURIComponent(cat.name)}`}
-                    className="group relative h-[135px] sm:h-[175px] lg:h-[190px] rounded-2xl overflow-hidden shadow-md border border-slate-200/80 hover:shadow-xl hover:-translate-y-0.5 transition-all block snap-start"
-                  >
-                    <Image
-                      src={cardImg}
-                      alt={cat.name}
-                      fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <div className={`absolute inset-0 bg-gradient-to-t ${gradient}`} />
+            <div
+              ref={categoryScrollRef}
+              onScroll={updateCategoryScrollState}
+              className="overflow-x-auto snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+            >
+              <div className="grid grid-rows-2 grid-flow-col auto-cols-[230px] sm:auto-cols-[310px] lg:auto-cols-[460px] gap-3 sm:gap-5 w-max min-w-full">
+                {categories.map((cat) => {
+                  const { Icon, iconBg, gradient, fallbackImage } = getCategoryStyle(cat.name);
+                  const cardImg = cat.image || fallbackImage;
 
-                    <div className="relative z-10 h-full p-3.5 sm:p-5 flex items-end justify-between gap-2 sm:gap-3">
-                      <div className="space-y-1.5 sm:space-y-2 min-w-0">
-                        <span
-                          className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full ${iconBg} text-white flex items-center justify-center shadow-md`}
-                        >
-                          <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
+                  return (
+                    <Link
+                      key={cat._id || cat.slug || cat.name}
+                      href={`/products?category=${encodeURIComponent(cat.name)}`}
+                      className="group relative h-[135px] sm:h-[175px] lg:h-[190px] rounded-2xl overflow-hidden shadow-md border border-slate-200/80 hover:shadow-xl hover:-translate-y-0.5 transition-all block snap-start"
+                    >
+                      <Image
+                        src={cardImg}
+                        alt={cat.name}
+                        fill
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <div className={`absolute inset-0 bg-gradient-to-t ${gradient}`} />
+
+                      <div className="relative z-10 h-full p-3.5 sm:p-5 flex items-end justify-between gap-2 sm:gap-3">
+                        <div className="space-y-1.5 sm:space-y-2 min-w-0">
+                          <span
+                            className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full ${iconBg} text-white flex items-center justify-center shadow-md`}
+                          >
+                            <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
+                          </span>
+                          <h3 className="text-xs sm:text-base lg:text-lg font-extrabold text-white leading-tight tracking-tight">
+                            {cat.name}
+                          </h3>
+                        </div>
+
+                        <span className="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-white text-[#0B1E46] shadow-md flex items-center justify-center shrink-0 group-hover:bg-[#0052CC] group-hover:text-white transition-colors">
+                          <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                         </span>
-                        <h3 className="text-xs sm:text-base lg:text-lg font-extrabold text-white leading-tight tracking-tight">
-                          {cat.name}
-                        </h3>
                       </div>
-
-                      <span className="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-white text-[#0B1E46] shadow-md flex items-center justify-center shrink-0 group-hover:bg-[#0052CC] group-hover:text-white transition-colors">
-                        <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                      </span>
-                    </div>
-                  </Link>
-                );
-              })}
+                    </Link>
+                  );
+                })}
+              </div>
             </div>
+
+            {canScrollRight && (
+              <button
+                type="button"
+                onClick={() => scrollCategories('right')}
+                aria-label="Scroll categories right"
+                className="hidden sm:flex absolute -right-3 lg:-right-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-lg bg-white/95 hover:bg-[#0052CC] text-[#0B1E46] hover:text-white border border-slate-200 shadow-lg items-center justify-center transition-colors cursor-pointer"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            )}
           </div>
 
           {/* Blue Why Choose ZHI DIMENSION Banner Bar (Single Horizontal Row on Mobile & Desktop) */}
