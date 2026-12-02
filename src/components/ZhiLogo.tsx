@@ -70,7 +70,7 @@ export function ZhiLogo({
             className="text-[8.5px] sm:text-[9px] font-sans font-bold tracking-[0.16em] uppercase whitespace-nowrap"
             style={{ color: subtitleColor }}
           >
-            Product Manufacturing
+            Made for Perfection
           </span>
           <span className={`h-[1px] w-3 ${lineColor}`} />
         </div>
