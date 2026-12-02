@@ -97,7 +97,7 @@ export default function HomePage() {
     <div className="flex flex-col bg-white text-slate-900">
       {/* 1. SUNLIT PRODUCT SHOWCASE HERO SECTION */}
       <section className="relative bg-white border-b border-slate-200/80">
-        <div className="relative min-h-[430px] sm:min-h-[560px] lg:min-h-[620px] flex items-start sm:items-center overflow-hidden bg-[#EAF3FF]">
+        <div className="relative min-h-[340px] sm:min-h-[400px] lg:min-h-[440px] flex items-start sm:items-center overflow-hidden bg-[#EAF3FF]">
           {/* Full-Bleed Sunlit Outdoor Showcase Photo (Unified Desktop & Mobile) */}
           <div className="absolute inset-0 z-0">
             <Image
@@ -105,7 +105,7 @@ export default function HomePage() {
               alt="ZHI DIMENSION blue agricultural machine, stainless workbench, and heavy-duty shelving rack"
               fill
               priority
-              className="object-cover object-[76%_92%] sm:object-[72%_52%] lg:object-[75%_50%]"
+              className="object-cover object-[76%_92%] sm:object-[75%_78%] lg:object-[75%_82%]"
             />
 
             {/* Mobile Top-Down Readability Fade (Keeps Machinery Clear Below Text) */}
@@ -113,7 +113,7 @@ export default function HomePage() {
               className="sm:hidden absolute inset-0"
               style={{
                 background:
-                  'linear-gradient(to bottom, rgba(244,249,255,0.92) 0%, rgba(255,255,255,0.86) 36%, rgba(255,255,255,0.56) 54%, rgba(255,255,255,0.12) 72%, rgba(255,255,255,0) 88%)',
+                  'linear-gradient(to bottom, rgba(244,249,255,0.94) 0%, rgba(255,255,255,0.88) 42%, rgba(255,255,255,0.58) 60%, rgba(255,255,255,0.12) 78%, rgba(255,255,255,0) 92%)',
               }}
             />
 
@@ -121,29 +121,29 @@ export default function HomePage() {
             <div
               className="hidden sm:block absolute inset-0 backdrop-blur-[1.5px]"
               style={{
-                maskImage: 'linear-gradient(to right, black 0%, black 20%, transparent 42%)',
-                WebkitMaskImage: 'linear-gradient(to right, black 0%, black 20%, transparent 42%)',
+                maskImage: 'linear-gradient(to right, black 0%, black 24%, transparent 46%)',
+                WebkitMaskImage: 'linear-gradient(to right, black 0%, black 24%, transparent 46%)',
               }}
             />
             <div
               className="hidden sm:block absolute inset-0"
               style={{
                 background:
-                  'linear-gradient(to right, rgba(244,249,255,0.85) 0%, rgba(255,255,255,0.78) 22%, rgba(255,255,255,0.45) 36%, rgba(255,255,255,0.1) 48%, rgba(255,255,255,0) 60%)',
+                  'linear-gradient(to right, rgba(244,249,255,0.9) 0%, rgba(255,255,255,0.82) 24%, rgba(255,255,255,0.48) 38%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0) 62%)',
               }}
             />
           </div>
 
-          <div className="relative z-10 max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10 pt-7 pb-40 sm:py-16 lg:py-20 w-full">
-            <div className="max-w-lg lg:max-w-xl space-y-3 sm:space-y-5">
+          <div className="relative z-10 max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10 pt-6 pb-28 sm:py-10 lg:py-12 w-full">
+            <div className="max-w-lg lg:max-w-xl space-y-2.5 sm:space-y-4">
               {/* Primary Display Headline */}
-              <h1 className="text-[34px] sm:text-[46px] lg:text-[54px] font-extrabold tracking-tight leading-[1.06] text-[#0B1E46]">
+              <h1 className="text-[30px] sm:text-[42px] lg:text-[48px] font-extrabold tracking-tight leading-[1.08] text-[#0B1E46]">
                 <span className="block">MADE FOR</span>
                 <span className="block text-[#0052CC]">ZHI DIMENSION</span>
               </h1>
 
               {/* Subtitle */}
-              <p className="text-[13px] sm:text-base lg:text-[17px] text-[#1E293B] font-semibold leading-relaxed max-w-md">
+              <p className="text-[13px] sm:text-[15px] lg:text-base text-[#1E293B] font-semibold leading-relaxed max-w-md">
                 Thoughtfully manufactured products for agriculture, home, and industrial use.
               </p>
 
