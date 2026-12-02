@@ -217,74 +217,47 @@ export default function HomePage() {
       {/* 3. CATEGORY PHOTO CARDS + SINGLE-ROW BLUE WHY CHOOSE BANNER */}
       <section className="bg-[#F8FAFC] py-6 sm:py-12 border-b border-slate-200">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10">
-          {(() => {
-            const total = categories.length;
-            const gridColsClass =
-              total === 2
-                ? 'grid grid-cols-2 gap-3 sm:gap-5'
-                : total === 4
-                  ? 'grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5'
-                  : total === 5
-                    ? 'grid grid-cols-2 sm:grid-cols-6 gap-3 sm:gap-5'
-                    : 'grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-5';
+          <div className="overflow-x-auto snap-x snap-mandatory pb-1 sm:pb-2.5 [scrollbar-width:none] sm:[scrollbar-width:thin] [-ms-overflow-style:none] sm:[-ms-overflow-style:auto] [&::-webkit-scrollbar]:hidden sm:[&::-webkit-scrollbar]:block">
+            <div className="grid grid-rows-2 grid-flow-col auto-cols-[230px] sm:auto-cols-[310px] lg:auto-cols-[460px] gap-3 sm:gap-5 w-max min-w-full">
+              {categories.map((cat) => {
+                const { Icon, iconBg, gradient, fallbackImage } = getCategoryStyle(cat.name);
+                const cardImg = cat.image || fallbackImage;
 
-            return (
-              <div className={gridColsClass}>
-                {categories.map((cat, idx) => {
-                  const { Icon, iconBg, gradient, fallbackImage } = getCategoryStyle(cat.name);
-                  const cardImg = cat.image || fallbackImage;
-                  const isLoneMobile = idx === total - 1 && total % 2 === 1;
+                return (
+                  <Link
+                    key={cat._id || cat.slug || cat.name}
+                    href={`/products?category=${encodeURIComponent(cat.name)}`}
+                    className="group relative h-[135px] sm:h-[175px] lg:h-[190px] rounded-2xl overflow-hidden shadow-md border border-slate-200/80 hover:shadow-xl hover:-translate-y-0.5 transition-all block snap-start"
+                  >
+                    <Image
+                      src={cardImg}
+                      alt={cat.name}
+                      fill
+                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className={`absolute inset-0 bg-gradient-to-t ${gradient}`} />
 
-                  let colSpanClass = isLoneMobile ? 'col-span-2 sm:col-span-1' : 'col-span-1';
-                  if (total === 1) {
-                    colSpanClass = 'col-span-2 sm:col-span-3';
-                  } else if (total === 4) {
-                    colSpanClass = 'col-span-1';
-                  } else if (total === 5) {
-                    colSpanClass =
-                      idx < 3
-                        ? 'col-span-1 sm:col-span-2'
-                        : isLoneMobile
-                          ? 'col-span-2 sm:col-span-3'
-                          : 'col-span-1 sm:col-span-3';
-                  }
-
-                  return (
-                    <Link
-                      key={cat._id || cat.slug || cat.name}
-                      href={`/products?category=${encodeURIComponent(cat.name)}`}
-                      className={`group relative h-[145px] sm:h-[200px] lg:h-[215px] rounded-2xl overflow-hidden shadow-md border border-slate-200/80 hover:shadow-xl hover:-translate-y-0.5 transition-all block ${colSpanClass}`}
-                    >
-                      <Image
-                        src={cardImg}
-                        alt={cat.name}
-                        fill
-                        className="object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
-                      <div className={`absolute inset-0 bg-gradient-to-t ${gradient}`} />
-
-                      <div className="relative z-10 h-full p-3.5 sm:p-5 flex items-end justify-between gap-2 sm:gap-3">
-                        <div className="space-y-1.5 sm:space-y-2.5 min-w-0">
-                          <span
-                            className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full ${iconBg} text-white flex items-center justify-center shadow-md`}
-                          >
-                            <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
-                          </span>
-                          <h3 className="text-xs sm:text-base lg:text-lg font-extrabold text-white leading-tight tracking-tight">
-                            {cat.name}
-                          </h3>
-                        </div>
-
-                        <span className="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-white text-[#0B1E46] shadow-md flex items-center justify-center shrink-0 group-hover:bg-[#0052CC] group-hover:text-white transition-colors">
-                          <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                    <div className="relative z-10 h-full p-3.5 sm:p-5 flex items-end justify-between gap-2 sm:gap-3">
+                      <div className="space-y-1.5 sm:space-y-2 min-w-0">
+                        <span
+                          className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full ${iconBg} text-white flex items-center justify-center shadow-md`}
+                        >
+                          <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                         </span>
+                        <h3 className="text-xs sm:text-base lg:text-lg font-extrabold text-white leading-tight tracking-tight">
+                          {cat.name}
+                        </h3>
                       </div>
-                    </Link>
-                  );
-                })}
-              </div>
-            );
-          })()}
+
+                      <span className="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-white text-[#0B1E46] shadow-md flex items-center justify-center shrink-0 group-hover:bg-[#0052CC] group-hover:text-white transition-colors">
+                        <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                      </span>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
 
           {/* Blue Why Choose ZHI DIMENSION Banner Bar (Single Horizontal Row on Mobile & Desktop) */}
           <div className="mt-5 sm:mt-8 rounded-2xl bg-gradient-to-r from-[#092456] via-[#0B2B68] to-[#0052CC] text-white px-3 py-4 sm:px-8 sm:py-7 shadow-lg">
