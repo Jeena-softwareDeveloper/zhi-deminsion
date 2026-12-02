@@ -98,7 +98,7 @@ export function Footer() {
           {/* Sales Contact */}
           <div>
             <h4 className="text-white font-extrabold mb-4 uppercase tracking-wider text-xs">
-              Sales &amp; Bulk Enquiries
+              Sales &amp; Enquiries
             </h4>
             <div className="space-y-3 text-sm text-slate-200">
               <div className="flex items-start space-x-3">

@@ -127,7 +127,7 @@ export default function ContactPage() {
                 <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto">
                   <CheckCircle className="w-10 h-10" />
                 </div>
-                <h3 className="text-xl font-bold text-[#0B1320]">Bulk Enquiry Received</h3>
+                <h3 className="text-xl font-bold text-[#0B1320]">Enquiry Received</h3>
                 <p className="text-sm text-slate-600 max-w-sm mx-auto">
                   Thank you, <span className="font-semibold text-[#0B1320]">{formData.customerName}</span>. Our sales team will contact you at <span className="font-semibold text-[#0B1320]">{formData.phone}</span> shortly.
                 </p>
@@ -263,7 +263,7 @@ export default function ContactPage() {
                       <span>Submitting Enquiry...</span>
                     </>
                   ) : (
-                    <span>Submit Bulk Enquiry</span>
+                    <span>Submit Enquiry</span>
                   )}
                 </button>
               </form>
