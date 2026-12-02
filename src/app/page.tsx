@@ -16,6 +16,7 @@ import {
   Building2,
   Award,
   Users,
+  UtensilsCrossed,
 } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 import { QuoteModal } from '@/components/QuoteModal';
@@ -47,6 +48,22 @@ function getCategoryStyle(name: string) {
       iconBg: 'bg-[#0052CC]',
       gradient: 'from-[#061838]/95 via-[#061838]/55 to-transparent',
       fallbackImage: 'https://res.cloudinary.com/dsqtpwbdt/image/upload/v1795886087/zhi-dimension/cat-home.jpg',
+    };
+  }
+  if (lower.includes('kitchen') || lower.includes('food')) {
+    return {
+      Icon: UtensilsCrossed,
+      iconBg: 'bg-[#0284C7]',
+      gradient: 'from-[#061838]/95 via-[#061838]/55 to-transparent',
+      fallbackImage: 'https://res.cloudinary.com/dsqtpwbdt/image/upload/v1795886089/zhi-dimension/cat-commercial-kitchen.jpg',
+    };
+  }
+  if (lower.includes('material') || lower.includes('storage') || lower.includes('handling')) {
+    return {
+      Icon: Package,
+      iconBg: 'bg-[#0F766E]',
+      gradient: 'from-[#061838]/95 via-[#061838]/55 to-transparent',
+      fallbackImage: 'https://res.cloudinary.com/dsqtpwbdt/image/upload/v1795886090/zhi-dimension/cat-material-handling.jpg',
     };
   }
   return {
@@ -201,26 +218,36 @@ export default function HomePage() {
       <section className="bg-[#F8FAFC] py-6 sm:py-12 border-b border-slate-200">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10">
           {(() => {
-            const displayedCategories = categories.slice(0, 3);
+            const total = categories.length;
             const gridColsClass =
-              displayedCategories.length === 2
+              total === 2
                 ? 'grid grid-cols-2 gap-3 sm:gap-5'
-                : 'grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-5';
+                : total === 4
+                  ? 'grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5'
+                  : total === 5
+                    ? 'grid grid-cols-2 sm:grid-cols-6 gap-3 sm:gap-5'
+                    : 'grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-5';
 
             return (
               <div className={gridColsClass}>
-                {displayedCategories.map((cat, idx) => {
+                {categories.map((cat, idx) => {
                   const { Icon, iconBg, gradient, fallbackImage } = getCategoryStyle(cat.name);
                   const cardImg = cat.image || fallbackImage;
-                  const isLoneItem =
-                    displayedCategories.length === 1 ||
-                    (idx === displayedCategories.length - 1 && displayedCategories.length % 2 === 1);
-                  const colSpanClass =
-                    displayedCategories.length === 1
-                      ? 'col-span-2 sm:col-span-3'
-                      : isLoneItem
-                        ? 'col-span-2 sm:col-span-1'
-                        : 'col-span-1';
+                  const isLoneMobile = idx === total - 1 && total % 2 === 1;
+
+                  let colSpanClass = isLoneMobile ? 'col-span-2 sm:col-span-1' : 'col-span-1';
+                  if (total === 1) {
+                    colSpanClass = 'col-span-2 sm:col-span-3';
+                  } else if (total === 4) {
+                    colSpanClass = 'col-span-1';
+                  } else if (total === 5) {
+                    colSpanClass =
+                      idx < 3
+                        ? 'col-span-1 sm:col-span-2'
+                        : isLoneMobile
+                          ? 'col-span-2 sm:col-span-3'
+                          : 'col-span-1 sm:col-span-3';
+                  }
 
                   return (
                     <Link
