@@ -1,10 +1,12 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
   ArrowRight,
+  ChevronLeft,
+  ChevronRight,
   ShieldCheck,
   CheckCircle2,
   Truck,
@@ -16,9 +18,9 @@ import {
   Building2,
   Award,
   Users,
+  UtensilsCrossed,
 } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/WhatsAppIcon';
-import { QuoteModal } from '@/components/QuoteModal';
 import { ProductCard, ProductCardData } from '@/components/ProductCard';
 import { OrderFlow } from '@/components/OrderFlow';
 import { getWhatsAppUrl } from '@/lib/brand';
@@ -49,6 +51,22 @@ function getCategoryStyle(name: string) {
       fallbackImage: 'https://res.cloudinary.com/dsqtpwbdt/image/upload/v1795886087/zhi-dimension/cat-home.jpg',
     };
   }
+  if (lower.includes('kitchen') || lower.includes('food')) {
+    return {
+      Icon: UtensilsCrossed,
+      iconBg: 'bg-[#0284C7]',
+      gradient: 'from-[#061838]/95 via-[#061838]/55 to-transparent',
+      fallbackImage: 'https://res.cloudinary.com/dsqtpwbdt/image/upload/v1795886089/zhi-dimension/cat-commercial-kitchen.jpg',
+    };
+  }
+  if (lower.includes('material') || lower.includes('storage') || lower.includes('handling')) {
+    return {
+      Icon: Package,
+      iconBg: 'bg-[#0F766E]',
+      gradient: 'from-[#061838]/95 via-[#061838]/55 to-transparent',
+      fallbackImage: 'https://res.cloudinary.com/dsqtpwbdt/image/upload/v1795886090/zhi-dimension/cat-material-handling.jpg',
+    };
+  }
   return {
     Icon: Building2,
     iconBg: 'bg-[#0052CC]',
@@ -58,11 +76,32 @@ function getCategoryStyle(name: string) {
 }
 
 export default function HomePage() {
-  const [isEnquiryModalOpen, setIsEnquiryModalOpen] = useState(false);
-  const [selectedProduct, setSelectedProduct] = useState('');
   const [categories, setCategories] = useState<CategoryItem[]>(initialCategories);
   const [products, setProducts] = useState<ProductCardData[]>(initialProducts);
   const [loadingProducts, setLoadingProducts] = useState(true);
+  const categoryScrollRef = useRef<HTMLDivElement>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
+
+  const updateCategoryScrollState = useCallback(() => {
+    const el = categoryScrollRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 4);
+    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+  }, []);
+
+  useEffect(() => {
+    updateCategoryScrollState();
+    window.addEventListener('resize', updateCategoryScrollState);
+    return () => window.removeEventListener('resize', updateCategoryScrollState);
+  }, [categories, updateCategoryScrollState]);
+
+  const scrollCategories = (direction: 'left' | 'right') => {
+    const el = categoryScrollRef.current;
+    if (!el) return;
+    const step = Math.max(el.clientWidth * 0.65, 420);
+    el.scrollBy({ left: direction === 'left' ? -step : step, behavior: 'smooth' });
+  };
 
   useEffect(() => {
     async function loadHomepageData() {
@@ -88,16 +127,11 @@ export default function HomePage() {
     loadHomepageData();
   }, []);
 
-  const openEnquiryFor = (productName: string) => {
-    setSelectedProduct(productName);
-    setIsEnquiryModalOpen(true);
-  };
-
   return (
     <div className="flex flex-col bg-white text-slate-900">
       {/* 1. SUNLIT PRODUCT SHOWCASE HERO SECTION */}
       <section className="relative bg-white border-b border-slate-200/80">
-        <div className="relative min-h-[430px] sm:min-h-[560px] lg:min-h-[620px] flex items-start sm:items-center overflow-hidden bg-[#EAF3FF]">
+        <div className="relative min-h-[340px] sm:min-h-[400px] lg:min-h-[440px] flex items-start sm:items-center overflow-hidden bg-[#EAF3FF]">
           {/* Full-Bleed Sunlit Outdoor Showcase Photo (Unified Desktop & Mobile) */}
           <div className="absolute inset-0 z-0">
             <Image
@@ -105,7 +139,7 @@ export default function HomePage() {
               alt="ZHI DIMENSION blue agricultural machine, stainless workbench, and heavy-duty shelving rack"
               fill
               priority
-              className="object-cover object-[76%_92%] sm:object-[72%_52%] lg:object-[75%_50%]"
+              className="object-cover object-[76%_92%] sm:object-[75%_78%] lg:object-[75%_82%]"
             />
 
             {/* Mobile Top-Down Readability Fade (Keeps Machinery Clear Below Text) */}
@@ -113,7 +147,7 @@ export default function HomePage() {
               className="sm:hidden absolute inset-0"
               style={{
                 background:
-                  'linear-gradient(to bottom, rgba(244,249,255,0.92) 0%, rgba(255,255,255,0.86) 36%, rgba(255,255,255,0.56) 54%, rgba(255,255,255,0.12) 72%, rgba(255,255,255,0) 88%)',
+                  'linear-gradient(to bottom, rgba(244,249,255,0.94) 0%, rgba(255,255,255,0.88) 42%, rgba(255,255,255,0.58) 60%, rgba(255,255,255,0.12) 78%, rgba(255,255,255,0) 92%)',
               }}
             />
 
@@ -121,29 +155,29 @@ export default function HomePage() {
             <div
               className="hidden sm:block absolute inset-0 backdrop-blur-[1.5px]"
               style={{
-                maskImage: 'linear-gradient(to right, black 0%, black 20%, transparent 42%)',
-                WebkitMaskImage: 'linear-gradient(to right, black 0%, black 20%, transparent 42%)',
+                maskImage: 'linear-gradient(to right, black 0%, black 24%, transparent 46%)',
+                WebkitMaskImage: 'linear-gradient(to right, black 0%, black 24%, transparent 46%)',
               }}
             />
             <div
               className="hidden sm:block absolute inset-0"
               style={{
                 background:
-                  'linear-gradient(to right, rgba(244,249,255,0.85) 0%, rgba(255,255,255,0.78) 22%, rgba(255,255,255,0.45) 36%, rgba(255,255,255,0.1) 48%, rgba(255,255,255,0) 60%)',
+                  'linear-gradient(to right, rgba(244,249,255,0.9) 0%, rgba(255,255,255,0.82) 24%, rgba(255,255,255,0.48) 38%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0) 62%)',
               }}
             />
           </div>
 
-          <div className="relative z-10 max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10 pt-7 pb-40 sm:py-16 lg:py-20 w-full">
-            <div className="max-w-lg lg:max-w-xl space-y-3 sm:space-y-5">
+          <div className="relative z-10 max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10 pt-6 pb-28 sm:py-10 lg:py-12 w-full">
+            <div className="max-w-lg lg:max-w-xl space-y-2.5 sm:space-y-4">
               {/* Primary Display Headline */}
-              <h1 className="text-[34px] sm:text-[46px] lg:text-[54px] font-extrabold tracking-tight leading-[1.06] text-[#0B1E46]">
+              <h1 className="text-[30px] sm:text-[42px] lg:text-[48px] font-extrabold tracking-tight leading-[1.08] text-[#0B1E46]">
                 <span className="block">MADE FOR</span>
                 <span className="block text-[#0052CC]">ZHI DIMENSION</span>
               </h1>
 
               {/* Subtitle */}
-              <p className="text-[13px] sm:text-base lg:text-[17px] text-[#1E293B] font-semibold leading-relaxed max-w-md">
+              <p className="text-[13px] sm:text-[15px] lg:text-base text-[#1E293B] font-semibold leading-relaxed max-w-md">
                 Thoughtfully manufactured products for agriculture, home, and industrial use.
               </p>
 
@@ -200,33 +234,33 @@ export default function HomePage() {
       {/* 3. CATEGORY PHOTO CARDS + SINGLE-ROW BLUE WHY CHOOSE BANNER */}
       <section className="bg-[#F8FAFC] py-6 sm:py-12 border-b border-slate-200">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10">
-          {(() => {
-            const displayedCategories = categories.slice(0, 3);
-            const gridColsClass =
-              displayedCategories.length === 2
-                ? 'grid grid-cols-2 gap-3 sm:gap-5'
-                : 'grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-5';
+          <div className="relative">
+            {canScrollLeft && (
+              <button
+                type="button"
+                onClick={() => scrollCategories('left')}
+                aria-label="Scroll categories left"
+                className="hidden sm:flex absolute -left-3 lg:-left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-lg bg-white/95 hover:bg-[#0052CC] text-[#0B1E46] hover:text-white border border-slate-200 shadow-lg items-center justify-center transition-colors cursor-pointer"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+            )}
 
-            return (
-              <div className={gridColsClass}>
-                {displayedCategories.map((cat, idx) => {
+            <div
+              ref={categoryScrollRef}
+              onScroll={updateCategoryScrollState}
+              className="overflow-x-auto snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+            >
+              <div className="grid grid-rows-2 grid-flow-col auto-cols-[230px] sm:auto-cols-[310px] lg:auto-cols-[460px] gap-3 sm:gap-5 w-max min-w-full">
+                {categories.map((cat) => {
                   const { Icon, iconBg, gradient, fallbackImage } = getCategoryStyle(cat.name);
                   const cardImg = cat.image || fallbackImage;
-                  const isLoneItem =
-                    displayedCategories.length === 1 ||
-                    (idx === displayedCategories.length - 1 && displayedCategories.length % 2 === 1);
-                  const colSpanClass =
-                    displayedCategories.length === 1
-                      ? 'col-span-2 sm:col-span-3'
-                      : isLoneItem
-                        ? 'col-span-2 sm:col-span-1'
-                        : 'col-span-1';
 
                   return (
                     <Link
                       key={cat._id || cat.slug || cat.name}
                       href={`/products?category=${encodeURIComponent(cat.name)}`}
-                      className={`group relative h-[145px] sm:h-[200px] lg:h-[215px] rounded-2xl overflow-hidden shadow-md border border-slate-200/80 hover:shadow-xl hover:-translate-y-0.5 transition-all block ${colSpanClass}`}
+                      className="group relative h-[135px] sm:h-[175px] lg:h-[190px] rounded-2xl overflow-hidden shadow-md border border-slate-200/80 hover:shadow-xl hover:-translate-y-0.5 transition-all block snap-start"
                     >
                       <Image
                         src={cardImg}
@@ -237,7 +271,7 @@ export default function HomePage() {
                       <div className={`absolute inset-0 bg-gradient-to-t ${gradient}`} />
 
                       <div className="relative z-10 h-full p-3.5 sm:p-5 flex items-end justify-between gap-2 sm:gap-3">
-                        <div className="space-y-1.5 sm:space-y-2.5 min-w-0">
+                        <div className="space-y-1.5 sm:space-y-2 min-w-0">
                           <span
                             className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full ${iconBg} text-white flex items-center justify-center shadow-md`}
                           >
@@ -256,8 +290,19 @@ export default function HomePage() {
                   );
                 })}
               </div>
-            );
-          })()}
+            </div>
+
+            {canScrollRight && (
+              <button
+                type="button"
+                onClick={() => scrollCategories('right')}
+                aria-label="Scroll categories right"
+                className="hidden sm:flex absolute -right-3 lg:-right-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-lg bg-white/95 hover:bg-[#0052CC] text-[#0B1E46] hover:text-white border border-slate-200 shadow-lg items-center justify-center transition-colors cursor-pointer"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            )}
+          </div>
 
           {/* Blue Why Choose ZHI DIMENSION Banner Bar (Single Horizontal Row on Mobile & Desktop) */}
           <div className="mt-5 sm:mt-8 rounded-2xl bg-gradient-to-r from-[#092456] via-[#0B2B68] to-[#0052CC] text-white px-3 py-4 sm:px-8 sm:py-7 shadow-lg">
@@ -315,7 +360,6 @@ export default function HomePage() {
                   <ProductCard
                     key={product.slug}
                     product={product}
-                    onEnquiry={openEnquiryFor}
                   />
                 ))}
               </div>
@@ -357,13 +401,14 @@ export default function HomePage() {
                   <WhatsAppIcon className="w-4 h-4 shrink-0" />
                   <span>Request Catalogue on WhatsApp</span>
                 </a>
-                <button
-                  type="button"
-                  onClick={() => openEnquiryFor('Product Range')}
-                  className="w-full sm:w-auto px-5 py-2.5 bg-[#0052CC] hover:bg-[#003D99] text-white text-xs sm:text-sm font-bold rounded-lg transition-colors cursor-pointer text-center"
+                <a
+                  href={getWhatsAppUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full sm:w-auto px-5 py-2.5 bg-[#0052CC] hover:bg-[#003D99] text-white text-xs sm:text-sm font-bold rounded-lg transition-colors text-center"
                 >
-                  Enquire Now
-                </button>
+                  Enquire on WhatsApp
+                </a>
               </div>
             </div>
           )}
@@ -450,12 +495,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
-      <QuoteModal
-        isOpen={isEnquiryModalOpen}
-        onClose={() => setIsEnquiryModalOpen(false)}
-        defaultProduct={selectedProduct}
-      />
     </div>
   );
 }

@@ -8,7 +8,10 @@ export async function GET(request: NextRequest) {
   const category = searchParams.get('category');
   const search = searchParams.get('search');
   const featured = searchParams.get('featured');
-  const limit = parseInt(searchParams.get('limit') || '100');
+  const page = Math.max(1, parseInt(searchParams.get('page') || '1', 10) || 1);
+  const limit = Math.max(1, parseInt(searchParams.get('limit') || '100', 10) || 100);
+  const skipParam = searchParams.get('skip');
+  const skip = skipParam !== null ? Math.max(0, parseInt(skipParam, 10) || 0) : (page - 1) * limit;
 
   try {
     await connectDB();
@@ -28,8 +31,20 @@ export async function GET(request: NextRequest) {
       ];
     }
 
-    const products = await Product.find(query).sort({ createdAt: -1 }).limit(limit);
-    return NextResponse.json({ success: true, count: products.length, products });
+    const [total, products] = await Promise.all([
+      Product.countDocuments(query),
+      Product.find(query).sort({ createdAt: -1, _id: -1 }).skip(skip).limit(limit),
+    ]);
+
+    return NextResponse.json({
+      success: true,
+      count: products.length,
+      total,
+      page,
+      limit,
+      hasMore: skip + products.length < total,
+      products,
+    });
   } catch {
     const filtered = initialProducts.filter((p) => {
       if (category && category !== 'All' && p.category !== category) return false;
@@ -41,10 +56,15 @@ export async function GET(request: NextRequest) {
       }
       return true;
     });
+    const sliced = filtered.slice(skip, skip + limit);
     return NextResponse.json({
       success: true,
-      count: filtered.length,
-      products: filtered.slice(0, limit),
+      count: sliced.length,
+      total: filtered.length,
+      page,
+      limit,
+      hasMore: skip + sliced.length < filtered.length,
+      products: sliced,
       fallback: true,
     });
   }

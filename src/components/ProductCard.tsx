@@ -4,6 +4,8 @@ import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Package, ArrowRight } from 'lucide-react';
+import { WhatsAppIcon } from './WhatsAppIcon';
+import { getProductWhatsAppUrl } from '@/lib/brand';
 
 export interface ProductCardData {
   name: string;
@@ -17,13 +19,12 @@ export interface ProductCardData {
 
 interface ProductCardProps {
   product: ProductCardData;
-  onEnquiry: (productName: string) => void;
 }
 
 /**
  * Standard ZHI DIMENSION product card showing verified info and Enquiry / View Details actions.
  */
-export function ProductCard({ product, onEnquiry }: ProductCardProps) {
+export function ProductCard({ product }: ProductCardProps) {
   const imageSrc = product.images && product.images.length > 0 ? product.images[0] : '';
   const [imgError, setImgError] = useState(false);
 
@@ -81,15 +82,17 @@ export function ProductCard({ product, onEnquiry }: ProductCardProps) {
           )}
         </div>
 
-        {/* Product Card Actions (No cart or prices) */}
+        {/* Product Card Actions (Direct WhatsApp Enquiry & View Details) */}
         <div className="pt-4 border-t border-slate-100 grid grid-cols-2 gap-2">
-          <button
-            type="button"
-            onClick={() => onEnquiry(product.name)}
-            className="py-2.5 px-3 bg-[#0052CC] hover:bg-[#003D99] text-white text-xs font-semibold rounded-lg transition-colors cursor-pointer"
+          <a
+            href={getProductWhatsAppUrl(product.name, product.category)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="py-2.5 px-3 bg-[#0052CC] hover:bg-[#003D99] text-white text-xs font-semibold rounded-lg transition-colors flex items-center justify-center gap-1.5"
           >
-            Enquiry
-          </button>
+            <WhatsAppIcon className="w-3.5 h-3.5 shrink-0" />
+            <span>Enquiry</span>
+          </a>
           <Link
             href={`/products/${product.slug}`}
             className="py-2.5 px-3 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold rounded-lg transition-colors flex items-center justify-center gap-1"

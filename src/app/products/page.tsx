@@ -1,13 +1,27 @@
 'use client';
 
-import React, { useState, useEffect, Suspense } from 'react';
+import React, { useState, useEffect, useRef, useCallback, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { QuoteModal } from '@/components/QuoteModal';
 import { ProductCard, ProductCardData } from '@/components/ProductCard';
 import { Loader2, Package } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/WhatsAppIcon';
-import { initialProducts } from '@/lib/data/initialData';
 import { APPROVED_CATEGORIES, getWhatsAppUrl } from '@/lib/brand';
+
+const PAGE_SIZE = 6;
+
+function buildProductsUrl(page: number, category: string, search: string) {
+  const params = new URLSearchParams({
+    page: String(page),
+    limit: String(PAGE_SIZE),
+  });
+  if (category !== 'All') {
+    params.append('category', category);
+  }
+  if (search.trim()) {
+    params.append('search', search.trim());
+  }
+  return `/api/products?${params.toString()}`;
+}
 
 function ProductsPageContent() {
   const searchParams = useSearchParams();
@@ -16,10 +30,15 @@ function ProductsPageContent() {
 
   const [activeCategory, setActiveCategory] = useState(urlCategory);
   const [searchQuery, setSearchQuery] = useState(urlSearch);
-  const [products, setProducts] = useState<ProductCardData[]>(initialProducts);
+  const [products, setProducts] = useState<ProductCardData[]>([]);
+  const [page, setPage] = useState(1);
+  const [hasMore, setHasMore] = useState(false);
   const [loading, setLoading] = useState(true);
-  const [isEnquiryModalOpen, setIsEnquiryModalOpen] = useState(false);
-  const [selectedProduct, setSelectedProduct] = useState('');
+  const [loadingMore, setLoadingMore] = useState(false);
+
+  const loadMoreRef = useRef<HTMLDivElement>(null);
+  const loadingMoreRef = useRef(false);
+  const filterKeyRef = useRef('');
 
   // Keep filter state synced when navigating via Navbar category links
   useEffect(() => {
@@ -49,39 +68,97 @@ function ProductsPageContent() {
   }, []);
 
   useEffect(() => {
-    async function fetchProducts() {
-      setLoading(true);
-      try {
-        const params = new URLSearchParams();
-        if (activeCategory !== 'All') {
-          params.append('category', activeCategory);
-        }
-        if (searchQuery.trim()) {
-          params.append('search', searchQuery.trim());
-        }
+    const currentKey = `${activeCategory}::${searchQuery}`;
+    filterKeyRef.current = currentKey;
+    const controller = new AbortController();
 
-        const res = await fetch(`/api/products?${params.toString()}`);
+    async function fetchInitialBatch() {
+      setLoading(true);
+      setLoadingMore(false);
+      loadingMoreRef.current = false;
+      setPage(1);
+      setHasMore(false);
+
+      try {
+        const res = await fetch(buildProductsUrl(1, activeCategory, searchQuery), {
+          signal: controller.signal,
+        });
         const data = await res.json();
+        if (filterKeyRef.current !== currentKey) return;
+
         if (data.success && Array.isArray(data.products)) {
           setProducts(data.products);
+          setHasMore(Boolean(data.hasMore));
         } else {
           setProducts([]);
+          setHasMore(false);
         }
-      } catch (err) {
+      } catch (err: any) {
+        if (err?.name === 'AbortError') return;
         console.error('Error loading products:', err);
         setProducts([]);
+        setHasMore(false);
       } finally {
-        setLoading(false);
+        if (filterKeyRef.current === currentKey) {
+          setLoading(false);
+        }
       }
     }
 
-    fetchProducts();
+    fetchInitialBatch();
+    return () => controller.abort();
   }, [activeCategory, searchQuery]);
 
-  const handleEnquiry = (productName: string) => {
-    setSelectedProduct(productName);
-    setIsEnquiryModalOpen(true);
-  };
+  const loadMoreProducts = useCallback(async () => {
+    if (loadingMoreRef.current || !hasMore || loading) return;
+
+    const currentKey = `${activeCategory}::${searchQuery}`;
+    const nextPage = page + 1;
+    loadingMoreRef.current = true;
+    setLoadingMore(true);
+
+    try {
+      const res = await fetch(buildProductsUrl(nextPage, activeCategory, searchQuery));
+      const data = await res.json();
+      if (filterKeyRef.current !== currentKey) return;
+
+      if (data.success && Array.isArray(data.products)) {
+        setProducts((prev) => {
+          const existingSlugs = new Set(prev.map((p) => p.slug));
+          const uniqueNext = data.products.filter((p: ProductCardData) => !existingSlugs.has(p.slug));
+          return [...prev, ...uniqueNext];
+        });
+        setPage(nextPage);
+        setHasMore(Boolean(data.hasMore));
+      } else {
+        setHasMore(false);
+      }
+    } catch (err) {
+      console.error('Error loading more products:', err);
+    } finally {
+      if (filterKeyRef.current === currentKey) {
+        loadingMoreRef.current = false;
+        setLoadingMore(false);
+      }
+    }
+  }, [activeCategory, searchQuery, page, hasMore, loading]);
+
+  useEffect(() => {
+    const sentinel = loadMoreRef.current;
+    if (!sentinel || !hasMore || loading) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          loadMoreProducts();
+        }
+      },
+      { rootMargin: '250px' }
+    );
+
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, [hasMore, loading, loadMoreProducts]);
 
   return (
     <div className="bg-white min-h-screen py-4 sm:py-6">
@@ -124,11 +201,26 @@ function ProductsPageContent() {
           </div>
         </div>
 
-        {/* Product Grid or Compact Horizontal Empty State */}
+        {/* Product Grid, Skeleton Loader, or Empty State */}
         {loading ? (
-          <div className="py-12 flex flex-col items-center justify-center text-slate-500">
-            <Loader2 className="w-7 h-7 animate-spin text-[#0052CC] mb-2" />
-            <p className="text-sm">Loading approved products...</p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {Array.from({ length: PAGE_SIZE }).map((_, idx) => (
+              <div
+                key={idx}
+                className="bg-white rounded-2xl overflow-hidden border border-slate-200 animate-pulse flex flex-col"
+              >
+                <div className="h-56 w-full bg-slate-200" />
+                <div className="p-4 sm:p-5 lg:p-6 space-y-3 flex-1">
+                  <div className="h-5 bg-slate-200 rounded w-3/4" />
+                  <div className="h-3.5 bg-slate-100 rounded w-full" />
+                  <div className="h-3.5 bg-slate-100 rounded w-5/6" />
+                  <div className="pt-4 grid grid-cols-2 gap-2">
+                    <div className="h-9 bg-slate-200 rounded-lg" />
+                    <div className="h-9 bg-slate-100 rounded-lg" />
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
         ) : products.length === 0 ? (
           <div className="bg-[#F8FAFC] rounded-2xl border border-slate-200 p-6 sm:p-7 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5">
@@ -175,23 +267,28 @@ function ProductsPageContent() {
             </div>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {products.map((product) => (
-              <ProductCard
-                key={product.slug}
-                product={product}
-                onEnquiry={handleEnquiry}
-              />
-            ))}
-          </div>
+          <>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {products.map((product) => (
+                <ProductCard
+                  key={product.slug}
+                  product={product}
+                />
+              ))}
+            </div>
+
+            {/* Infinite Scroll Sentinel & Auto-Load Indicator */}
+            <div ref={loadMoreRef} className="py-8 flex items-center justify-center">
+              {loadingMore && (
+                <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-500">
+                  <Loader2 className="w-4 h-4 animate-spin text-[#0052CC]" />
+                  <span>Loading more products...</span>
+                </div>
+              )}
+            </div>
+          </>
         )}
       </div>
-
-      <QuoteModal
-        isOpen={isEnquiryModalOpen}
-        onClose={() => setIsEnquiryModalOpen(false)}
-        defaultProduct={selectedProduct}
-      />
     </div>
   );
 }
