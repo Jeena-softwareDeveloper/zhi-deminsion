@@ -22,7 +22,7 @@ export function Footer() {
           <div className="space-y-3.5 sm:col-span-2 lg:col-span-1">
             <ZhiLogo variant="dark" showTagline />
             <p className="text-sm text-slate-300 leading-relaxed pt-1 max-w-sm">
-              An independent product manufacturing brand developing practical, reliable solutions with dependable bulk supply.
+              An independent product manufacturing brand developing practical, reliable solutions with dependable direct supply.
             </p>
           </div>
 
@@ -89,7 +89,7 @@ export function Footer() {
                   className="text-emerald-400 hover:text-emerald-300 font-bold transition-colors inline-flex items-center gap-1.5"
                 >
                   <WhatsAppIcon className="w-3.5 h-3.5" />
-                  <span>Enquire for Bulk Orders</span>
+                  <span>Enquire Now</span>
                 </a>
               </li>
             </ul>
@@ -98,7 +98,7 @@ export function Footer() {
           {/* Sales Contact */}
           <div>
             <h4 className="text-white font-extrabold mb-4 uppercase tracking-wider text-xs">
-              Sales &amp; Bulk Enquiries
+              Sales &amp; Enquiries
             </h4>
             <div className="space-y-3 text-sm text-slate-200">
               <div className="flex items-start space-x-3">

@@ -47,7 +47,7 @@ export function QuoteModal({ isOpen, onClose, defaultProduct = '' }: QuoteModalP
 
       const data = await res.json();
       if (!res.ok) {
-        throw new Error(data.error || 'Failed to submit bulk enquiry');
+        throw new Error(data.error || 'Failed to submit enquiry');
       }
 
       setSubmitted(true);
@@ -81,9 +81,9 @@ export function QuoteModal({ isOpen, onClose, defaultProduct = '' }: QuoteModalP
         {/* Header */}
         <div className="bg-[#0B1320] text-white px-5 sm:px-6 py-4 sm:py-5 flex items-center justify-between shrink-0">
           <div>
-            <h3 className="text-lg sm:text-xl font-bold tracking-tight">Enquire for Bulk Orders</h3>
+            <h3 className="text-lg sm:text-xl font-bold tracking-tight">Enquire for Orders</h3>
             <p className="text-xs text-slate-300 mt-0.5">
-              Connect with our sales team directly via WhatsApp or submit your bulk enquiry.
+              Connect with our sales team directly via WhatsApp or submit your enquiry.
             </p>
           </div>
           <button
@@ -102,9 +102,9 @@ export function QuoteModal({ isOpen, onClose, defaultProduct = '' }: QuoteModalP
                 <CheckCircle className="w-10 h-10" />
               </div>
               <div>
-                <h4 className="text-xl font-bold text-slate-900">Bulk Enquiry Submitted!</h4>
+                <h4 className="text-xl font-bold text-slate-900">Enquiry Submitted!</h4>
                 <p className="text-sm text-slate-600 mt-2 max-w-sm mx-auto">
-                  Thank you, <span className="font-semibold text-slate-900">{formData.customerName}</span>. Our sales team will connect with you shortly regarding your bulk order enquiry.
+                  Thank you, <span className="font-semibold text-slate-900">{formData.customerName}</span>. Our sales team will connect with you shortly regarding your order enquiry.
                 </p>
               </div>
 
@@ -139,7 +139,7 @@ export function QuoteModal({ isOpen, onClose, defaultProduct = '' }: QuoteModalP
                 className="w-full py-3 px-4 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold rounded-lg transition-colors flex items-center justify-center gap-2 text-sm"
               >
                 <WhatsAppIcon className="w-4 h-4" />
-                <span>Instant Bulk Enquiry on WhatsApp</span>
+                <span>Instant Enquiry on WhatsApp</span>
               </a>
 
               <div className="relative flex items-center py-1">
@@ -210,7 +210,7 @@ export function QuoteModal({ isOpen, onClose, defaultProduct = '' }: QuoteModalP
 
                 <div>
                   <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">
-                    Bulk Quantity
+                    Required Quantity
                   </label>
                   <div className="relative">
                     <Layers className="absolute left-3 top-3 w-4 h-4 text-slate-400" />
@@ -218,7 +218,7 @@ export function QuoteModal({ isOpen, onClose, defaultProduct = '' }: QuoteModalP
                       type="text"
                       value={formData.quantitySize}
                       onChange={(e) => setFormData({ ...formData, quantitySize: e.target.value })}
-                      placeholder="Enter estimated bulk order quantity"
+                      placeholder="Enter estimated order quantity"
                       className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#0052CC]/20 focus:border-[#0052CC] text-slate-900"
                     />
                   </div>
@@ -235,7 +235,7 @@ export function QuoteModal({ isOpen, onClose, defaultProduct = '' }: QuoteModalP
                       <span>Submitting...</span>
                     </>
                   ) : (
-                    <span>Submit Bulk Enquiry</span>
+                    <span>Submit Enquiry</span>
                   )}
                 </button>
               </form>

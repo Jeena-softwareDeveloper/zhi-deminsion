@@ -141,7 +141,7 @@ export function Navbar() {
             className="px-4 py-2.5 bg-[#157B3F] hover:bg-[#116433] text-white text-[13px] font-bold rounded-lg transition-colors inline-flex items-center gap-2 whitespace-nowrap shadow-sm"
           >
             <WhatsAppIcon className="w-4 h-4 shrink-0" />
-            <span>Enquire for Bulk Orders</span>
+            <span>Enquire Now</span>
           </a>
         </div>
 
@@ -164,7 +164,6 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Inline Search Bar */}
       {mobileSearchOpen && (
         <div className="lg:hidden border-t border-slate-200 bg-[#F8FAFC] px-4 py-3 animate-fadeIn">
           <form onSubmit={handleMobileSearchSubmit} className="flex items-center gap-2">

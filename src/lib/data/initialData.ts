@@ -61,7 +61,7 @@ export const initialProducts: any[] = [
     "stockStatus": "In Stock",
     "stockQuantity": 18,
     "isFeatured": true,
-    "priceEstimate": "Contact for Bulk Quote"
+    "priceEstimate": "Contact for Quote"
   },
   {
     "name": "ZHI Field Utility Farm Trailer & Hauler",
@@ -82,7 +82,7 @@ export const initialProducts: any[] = [
     "stockStatus": "In Stock",
     "stockQuantity": 12,
     "isFeatured": true,
-    "priceEstimate": "Contact for Bulk Quote"
+    "priceEstimate": "Contact for Quote"
   },
   {
     "name": "ZHI High-Flow Agricultural Water Pump Unit",
@@ -103,7 +103,7 @@ export const initialProducts: any[] = [
     "stockStatus": "In Stock",
     "stockQuantity": 25,
     "isFeatured": false,
-    "priceEstimate": "Contact for Bulk Quote"
+    "priceEstimate": "Contact for Quote"
   },
   {
     "name": "ZHI 5-Tier Heavy Duty Steel Storage Rack",
@@ -124,7 +124,7 @@ export const initialProducts: any[] = [
     "stockStatus": "In Stock",
     "stockQuantity": 40,
     "isFeatured": true,
-    "priceEstimate": "Contact for Bulk Quote"
+    "priceEstimate": "Contact for Quote"
   },
   {
     "name": "ZHI Stainless Steel Modular Home Dish Drainer & Organiser",
@@ -145,7 +145,7 @@ export const initialProducts: any[] = [
     "stockStatus": "In Stock",
     "stockQuantity": 30,
     "isFeatured": false,
-    "priceEstimate": "Contact for Bulk Quote"
+    "priceEstimate": "Contact for Quote"
   },
   {
     "name": "ZHI Foldable Heavy-Duty Home Laundry Drying Station",
@@ -166,7 +166,7 @@ export const initialProducts: any[] = [
     "stockStatus": "In Stock",
     "stockQuantity": 35,
     "isFeatured": false,
-    "priceEstimate": "Contact for Bulk Quote"
+    "priceEstimate": "Contact for Quote"
   },
   {
     "name": "ZHI Heavy-Duty Industrial Workbench with Lower Shelf",
@@ -187,7 +187,7 @@ export const initialProducts: any[] = [
     "stockStatus": "In Stock",
     "stockQuantity": 15,
     "isFeatured": true,
-    "priceEstimate": "Contact for Bulk Quote"
+    "priceEstimate": "Contact for Quote"
   },
   {
     "name": "ZHI Industrial Dust Extraction & Air Filtration Unit",
@@ -208,7 +208,7 @@ export const initialProducts: any[] = [
     "stockStatus": "In Stock",
     "stockQuantity": 8,
     "isFeatured": false,
-    "priceEstimate": "Contact for Bulk Quote"
+    "priceEstimate": "Contact for Quote"
   },
   {
     "name": "ZHI Heavy-Duty Workshop Hydraulic Press (20-Ton)",
@@ -229,7 +229,7 @@ export const initialProducts: any[] = [
     "stockStatus": "In Stock",
     "stockQuantity": 10,
     "isFeatured": false,
-    "priceEstimate": "Contact for Bulk Quote"
+    "priceEstimate": "Contact for Quote"
   },
   {
     "name": "ZHI Commercial Stainless Steel Food Prep Island Table",
@@ -250,7 +250,7 @@ export const initialProducts: any[] = [
     "stockStatus": "In Stock",
     "stockQuantity": 22,
     "isFeatured": true,
-    "priceEstimate": "Contact for Bulk Quote"
+    "priceEstimate": "Contact for Quote"
   },
   {
     "name": "ZHI Commercial Grain & Spice Pulverizer Machine",
@@ -271,7 +271,7 @@ export const initialProducts: any[] = [
     "stockStatus": "In Stock",
     "stockQuantity": 14,
     "isFeatured": false,
-    "priceEstimate": "Contact for Bulk Quote"
+    "priceEstimate": "Contact for Quote"
   },
   {
     "name": "ZHI Stainless Steel Multi-Tray Food Dehydrator & Dryer",
@@ -292,7 +292,7 @@ export const initialProducts: any[] = [
     "stockStatus": "In Stock",
     "stockQuantity": 11,
     "isFeatured": false,
-    "priceEstimate": "Contact for Bulk Quote"
+    "priceEstimate": "Contact for Quote"
   },
   {
     "name": "ZHI Heavy-Duty 3-Tier Mobile Workshop Utility Cart",
@@ -313,7 +313,7 @@ export const initialProducts: any[] = [
     "stockStatus": "In Stock",
     "stockQuantity": 28,
     "isFeatured": true,
-    "priceEstimate": "Contact for Bulk Quote"
+    "priceEstimate": "Contact for Quote"
   },
   {
     "name": "ZHI Industrial Hydraulic Pallet Truck (2.5-Ton)",
@@ -334,7 +334,7 @@ export const initialProducts: any[] = [
     "stockStatus": "In Stock",
     "stockQuantity": 19,
     "isFeatured": false,
-    "priceEstimate": "Contact for Bulk Quote"
+    "priceEstimate": "Contact for Quote"
   },
   {
     "name": "ZHI Multi-Bin Industrial Parts Organizer Rack",
@@ -355,7 +355,7 @@ export const initialProducts: any[] = [
     "stockStatus": "In Stock",
     "stockQuantity": 20,
     "isFeatured": false,
-    "priceEstimate": "Contact for Bulk Quote"
+    "priceEstimate": "Contact for Quote"
   }
 ];
 

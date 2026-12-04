@@ -4,7 +4,7 @@ import { BRAND_INFO } from '@/lib/brand';
 
 export const metadata: Metadata = {
   title: `Terms & Conditions | ${BRAND_INFO.name}`,
-  description: `Review the Terms & Conditions governing product enquiries, quotations, bulk orders, and website use at ${BRAND_INFO.name}.`,
+  description: `Review the Terms & Conditions governing product enquiries, quotations, direct orders, and website use at ${BRAND_INFO.name}.`,
 };
 
 const SECTIONS: LegalSection[] = [
@@ -27,7 +27,7 @@ const SECTIONS: LegalSection[] = [
       'Submitting an enquiry form on this website or initiating a WhatsApp conversation does not constitute a finalized purchase agreement or immediate dispatch commitment.',
     ],
     bullets: [
-      'All bulk and custom orders are confirmed only upon issuance of a formal written quotation or proforma invoice by authorized sales personnel.',
+      'All standard and custom orders are confirmed only upon issuance of a formal written quotation or proforma invoice by authorized sales personnel.',
       'Quoted lead times, unit rates, taxes (GST), packaging, and freight charges depend on order volume, customization requirements, and delivery destination.',
       'Dispatch schedules begin once order specifications and agreed payment terms are verified.',
     ],
@@ -53,7 +53,7 @@ export default function TermsPage() {
       activePath="/terms"
       badgeLabel="Terms of Service"
       title="Terms & Conditions"
-      subtitle={`Commercial terms governing website access, product specifications, quotations, and bulk orders with ${BRAND_INFO.name}.`}
+      subtitle={`Commercial terms governing website access, product specifications, quotations, and orders with ${BRAND_INFO.name}.`}
       lastUpdated="November 2026"
       sections={SECTIONS}
     />

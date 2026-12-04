@@ -18,7 +18,7 @@ function ProductsPageContent() {
   const [searchQuery, setSearchQuery] = useState(urlSearch);
   const [products, setProducts] = useState<ProductCardData[]>(initialProducts);
   const [loading, setLoading] = useState(true);
-  const [isBulkModalOpen, setIsBulkModalOpen] = useState(false);
+  const [isEnquiryModalOpen, setIsEnquiryModalOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState('');
 
   // Keep filter state synced when navigating via Navbar category links
@@ -78,9 +78,9 @@ function ProductsPageContent() {
     fetchProducts();
   }, [activeCategory, searchQuery]);
 
-  const handleBulkEnquiry = (productName: string) => {
+  const handleEnquiry = (productName: string) => {
     setSelectedProduct(productName);
-    setIsBulkModalOpen(true);
+    setIsEnquiryModalOpen(true);
   };
 
   return (
@@ -139,11 +139,11 @@ function ProductsPageContent() {
               <div>
                 <h2 className="text-lg sm:text-xl font-bold text-[#0B1320]">
                   {activeCategory === 'All'
-                    ? 'Direct Manufacturer Bulk Catalogue'
+                    ? 'Direct Manufacturer Product Catalogue'
                     : `${activeCategory} Products`}
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
-                  Only verified, approved ZHI DIMENSION products and photographs are displayed here. Connect with our sales team on WhatsApp to request our latest product sheet and bulk order details.
+                  Only verified, approved ZHI DIMENSION products and photographs are displayed here. Connect with our sales team on WhatsApp to request our latest product sheet and order details.
                 </p>
               </div>
             </div>
@@ -152,7 +152,7 @@ function ProductsPageContent() {
                 href={getWhatsAppUrl(
                   activeCategory === 'All'
                     ? undefined
-                    : `Hello ZHI DIMENSION, I am interested in your ${activeCategory} products. Please share your bulk order details.`
+                    : `Hello ZHI DIMENSION, I am interested in your ${activeCategory} products. Please share your product order details.`
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -180,7 +180,7 @@ function ProductsPageContent() {
               <ProductCard
                 key={product.slug}
                 product={product}
-                onBulkEnquiry={handleBulkEnquiry}
+                onEnquiry={handleEnquiry}
               />
             ))}
           </div>
@@ -188,8 +188,8 @@ function ProductsPageContent() {
       </div>
 
       <QuoteModal
-        isOpen={isBulkModalOpen}
-        onClose={() => setIsBulkModalOpen(false)}
+        isOpen={isEnquiryModalOpen}
+        onClose={() => setIsEnquiryModalOpen(false)}
         defaultProduct={selectedProduct}
       />
     </div>

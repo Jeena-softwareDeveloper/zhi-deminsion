@@ -52,7 +52,7 @@ export default function ContactPage() {
             Contact {BRAND_INFO.name} Sales Team
           </h1>
           <p className="text-slate-600 text-sm sm:text-base mt-2">
-            Connect directly with our sales team via WhatsApp or submit your bulk order enquiry below.
+            Connect directly with our sales team via WhatsApp or submit your product enquiry below.
           </p>
         </div>
 
@@ -93,7 +93,7 @@ export default function ContactPage() {
 
               <div className="pt-4 border-t border-slate-800 space-y-3">
                 <p className="text-xs text-slate-400">
-                  For fastest response on bulk orders, message us directly on WhatsApp.
+                  For fastest response on orders, message us directly on WhatsApp.
                 </p>
                 <a
                   href={getWhatsAppUrl()}
@@ -102,24 +102,24 @@ export default function ContactPage() {
                   className="w-full py-3.5 px-4 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold rounded-lg transition-colors flex items-center justify-center gap-2 text-sm"
                 >
                   <WhatsAppIcon className="w-4 h-4" />
-                  <span>Enquire for Bulk Orders on WhatsApp</span>
+                  <span>Enquire on WhatsApp</span>
                 </a>
               </div>
             </div>
 
             <div className="bg-[#F8FAFC] p-6 rounded-2xl border border-slate-200 text-sm text-slate-600 space-y-2">
-              <h3 className="font-bold text-[#0B1320]">Bulk Orders &amp; Partnerships</h3>
+              <h3 className="font-bold text-[#0B1320]">Direct Orders &amp; Partnerships</h3>
               <p className="text-xs leading-relaxed">
-                ZHI DIMENSION manufactures its own products for agriculture, residential, and industrial applications and partners with bulk buyers and distributors.
+                ZHI DIMENSION manufactures its own products for agriculture, residential, and industrial applications and partners with commercial buyers and distributors.
               </p>
             </div>
           </div>
 
-          {/* Bulk Enquiry Form */}
+          {/* Enquiry Form */}
           <div className="lg:col-span-7 bg-[#F8FAFC] rounded-2xl p-5 sm:p-8 border border-slate-200">
-            <h2 className="text-xl sm:text-2xl font-bold text-[#0B1320]">Send a Bulk Order Enquiry</h2>
+            <h2 className="text-xl sm:text-2xl font-bold text-[#0B1320]">Send an Order Enquiry</h2>
             <p className="text-xs text-slate-500 mt-1 mb-6">
-              Share your product requirement and estimated bulk quantity and our sales team will reach out.
+              Share your product requirement and estimated quantity and our sales team will reach out.
             </p>
 
             {submitted ? (
@@ -127,7 +127,7 @@ export default function ContactPage() {
                 <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto">
                   <CheckCircle className="w-10 h-10" />
                 </div>
-                <h3 className="text-xl font-bold text-[#0B1320]">Bulk Enquiry Received</h3>
+                <h3 className="text-xl font-bold text-[#0B1320]">Enquiry Received</h3>
                 <p className="text-sm text-slate-600 max-w-sm mx-auto">
                   Thank you, <span className="font-semibold text-[#0B1320]">{formData.customerName}</span>. Our sales team will contact you at <span className="font-semibold text-[#0B1320]">{formData.phone}</span> shortly.
                 </p>
@@ -228,7 +228,7 @@ export default function ContactPage() {
 
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Bulk Order Quantity
+                    Order Quantity
                   </label>
                   <input
                     type="text"
@@ -245,7 +245,7 @@ export default function ContactPage() {
                   </label>
                   <textarea
                     rows={4}
-                    placeholder="Share delivery location or bulk order questions"
+                    placeholder="Share delivery location or order questions"
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     className="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#0052CC] text-slate-900"
@@ -263,7 +263,7 @@ export default function ContactPage() {
                       <span>Submitting Enquiry...</span>
                     </>
                   ) : (
-                    <span>Submit Bulk Enquiry</span>
+                    <span>Submit Enquiry</span>
                   )}
                 </button>
               </form>

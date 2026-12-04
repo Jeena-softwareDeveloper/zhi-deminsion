@@ -11,7 +11,7 @@ const SECTIONS: LegalSection[] = [
   {
     heading: 'Information We Collect',
     paragraphs: [
-      `${BRAND_INFO.name} collects business and contact details that you voluntarily share when submitting a product or bulk order enquiry through our website, quotation modal, or direct WhatsApp channels.`,
+      `${BRAND_INFO.name} collects business and contact details that you voluntarily share when submitting a product or direct order enquiry through our website, quotation modal, or direct WhatsApp channels.`,
     ],
     bullets: [
       'Your name, company or business name, and contact role.',
@@ -23,7 +23,7 @@ const SECTIONS: LegalSection[] = [
   {
     heading: 'How We Use Your Information',
     paragraphs: [
-      'We use your submitted information strictly to handle commercial communication, respond to product questions, and coordinate bulk supply.',
+      'We use your submitted information strictly to handle commercial communication, respond to product questions, and coordinate product supply.',
     ],
     bullets: [
       'Responding to product, quotation, and dealership enquiries.',

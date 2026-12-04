@@ -20,7 +20,7 @@ import {
 import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 import { QuoteModal } from '@/components/QuoteModal';
 import { ProductCard, ProductCardData } from '@/components/ProductCard';
-import { BulkOrderFlow } from '@/components/BulkOrderFlow';
+import { OrderFlow } from '@/components/OrderFlow';
 import { getWhatsAppUrl } from '@/lib/brand';
 import { initialCategories, initialProducts } from '@/lib/data/initialData';
 
@@ -58,7 +58,7 @@ function getCategoryStyle(name: string) {
 }
 
 export default function HomePage() {
-  const [isBulkModalOpen, setIsBulkModalOpen] = useState(false);
+  const [isEnquiryModalOpen, setIsEnquiryModalOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState('');
   const [categories, setCategories] = useState<CategoryItem[]>(initialCategories);
   const [products, setProducts] = useState<ProductCardData[]>(initialProducts);
@@ -88,9 +88,9 @@ export default function HomePage() {
     loadHomepageData();
   }, []);
 
-  const openBulkEnquiryFor = (productName: string) => {
+  const openEnquiryFor = (productName: string) => {
     setSelectedProduct(productName);
-    setIsBulkModalOpen(true);
+    setIsEnquiryModalOpen(true);
   };
 
   return (
@@ -178,7 +178,7 @@ export default function HomePage() {
           <div className="grid grid-cols-2 divide-x divide-slate-200 text-center max-w-2xl mx-auto">
             {[
               { value: '100%', label: 'Direct Manufacturer', Icon: Factory },
-              { value: 'Pan India', label: 'Bulk Supply', Icon: Truck },
+              { value: 'Pan India', label: 'Direct Supply', Icon: Truck },
             ].map((stat) => {
               const StatIcon = stat.Icon;
               return (
@@ -273,7 +273,7 @@ export default function HomePage() {
                 {[
                   { Icon: Award, line1: 'Quality', line2: 'Manufacturing' },
                   { Icon: ShieldCheck, line1: 'Durable &', line2: 'Long Lasting' },
-                  { Icon: Users, line1: 'Bulk Orders', line2: 'Welcome' },
+                  { Icon: Users, line1: 'Direct Orders', line2: 'Welcome' },
                 ].map(({ Icon, line1, line2 }) => (
                   <div
                     key={line1}
@@ -315,7 +315,7 @@ export default function HomePage() {
                   <ProductCard
                     key={product.slug}
                     product={product}
-                    onBulkEnquiry={openBulkEnquiryFor}
+                    onEnquiry={openEnquiryFor}
                   />
                 ))}
               </div>
@@ -340,10 +340,10 @@ export default function HomePage() {
                 </div>
                 <div>
                   <h3 className="text-lg font-bold text-[#0B1320]">
-                    Direct Manufacturer Bulk Catalogue
+                    Direct Manufacturer Product Catalogue
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
-                    Approved ZHI DIMENSION product listings and photographs are managed directly by our product team. Connect on WhatsApp for our latest verified catalogue and bulk order details.
+                    Approved ZHI DIMENSION product listings and photographs are managed directly by our product team. Connect on WhatsApp for our latest verified catalogue and order details.
                   </p>
                 </div>
               </div>
@@ -359,10 +359,10 @@ export default function HomePage() {
                 </a>
                 <button
                   type="button"
-                  onClick={() => openBulkEnquiryFor('Product Range')}
+                  onClick={() => openEnquiryFor('Product Range')}
                   className="w-full sm:w-auto px-5 py-2.5 bg-[#0052CC] hover:bg-[#003D99] text-white text-xs sm:text-sm font-bold rounded-lg transition-colors cursor-pointer text-center"
                 >
-                  Enquire for Bulk Orders
+                  Enquire Now
                 </button>
               </div>
             </div>
@@ -370,19 +370,19 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. BULK ORDER CUSTOMER JOURNEY */}
+      {/* 3. ORDER CUSTOMER JOURNEY */}
       <section className="bg-gradient-to-br from-[#092456] via-[#0B2B68] to-[#003D99] py-12 sm:py-16 border-y border-blue-900">
         <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
-              How Bulk Orders Work
+              How Direct Orders Work
             </h2>
             <p className="text-sm text-blue-100/90 mt-1.5 font-medium">
-              From product discovery to confirmed bulk dispatch via direct WhatsApp communication.
+              From product discovery to confirmed factory dispatch via direct WhatsApp communication.
             </p>
           </div>
 
-          <BulkOrderFlow />
+          <OrderFlow />
         </div>
       </section>
 
@@ -430,9 +430,9 @@ export default function HomePage() {
               <div className="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200 flex items-start gap-3.5">
                 <CheckCircle2 className="w-5 h-5 text-[#0052CC] shrink-0 mt-0.5" />
                 <div>
-                  <h3 className="text-sm font-bold text-[#0B1320]">Direct Bulk Supply</h3>
+                  <h3 className="text-sm font-bold text-[#0B1320]">Direct Factory Supply</h3>
                   <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
-                    Streamlined bulk order fulfilment directly from ZHI DIMENSION to businesses, distributors, and buyers.
+                    Streamlined order fulfilment directly from ZHI DIMENSION to businesses, distributors, and buyers.
                   </p>
                 </div>
               </div>
@@ -452,8 +452,8 @@ export default function HomePage() {
       </section>
 
       <QuoteModal
-        isOpen={isBulkModalOpen}
-        onClose={() => setIsBulkModalOpen(false)}
+        isOpen={isEnquiryModalOpen}
+        onClose={() => setIsEnquiryModalOpen(false)}
         defaultProduct={selectedProduct}
       />
     </div>

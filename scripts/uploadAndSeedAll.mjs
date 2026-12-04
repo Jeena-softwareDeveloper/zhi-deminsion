@@ -479,7 +479,7 @@ async function main() {
         stockStatus: prod.stockStatus,
         stockQuantity: prod.stockQuantity,
         isFeatured: prod.isFeatured,
-        priceEstimate: 'Contact for Bulk Quote',
+        priceEstimate: 'Contact for Quote',
       });
     } catch (err) {
       console.error(`Failed uploading ${prod.name}:`, err.message);
@@ -494,7 +494,7 @@ async function main() {
         stockStatus: prod.stockStatus,
         stockQuantity: prod.stockQuantity,
         isFeatured: prod.isFeatured,
-        priceEstimate: 'Contact for Bulk Quote',
+        priceEstimate: 'Contact for Quote',
       });
     }
   }

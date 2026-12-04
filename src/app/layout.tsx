@@ -22,7 +22,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: 'ZHI DIMENSION | Built with Purpose. Made for Progress.',
   description:
-    'ZHI DIMENSION is an independent product manufacturing brand developing practical, reliable products for agriculture, home & residential, and industrial bulk orders.',
+    'ZHI DIMENSION is an independent product manufacturing brand developing practical, reliable products for agriculture, home & residential, and industrial direct orders.',
   icons: {
     icon: '/images/logo.png',
     apple: '/images/logo.png',
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   keywords: [
     'ZHI DIMENSION',
     'product manufacturing',
-    'bulk product orders',
+    'direct product orders',
     'agriculture products',
     'home and residential products',
     'industrial products',

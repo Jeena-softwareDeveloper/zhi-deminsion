@@ -88,7 +88,7 @@ export default function ProductDetailPage() {
   const verifiedSpecs = product.specifications
     ? Object.entries(product.specifications).filter(([, val]) => String(val).trim() !== '')
     : [];
-  const bulkWhatsappHref = getProductWhatsAppUrl(product.name, product.category);
+  const orderWhatsappHref = getProductWhatsAppUrl(product.name, product.category);
 
   return (
     <div className="bg-white min-h-screen py-5 sm:py-8 lg:py-10">
@@ -134,7 +134,7 @@ export default function ProductDetailPage() {
             )}
           </div>
 
-          {/* Right Column: Product Info, Bulk Order / Individual Order Actions & Specs */}
+          {/* Right Column: Product Info, Order Actions & Specs */}
           <div className="lg:col-span-6 space-y-6">
             <div>
               {product.category && (
@@ -150,16 +150,16 @@ export default function ProductDetailPage() {
               </p>
             </div>
 
-            {/* Single Clean Primary Action: Place Bulk Order */}
+            {/* Single Clean Primary Action: Place Order */}
             <div className="pt-1">
               <a
-                href={bulkWhatsappHref}
+                href={orderWhatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto sm:min-w-[260px] py-3.5 px-7 rounded-lg bg-[#0052CC] hover:bg-[#003D99] text-white text-sm sm:text-base font-bold shadow-md shadow-blue-700/20 transition-all inline-flex items-center justify-center gap-2.5 group"
               >
                 <WhatsAppIcon className="w-5 h-5 shrink-0" />
-                <span>Place Bulk Order</span>
+                <span>Place Order</span>
                 <ArrowRight className="w-4 h-4 shrink-0 group-hover:translate-x-0.5 transition-transform" />
               </a>
             </div>

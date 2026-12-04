@@ -108,17 +108,17 @@ export async function fetchActiveNavCategories(): Promise<NavCategoryItem[]> {
 }
 
 export const DEFAULT_WHATSAPP_MESSAGE =
-  'Hello ZHI DIMENSION, I am interested in your products. Please share your bulk order details.';
+  'Hello ZHI DIMENSION, I am interested in your products. Please share your order details.';
 
 /**
- * Build a WhatsApp click-to-chat URL with a pre-filled bulk enquiry message.
+ * Build a WhatsApp click-to-chat URL with a pre-filled enquiry message.
  */
 export function getWhatsAppUrl(message: string = DEFAULT_WHATSAPP_MESSAGE): string {
   return `https://wa.me/${BRAND_INFO.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
 /**
- * Build a product-specific WhatsApp bulk enquiry URL.
+ * Build a product-specific WhatsApp enquiry URL.
  */
 export function getProductWhatsAppUrl(
   productName: string,
@@ -126,9 +126,9 @@ export function getProductWhatsAppUrl(
   quantity?: string
 ): string {
   const details = [
-    `Hello ZHI DIMENSION, I am interested in a Bulk Order for *${productName}*`,
+    `Hello ZHI DIMENSION, I am interested in ordering *${productName}*`,
     category ? ` (${category})` : '',
-    '. Please share bulk order details',
+    '. Please share order details',
     quantity ? ` for quantity: ${quantity}` : '',
     '.',
   ].join('');

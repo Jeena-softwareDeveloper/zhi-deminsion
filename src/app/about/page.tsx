@@ -16,9 +16,9 @@ import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 import { BRAND_INFO, getWhatsAppUrl } from '@/lib/brand';
 
 export const metadata: Metadata = {
-  title: 'About ZHI DIMENSION | Independent Product Manufacturing & Bulk Supply in India',
+  title: 'About ZHI DIMENSION | Independent Product Manufacturing & Direct Supply in India',
   description:
-    'Learn about ZHI DIMENSION, an independent product manufacturing brand at 76, Sathy-Athani Main Road, Vaniputhur 638506, Tamil Nadu. We design and manufacture practical products for agriculture, home & residential, and industrial bulk orders.',
+    'Learn about ZHI DIMENSION, an independent product manufacturing brand at 76, Sathy-Athani Main Road, Vaniputhur 638506, Tamil Nadu. We design and manufacture practical products for agriculture, home & residential, and industrial applications.',
   keywords: [
     'ZHI DIMENSION',
     'about ZHI DIMENSION',
@@ -27,13 +27,13 @@ export const metadata: Metadata = {
     'agriculture product manufacturer India',
     'home and residential utility products manufacturer',
     'industrial product manufacturing India',
-    'bulk product supplier India',
-    'direct manufacturer bulk orders',
+    'direct product supplier India',
+    'direct manufacturer orders',
   ],
   openGraph: {
     title: 'About ZHI DIMENSION | Built with Purpose. Made for Progress.',
     description:
-      'Discover how ZHI DIMENSION designs, develops and manufactures practical products for agriculture, residential and industrial applications through direct bulk supply.',
+      'Discover how ZHI DIMENSION designs, develops and manufactures practical products for agriculture, residential and industrial applications through direct factory supply.',
     type: 'website',
   },
 };
@@ -79,12 +79,12 @@ const MANUFACTURING_PILLARS = [
   {
     step: '03',
     title: 'Consistent Build Quality',
-    desc: 'Each production run focuses on durable materials, repeatable tolerances, and practical finishing so bulk buyers receive dependable consistency across every unit.',
+    desc: 'Each production run focuses on durable materials, repeatable tolerances, and practical finishing so buyers receive dependable consistency across every unit.',
   },
   {
     step: '04',
-    title: 'Direct Bulk Fulfilment',
-    desc: 'From distributors and dealers to institutional and commercial buyers, we manage bulk orders directly via WhatsApp for transparent communication and reliable dispatch.',
+    title: 'Direct Order Fulfilment',
+    desc: 'From distributors and dealers to institutional and commercial buyers, we manage orders directly via WhatsApp for transparent communication and reliable dispatch.',
   },
 ];
 
@@ -94,16 +94,16 @@ const ABOUT_FAQS = [
     a: 'ZHI DIMENSION is an independent product manufacturing company developing and manufacturing practical, reliable products across three core sectors: Agriculture, Home & Residential, and Industrial applications.',
   },
   {
-    q: 'Does ZHI DIMENSION supply directly for bulk orders?',
-    a: 'Yes. Our business model is built around our own manufactured products and direct bulk sales. Dealers, distributors, commercial buyers, and institutions can enquire directly with our sales desk for bulk order details.',
+    q: 'Does ZHI DIMENSION supply directly for product orders?',
+    a: 'Yes. Our business model is built around our own manufactured products and direct factory sales. Dealers, distributors, commercial buyers, and institutions can enquire directly with our sales desk for order details.',
   },
   {
-    q: 'How can buyers place a bulk order enquiry with ZHI DIMENSION?',
-    a: 'Customers can explore our product categories online and connect directly with our sales team via WhatsApp or our Contact page to discuss order quantities, product specifications, and bulk dispatch timelines.',
+    q: 'How can buyers place an order enquiry with ZHI DIMENSION?',
+    a: 'Customers can explore our product categories online and connect directly with our sales team via WhatsApp or our Contact page to discuss order quantities, product specifications, and dispatch timelines.',
   },
   {
     q: 'Where is ZHI DIMENSION located?',
-    a: 'ZHI DIMENSION operates from 76, Sathy-Athani Main Road, Vaniputhur 638506, Tamil Nadu, supporting bulk product enquiries and commercial buyers across the region and nationwide.',
+    a: 'ZHI DIMENSION operates from 76, Sathy-Athani Main Road, Vaniputhur 638506, Tamil Nadu, supporting direct product enquiries and commercial buyers across the region and nationwide.',
   },
 ];
 
@@ -122,7 +122,7 @@ export default function AboutPage() {
           </p>
 
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-3xl">
-            Based in {BRAND_INFO.location}, ZHI DIMENSION is an independent product manufacturing and engineering brand dedicated to creating practical, dependable products for agriculture, residential living, and industrial workplaces—supplied directly to customers and businesses through bulk orders.
+            Based in {BRAND_INFO.location}, ZHI DIMENSION is an independent product manufacturing and engineering brand dedicated to creating practical, dependable products for agriculture, residential living, and industrial workplaces—supplied directly to customers and businesses.
           </p>
         </section>
 
@@ -139,7 +139,7 @@ export default function AboutPage() {
               With a commitment to product quality, engineering and continuous improvement, we aim to create reliable solutions for agriculture, residential and commercial applications.
             </p>
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-              Rather than operating as a general trading reseller, we invest in our own product lines—refining utility, build durability, and day-to-day usability so partners and end-users experience consistent performance across every bulk shipment.
+              Rather than operating as a general trading reseller, we invest in our own product lines—refining utility, build durability, and day-to-day usability so partners and end-users experience consistent performance across every shipment.
             </p>
             <p className="text-[#0B1320] font-bold text-sm sm:text-base leading-relaxed pt-1 border-t border-slate-200">
               Our focus is simple: manufacture useful products, maintain quality and deliver value to our customers.
@@ -152,7 +152,7 @@ export default function AboutPage() {
                 Engineering Products. Empowering Progress.
               </h2>
               <p className="text-sm text-slate-300 leading-relaxed">
-                Every product carrying the ZHI DIMENSION mark is engineered in-house for practical durability and sold directly through streamlined bulk order enquiries.
+                Every product carrying the ZHI DIMENSION mark is engineered in-house for practical durability and sold directly through streamlined product enquiries.
               </p>
 
               <ul className="space-y-2.5 text-sm text-slate-200 pt-2 border-t border-slate-800">
@@ -166,7 +166,7 @@ export default function AboutPage() {
                 </li>
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-[#25D366] shrink-0 mt-0.5" />
-                  <span>Direct WhatsApp sales coordination for fast bulk order responses</span>
+                  <span>Direct WhatsApp sales coordination for fast order responses</span>
                 </li>
               </ul>
             </div>
@@ -178,7 +178,7 @@ export default function AboutPage() {
               className="w-full py-3.5 px-5 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold rounded-lg transition-colors inline-flex items-center justify-center gap-2 text-sm"
             >
               <WhatsAppIcon className="w-4 h-4" />
-              <span>Enquire for Bulk Orders on WhatsApp</span>
+              <span>Enquire on WhatsApp</span>
             </a>
           </div>
         </section>
@@ -277,10 +277,10 @@ export default function AboutPage() {
               <Layers className="w-5 h-5" />
             </div>
             <h3 className="text-base font-bold text-[#0B1320]">
-              Bulk Product Supply &amp; Direct Support
+              Direct Product Supply &amp; Support
             </h3>
             <p className="text-slate-600 text-sm leading-relaxed">
-              Direct manufacturer-to-buyer bulk sales with responsive WhatsApp enquiry support for dealers and businesses.
+              Direct manufacturer-to-buyer sales with responsive WhatsApp enquiry support for dealers and businesses.
             </p>
           </div>
         </section>
@@ -314,7 +314,7 @@ export default function AboutPage() {
             </div>
             <div>
               <h2 className="text-lg sm:text-xl font-extrabold text-[#0B1320]">
-                Partner with ZHI DIMENSION for Bulk Product Orders
+                Partner with ZHI DIMENSION for Direct Product Orders
               </h2>
               <p className="text-sm text-slate-600 mt-1">
                 Explore our Agriculture, Home &amp; Residential, and Industrial ranges or message our sales desk directly on WhatsApp.

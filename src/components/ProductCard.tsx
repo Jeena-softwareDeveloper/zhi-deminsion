@@ -17,13 +17,13 @@ export interface ProductCardData {
 
 interface ProductCardProps {
   product: ProductCardData;
-  onBulkEnquiry: (productName: string) => void;
+  onEnquiry: (productName: string) => void;
 }
 
 /**
  * Standard ZHI DIMENSION product card showing verified info and Enquiry / View Details actions.
  */
-export function ProductCard({ product, onBulkEnquiry }: ProductCardProps) {
+export function ProductCard({ product, onEnquiry }: ProductCardProps) {
   const imageSrc = product.images && product.images.length > 0 ? product.images[0] : '';
   const [imgError, setImgError] = useState(false);
 
@@ -85,7 +85,7 @@ export function ProductCard({ product, onBulkEnquiry }: ProductCardProps) {
         <div className="pt-4 border-t border-slate-100 grid grid-cols-2 gap-2">
           <button
             type="button"
-            onClick={() => onBulkEnquiry(product.name)}
+            onClick={() => onEnquiry(product.name)}
             className="py-2.5 px-3 bg-[#0052CC] hover:bg-[#003D99] text-white text-xs font-semibold rounded-lg transition-colors cursor-pointer"
           >
             Enquiry

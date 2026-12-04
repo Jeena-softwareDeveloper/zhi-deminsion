@@ -46,16 +46,16 @@ const FLOW_STEPS = [
   },
   {
     step: '06',
-    title: 'Bulk Order Confirmation',
-    desc: 'Direct manufacturer fulfilment for your bulk order.',
+    title: 'Order Confirmation',
+    desc: 'Direct manufacturer fulfilment for your order.',
     Icon: CheckCircle2,
   },
 ];
 
 /**
- * Interactive animated 6-step bulk ordering pipeline with rocket indicator pulling downward through each step.
+ * Interactive animated 6-step ordering pipeline with rocket indicator pulling downward through each step.
  */
-export function BulkOrderFlow() {
+export function OrderFlow() {
   const [activeStep, setActiveStep] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
@@ -198,7 +198,7 @@ export function BulkOrderFlow() {
                         ? 'text-sky-300 animate-rocket-down'
                         : isCompleted
                         ? 'text-blue-200'
-                        : 'text-white/35'
+                        : 'text-blue-300/60'
                     }`}
                   />
                 </div>
