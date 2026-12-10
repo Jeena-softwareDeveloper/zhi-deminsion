@@ -27,6 +27,14 @@ export function Navbar() {
     setMobileSearchOpen(false);
   }, [pathname]);
 
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   const handleMobileSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const q = searchTerm.trim();
@@ -40,7 +48,13 @@ export function Navbar() {
   const isContact = pathname.startsWith('/contact');
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
+    <header
+      className={`sticky top-0 z-50 backdrop-blur-md border-b transition-all duration-300 ${
+        scrolled
+          ? 'bg-white/90 border-slate-200 shadow-[0_6px_24px_-12px_rgba(11,30,70,0.25)]'
+          : 'bg-white/95 border-slate-200/80 shadow-xs'
+      }`}
+    >
       {/* Main White Navigation Bar */}
       <div className="max-w-[1520px] mx-auto px-3 sm:px-6 lg:px-10 h-[66px] sm:h-[68px] flex items-center justify-between gap-3 lg:gap-6">
         <ZhiLogo variant="light" />

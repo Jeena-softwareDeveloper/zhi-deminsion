@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { ZhiLogo } from '@/components/ZhiLogo';
 import {
   LayoutDashboard,
@@ -16,6 +16,8 @@ import {
   X,
   ExternalLink,
   ChevronDown,
+  Inbox,
+  Loader2,
 } from 'lucide-react';
 import { AdminHeaderProvider, useAdminHeader } from '@/context/AdminHeaderContext';
 
@@ -24,15 +26,56 @@ const navItems = [
   { label: 'Products', href: '/admin/products', icon: Package },
   { label: 'Categories', href: '/admin/categories', icon: Layers },
   { label: 'Inventory', href: '/admin/inventory', icon: Boxes },
+  { label: 'Enquiries', href: '/admin/enquiries', icon: Inbox },
   { label: 'Quotations', href: '/admin/quotations', icon: FileSpreadsheet },
   { label: 'Settings', href: '/admin/settings', icon: Settings },
 ];
 
+function getInitials(email: string) {
+  const name = email.split('@')[0] || 'admin';
+  return name.slice(0, 2).toUpperCase();
+}
+
 function AdminLayoutInner({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const router = useRouter();
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
+  const [adminEmail, setAdminEmail] = useState('');
+  const [loggingOut, setLoggingOut] = useState(false);
+  const userMenuRef = useRef<HTMLDivElement>(null);
   const { title, badge, controls, actions } = useAdminHeader();
+
+  useEffect(() => {
+    fetch('/api/auth/me', { cache: 'no-store' })
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.authenticated) setAdminEmail(data.email);
+        else router.replace('/admin/login');
+      })
+      .catch(() => {});
+  }, [router]);
+
+  useEffect(() => {
+    if (!userDropdownOpen) return;
+    const handleClick = (e: MouseEvent) => {
+      if (userMenuRef.current && !userMenuRef.current.contains(e.target as Node)) {
+        setUserDropdownOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClick);
+    return () => document.removeEventListener('mousedown', handleClick);
+  }, [userDropdownOpen]);
+
+  async function handleLogout() {
+    setLoggingOut(true);
+    try {
+      await fetch('/api/auth/logout', { method: 'POST' });
+    } finally {
+      router.replace('/admin/login');
+      router.refresh();
+    }
+  }
 
   // Find active nav item or use context title
   const currentNav = navItems.find((n) =>
@@ -80,14 +123,27 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
         </nav>
 
         {/* Bottom Logout */}
-        <div className="p-3.5 border-t border-blue-200/80 shrink-0">
-          <Link
-            href="/"
-            className="flex items-center space-x-2.5 px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:text-red-600 hover:bg-white/80 transition-colors"
+        <div className="p-3.5 border-t border-blue-200/80 shrink-0 space-y-2">
+          {adminEmail && (
+            <div className="flex items-center gap-2.5 px-2.5 py-2 rounded-lg bg-white/70 border border-blue-100">
+              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#0052CC] to-[#0B2B68] text-white font-bold text-[11px] flex items-center justify-center shrink-0">
+                {getInitials(adminEmail)}
+              </div>
+              <div className="min-w-0">
+                <p className="text-xs font-bold text-slate-800 leading-tight">Administrator</p>
+                <p className="text-[10px] text-slate-500 truncate" title={adminEmail}>{adminEmail}</p>
+              </div>
+            </div>
+          )}
+          <button
+            type="button"
+            onClick={handleLogout}
+            disabled={loggingOut}
+            className="w-full flex items-center space-x-2.5 px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:text-red-600 hover:bg-white/80 transition-colors cursor-pointer"
           >
-            <LogOut className="w-4 h-4 shrink-0" />
-            <span>Logout / Exit</span>
-          </Link>
+            {loggingOut ? <Loader2 className="w-4 h-4 shrink-0 animate-spin" /> : <LogOut className="w-4 h-4 shrink-0" />}
+            <span>Logout</span>
+          </button>
         </div>
       </aside>
 
@@ -135,14 +191,25 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
               })}
             </nav>
 
-            <Link
-              href="/"
-              onClick={() => setMobileSidebarOpen(false)}
-              className="flex items-center space-x-2.5 pt-4 border-t border-blue-200/80 text-slate-600 hover:text-red-600 text-sm font-medium"
-            >
-              <LogOut className="w-4 h-4" />
-              <span>Back to Website</span>
-            </Link>
+            <div className="pt-4 border-t border-blue-200/80 space-y-3">
+              <Link
+                href="/"
+                onClick={() => setMobileSidebarOpen(false)}
+                className="flex items-center space-x-2.5 text-slate-600 hover:text-[#0052CC] text-sm font-medium"
+              >
+                <ExternalLink className="w-4 h-4" />
+                <span>Back to Website</span>
+              </Link>
+              <button
+                type="button"
+                onClick={handleLogout}
+                disabled={loggingOut}
+                className="flex items-center space-x-2.5 text-slate-600 hover:text-red-600 text-sm font-medium cursor-pointer"
+              >
+                <LogOut className="w-4 h-4" />
+                <span>Logout</span>
+              </button>
+            </div>
           </div>
         </div>
       )}
@@ -200,13 +267,13 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
             </Link>
 
             {/* Admin User Menu */}
-            <div className="relative">
+            <div className="relative" ref={userMenuRef}>
               <button
                 onClick={() => setUserDropdownOpen(!userDropdownOpen)}
                 className="flex items-center space-x-2 p-1 sm:p-1.5 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"
               >
-                <div className="w-8 h-8 rounded-lg bg-[#0052CC] text-white font-bold text-xs flex items-center justify-center">
-                  AD
+                <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#0052CC] to-[#0B2B68] text-white font-bold text-xs flex items-center justify-center">
+                  {adminEmail ? getInitials(adminEmail) : 'AD'}
                 </div>
                 <div className="hidden sm:flex flex-col text-left">
                   <span className="text-xs font-bold text-slate-800 leading-tight">Admin</span>
@@ -216,10 +283,10 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
               </button>
 
               {userDropdownOpen && (
-                <div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-xl border border-slate-200 py-1 z-40 animate-fadeIn">
+                <div className="absolute right-0 mt-2 w-60 bg-white rounded-lg shadow-xl border border-slate-200 py-1 z-40 animate-fadeIn">
                   <div className="px-4 py-2 border-b border-slate-100">
                     <p className="text-xs font-semibold text-slate-800">Logged in as</p>
-                    <p className="text-xs text-slate-500 truncate">admin@zhidimension.com</p>
+                    <p className="text-xs text-slate-500 truncate" title={adminEmail}>{adminEmail || '...'}</p>
                   </div>
                   <Link
                     href="/admin/settings"
@@ -228,13 +295,14 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
                   >
                     System Settings
                   </Link>
-                  <Link
-                    href="/"
-                    onClick={() => setUserDropdownOpen(false)}
-                    className="block px-4 py-2 text-xs text-red-600 hover:bg-red-50 font-semibold"
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    disabled={loggingOut}
+                    className="w-full text-left px-4 py-2 text-xs text-red-600 hover:bg-red-50 font-semibold cursor-pointer"
                   >
-                    Logout
-                  </Link>
+                    {loggingOut ? 'Logging out...' : 'Logout'}
+                  </button>
                 </div>
               )}
             </div>
@@ -259,6 +327,9 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
 }
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  if (pathname === '/admin/login') return <>{children}</>;
+
   return (
     <AdminHeaderProvider>
       <AdminLayoutInner>{children}</AdminLayoutInner>

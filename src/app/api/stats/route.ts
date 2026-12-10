@@ -5,6 +5,8 @@ import { Category } from '@/lib/models/Category';
 import { Enquiry } from '@/lib/models/Enquiry';
 import { Quotation } from '@/lib/models/Quotation';
 
+export const dynamic = 'force-dynamic';
+
 export async function GET() {
   try {
     await connectDB();
