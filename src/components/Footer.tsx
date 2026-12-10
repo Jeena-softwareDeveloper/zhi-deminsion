@@ -167,10 +167,6 @@ export function Footer() {
             <Link href="/disclaimer" className="hover:text-white transition-colors">
               Disclaimer
             </Link>
-            <span className="text-white/40">·</span>
-            <Link href="/admin" className="text-blue-300 hover:text-white font-semibold transition-colors">
-              Admin Portal
-            </Link>
           </div>
         </div>
       </div>
