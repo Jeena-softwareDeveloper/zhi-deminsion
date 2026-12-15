@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
 import { LegalPageLayout, LegalSection } from '@/components/LegalPageLayout';
 import { BRAND_INFO } from '@/lib/brand';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: `Privacy Policy | ${BRAND_INFO.name}`,
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Privacy Policy',
   description: `Learn how ${BRAND_INFO.name} collects, uses, and protects your enquiry and contact information.`,
-};
+  path: '/privacy-policy',
+});
 
 const SECTIONS: LegalSection[] = [
   {

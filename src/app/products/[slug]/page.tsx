@@ -1,72 +1,57 @@
-'use client';
-
-import React, { useState, useEffect } from 'react';
-import Image from 'next/image';
+import React from 'react';
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import { useParams } from 'next/navigation';
-import {
-  Loader2,
-  FileText,
-  Package,
-  ArrowRight,
-} from 'lucide-react';
+import { FileText, ArrowRight } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/WhatsAppIcon';
-import { initialProducts } from '@/lib/data/initialData';
+import { ProductImageGallery } from '@/components/ProductImageGallery';
+import { getPublicProductBySlug } from '@/lib/data/catalogue';
 import { getProductWhatsAppUrl } from '@/lib/brand';
+import {
+  DEFAULT_OG_IMAGE,
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  buildProductJsonLd,
+} from '@/lib/seo';
 
-export default function ProductDetailPage() {
-  const params = useParams();
-  const slug = params?.slug as string;
+export const dynamic = 'force-dynamic';
 
-  const [product, setProduct] = useState<any>(null);
-  const [selectedImage, setSelectedImage] = useState<string>('');
-  const [imgError, setImgError] = useState(false);
-  const [loading, setLoading] = useState(true);
+interface ProductDetailPageProps {
+  params: { slug: string };
+}
 
-  useEffect(() => {
-    setImgError(false);
-  }, [selectedImage]);
+export async function generateMetadata({ params }: ProductDetailPageProps): Promise<Metadata> {
+  const product = await getPublicProductBySlug(params.slug);
 
-  useEffect(() => {
-    async function loadProduct() {
-      setLoading(true);
-      try {
-        const res = await fetch(`/api/products/${slug}`);
-        const data = await res.json();
-        if (data.success && data.product) {
-          setProduct(data.product);
-          setSelectedImage(data.product.images?.[0] || '');
-        } else {
-          const found = initialProducts.find((p) => p.slug === slug);
-          if (found) {
-            setProduct(found);
-            setSelectedImage(found.images?.[0] || '');
-          }
-        }
-      } catch {
-        const found = initialProducts.find((p) => p.slug === slug);
-        if (found) {
-          setProduct(found);
-          setSelectedImage(found.images?.[0] || '');
-        }
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    if (slug) {
-      loadProduct();
-    }
-  }, [slug]);
-
-  if (loading) {
-    return (
-      <div className="min-h-screen py-24 flex flex-col items-center justify-center text-slate-500">
-        <Loader2 className="w-8 h-8 animate-spin text-[#0052CC] mb-2" />
-        <p className="text-sm font-medium">Loading product details...</p>
-      </div>
-    );
+  if (!product) {
+    return buildPageMetadata({
+      title: 'Product Not Found',
+      description: 'The requested product could not be found in our approved ZHI DIMENSION catalogue.',
+      path: `/products/${params.slug}`,
+    });
   }
+
+  const description =
+    product.shortDescription ||
+    product.description ||
+    `${product.name} manufactured by ZHI DIMENSION in the ${product.category} category.`;
+
+  return buildPageMetadata({
+    title: product.name,
+    description,
+    path: `/products/${product.slug}`,
+    image: product.images?.[0] || DEFAULT_OG_IMAGE,
+    imageAlt: `${product.name} - ${product.category} by ZHI DIMENSION`,
+    keywords: [
+      product.name,
+      product.category,
+      `${product.category} manufacturer India`,
+      'ZHI DIMENSION',
+    ],
+  });
+}
+
+export default async function ProductDetailPage({ params }: ProductDetailPageProps) {
+  const product = await getPublicProductBySlug(params.slug);
 
   if (!product) {
     return (
@@ -90,49 +75,37 @@ export default function ProductDetailPage() {
     : [];
   const orderWhatsappHref = getProductWhatsAppUrl(product.name, product.category);
 
+  const productJsonLd = buildProductJsonLd({
+    name: product.name,
+    slug: product.slug,
+    category: product.category,
+    description: product.description || product.shortDescription || product.name,
+    shortDescription: product.shortDescription,
+    images: product.images,
+    specifications: product.specifications,
+  });
+
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Our Products', path: '/products' },
+    { name: product.name, path: `/products/${product.slug}` },
+  ]);
+
   return (
     <div className="bg-white min-h-screen py-5 sm:py-8 lg:py-10">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+
       <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
           {/* Left Column: Clean Unobstructed Product Image Gallery */}
-          <div className="lg:col-span-6 space-y-3 sm:space-y-4">
-            <div className="relative h-72 sm:h-[400px] lg:h-[480px] w-full rounded-2xl overflow-hidden bg-[#F8FAFC] border border-slate-200 shadow-xs">
-              {selectedImage && !imgError ? (
-                <Image
-                  src={selectedImage}
-                  alt={product.name}
-                  fill
-                  priority
-                  onError={() => setImgError(true)}
-                  className="object-cover"
-                />
-              ) : (
-                <div className="w-full h-full flex flex-col items-center justify-center text-slate-400 gap-2">
-                  <Package className="w-12 h-12" />
-                  <span className="text-xs font-medium">Product photograph</span>
-                </div>
-              )}
-            </div>
-
-            {product.images && product.images.length > 1 && (
-              <div className="flex items-center space-x-3 overflow-x-auto pb-1">
-                {product.images.map((img: string, idx: number) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => setSelectedImage(img)}
-                    className={`relative w-20 h-16 rounded-xl overflow-hidden border-2 transition-all shrink-0 cursor-pointer ${
-                      selectedImage === img
-                        ? 'border-[#0052CC]'
-                        : 'border-slate-200 opacity-75 hover:opacity-100'
-                    }`}
-                  >
-                    <Image src={img} alt={`${product.name} ${idx + 1}`} fill className="object-cover" />
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
+          <ProductImageGallery name={product.name} images={product.images || []} />
 
           {/* Right Column: Product Info, Order Actions & Specs */}
           <div className="lg:col-span-6 space-y-6">

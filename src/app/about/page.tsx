@@ -14,9 +14,17 @@ import {
 } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 import { BRAND_INFO, getWhatsAppUrl } from '@/lib/brand';
+import {
+  DEFAULT_OG_IMAGE,
+  absoluteUrl,
+  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
+} from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'About ZHI DIMENSION | Independent Product Manufacturing & Direct Supply in India',
+  title: {
+    absolute: 'About ZHI DIMENSION | Independent Product Manufacturing & Direct Supply in India',
+  },
   description:
     'Learn about ZHI DIMENSION, an independent product manufacturing brand at 76, Sathy-Athani Main Road, Vaniputhur 638506, Tamil Nadu. We design and manufacture practical products for agriculture, home & residential, and industrial applications.',
   keywords: [
@@ -30,11 +38,30 @@ export const metadata: Metadata = {
     'direct product supplier India',
     'direct manufacturer orders',
   ],
+  alternates: {
+    canonical: '/about',
+  },
   openGraph: {
     title: 'About ZHI DIMENSION | Built with Purpose. Made for Progress.',
     description:
       'Discover how ZHI DIMENSION designs, develops and manufactures practical products for agriculture, residential and industrial applications through direct factory supply.',
+    url: absoluteUrl('/about'),
+    siteName: BRAND_INFO.name,
+    locale: 'en_IN',
     type: 'website',
+    images: [
+      {
+        url: absoluteUrl(DEFAULT_OG_IMAGE),
+        alt: 'ZHI DIMENSION Manufacturing Facility',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'About ZHI DIMENSION | Built with Purpose. Made for Progress.',
+    description:
+      'Discover how ZHI DIMENSION designs, develops and manufactures practical products for agriculture, residential and industrial applications through direct factory supply.',
+    images: [absoluteUrl(DEFAULT_OG_IMAGE)],
   },
 };
 
@@ -108,8 +135,22 @@ const ABOUT_FAQS = [
 ];
 
 export default function AboutPage() {
+  const faqJsonLd = buildFaqJsonLd(ABOUT_FAQS);
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'About Us', path: '/about' },
+  ]);
+
   return (
     <div className="bg-white min-h-screen py-8 lg:py-10">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10 space-y-9 lg:space-y-10">
         {/* 1. SEO Hero / Brand Positioning Header */}
         <section className="max-w-4xl space-y-3">

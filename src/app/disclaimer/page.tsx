@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
 import { LegalPageLayout, LegalSection } from '@/components/LegalPageLayout';
 import { BRAND_INFO } from '@/lib/brand';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: `Disclaimer | ${BRAND_INFO.name}`,
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Disclaimer',
   description: `Official disclaimer regarding product visuals, specifications, safe usage, and website content for ${BRAND_INFO.name}.`,
-};
+  path: '/disclaimer',
+});
 
 const SECTIONS: LegalSection[] = [
   {

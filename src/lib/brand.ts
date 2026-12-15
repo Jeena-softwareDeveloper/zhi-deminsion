@@ -15,10 +15,6 @@ export const BRAND_INFO = {
 } as const;
 
 export const APPROVED_CATEGORIES = [
-  'Agriculture',
-  'Home & Residential',
-  'Industrial',
-  'Commercial Kitchen & Food Processing',
   'Material Handling & Workshop Storage',
 ] as const;
 
@@ -40,43 +36,11 @@ export interface NavCategoryItem {
 
 export const CATEGORY_DETAILS: CategoryMeta[] = [
   {
-    name: 'Agriculture',
-    slug: 'agriculture',
-    navLabel: 'Agriculture',
-    description:
-      'Products developed for farmers, agricultural operations and everyday field productivity.',
-    href: '/products?category=Agriculture',
-  },
-  {
-    name: 'Home & Residential',
-    slug: 'home-residential',
-    navLabel: 'Home & Residential',
-    description:
-      'Products manufactured for practical everyday household and residential applications.',
-    href: '/products?category=Home+%26+Residential',
-  },
-  {
-    name: 'Industrial',
-    slug: 'industrial',
-    navLabel: 'Industries',
-    description:
-      'Products developed for dependable commercial and industrial operations.',
-    href: '/products?category=Industrial',
-  },
-  {
-    name: 'Commercial Kitchen & Food Processing',
-    slug: 'commercial-kitchen',
-    navLabel: 'Commercial Kitchen',
-    description:
-      'Heavy-gauge stainless steel preparation tables, commercial grain mills, and processing equipment.',
-    href: '/products?category=Commercial+Kitchen+%26+Food+Processing',
-  },
-  {
     name: 'Material Handling & Workshop Storage',
     slug: 'material-handling',
     navLabel: 'Material Handling',
     description:
-      'Heavy-duty industrial trolleys, multi-tier parts organizer racks, and mobile workshop utility carts.',
+      'Heavy-duty industrial trolleys, multi-tier parts organizer racks, and mobile workshop utility carts built for rugged daily logistics.',
     href: '/products?category=Material+Handling+%26+Workshop+Storage',
   },
 ];

@@ -2,6 +2,13 @@ import type { Metadata } from 'next';
 import { Noto_Serif, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { AppShell } from '@/components/AppShell';
+import { BRAND_INFO } from '@/lib/brand';
+import {
+  SITE_URL,
+  DEFAULT_OG_IMAGE,
+  absoluteUrl,
+  buildOrganizationJsonLd,
+} from '@/lib/seo';
 
 const notoSerif = Noto_Serif({
   subsets: ['latin'],
@@ -19,22 +26,69 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
 });
 
+const DEFAULT_TITLE = `${BRAND_INFO.name} | ${BRAND_INFO.tagline}`;
+const DEFAULT_DESCRIPTION =
+  'ZHI DIMENSION is an independent product manufacturing brand developing practical, heavy-duty products for agriculture, home & residential, commercial kitchens, material handling, and industrial direct orders across India.';
+
 export const metadata: Metadata = {
-  title: 'ZHI DIMENSION | Built with Purpose. Made for Progress.',
-  description:
-    'ZHI DIMENSION is an independent product manufacturing brand developing practical, reliable products for agriculture, home & residential, and industrial direct orders.',
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: DEFAULT_TITLE,
+    template: `%s | ${BRAND_INFO.name}`,
+  },
+  description: DEFAULT_DESCRIPTION,
   icons: {
     icon: '/images/logo.png',
     apple: '/images/logo.png',
   },
   keywords: [
     'ZHI DIMENSION',
-    'product manufacturing',
+    'product manufacturing India',
     'direct product orders',
-    'agriculture products',
-    'home and residential products',
-    'industrial products',
+    'agriculture equipment manufacturer',
+    'home and residential utility products',
+    'industrial workbench and pallet truck',
+    'commercial kitchen stainless steel equipment',
+    'Vaniputhur Erode Tamil Nadu manufacturer',
   ],
+  openGraph: {
+    type: 'website',
+    locale: 'en_IN',
+    url: SITE_URL,
+    siteName: BRAND_INFO.name,
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: [
+      {
+        url: absoluteUrl(DEFAULT_OG_IMAGE),
+        alt: 'ZHI DIMENSION Manufacturing Workshop and Product Range',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: [absoluteUrl(DEFAULT_OG_IMAGE)],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
+  },
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? {
+        verification: {
+          google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+        },
+      }
+    : {}),
 };
 
 export default function RootLayout({
@@ -42,6 +96,8 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const organizationJsonLd = buildOrganizationJsonLd();
+
   return (
     <html
       lang="en"
@@ -53,6 +109,10 @@ export default function RootLayout({
       <body
         className={`${notoSerif.className} font-sans text-slate-900 bg-white selection:bg-[#0052CC] selection:text-white`}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
         <AppShell>{children}</AppShell>
       </body>
     </html>

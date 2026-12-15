@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
 import { LegalPageLayout, LegalSection } from '@/components/LegalPageLayout';
 import { BRAND_INFO } from '@/lib/brand';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: `Terms & Conditions | ${BRAND_INFO.name}`,
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Terms & Conditions',
   description: `Review the Terms & Conditions governing product enquiries, quotations, direct orders, and website use at ${BRAND_INFO.name}.`,
-};
+  path: '/terms',
+});
 
 const SECTIONS: LegalSection[] = [
   {

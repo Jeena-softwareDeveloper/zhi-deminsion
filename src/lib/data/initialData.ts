@@ -1,37 +1,5 @@
 export const initialCategories = [
   {
-    "name": "Agriculture",
-    "slug": "agriculture",
-    "description": "Purpose-built agricultural equipment and machinery designed for field efficiency, crop handling, and reliable farm operations.",
-    "image": "https://res.cloudinary.com/dsqtpwbdt/image/upload/v1795886086/zhi-dimension/cat-agriculture.jpg",
-    "itemCount": 3,
-    "status": "Active"
-  },
-  {
-    "name": "Home & Residential",
-    "slug": "home-residential",
-    "description": "Thoughtfully manufactured household utilities, storage racks, and daily domestic solutions engineered for long-term reliability.",
-    "image": "https://res.cloudinary.com/dsqtpwbdt/image/upload/v1795886087/zhi-dimension/cat-home.jpg",
-    "itemCount": 3,
-    "status": "Active"
-  },
-  {
-    "name": "Industrial",
-    "slug": "industrial",
-    "description": "Heavy-duty commercial and industrial equipment designed for workshops, production floors, and demanding warehouse operations.",
-    "image": "https://res.cloudinary.com/dsqtpwbdt/image/upload/v1795886088/zhi-dimension/cat-industrial.jpg",
-    "itemCount": 3,
-    "status": "Active"
-  },
-  {
-    "name": "Commercial Kitchen & Food Processing",
-    "slug": "commercial-kitchen",
-    "description": "Heavy-gauge stainless steel preparation tables, commercial grain mills, and processing equipment for food service and commercial kitchens.",
-    "image": "https://res.cloudinary.com/dsqtpwbdt/image/upload/v1795886089/zhi-dimension/cat-commercial-kitchen.jpg",
-    "itemCount": 3,
-    "status": "Active"
-  },
-  {
     "name": "Material Handling & Workshop Storage",
     "slug": "material-handling",
     "description": "Heavy-duty industrial trolleys, multi-tier parts organizer racks, and mobile workshop utility carts built for rugged daily logistics.",
