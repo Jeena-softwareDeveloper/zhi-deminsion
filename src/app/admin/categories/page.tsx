@@ -11,27 +11,19 @@ import {
   Search,
   LayoutGrid,
   Table as TableIcon,
-  Check,
   X,
   AlertTriangle,
   Loader2,
   FolderPlus,
+  Upload,
 } from 'lucide-react';
-import { initialCategories } from '@/lib/data/initialData';
 import { uploadAdminImage } from '@/lib/uploadClient';
 import { useAdminHeader } from '@/context/AdminHeaderContext';
 import { DataTable, Column } from '@/components/admin/DataTable';
 
-const IMAGE_PRESETS = [
-  { label: 'Agriculture', url: '/images/cat-agriculture.jpg' },
-  { label: 'Home & Residential', url: '/images/cat-home.jpg' },
-  { label: 'Industrial', url: '/images/cat-industrial.jpg' },
-  { label: 'ZHI DIMENSION Logo', url: '/images/logo.png' },
-];
-
 export default function AdminCategoriesPage() {
-  const [categories, setCategories] = useState<any[]>(initialCategories);
-  const [loading, setLoading] = useState(false);
+  const [categories, setCategories] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [viewMode, setViewMode] = useState<'grid' | 'table'>('grid');
 
@@ -47,7 +39,7 @@ export default function AdminCategoriesPage() {
     name: '',
     slug: '',
     description: '',
-    image: '/images/logo.png',
+    image: '',
     itemCount: 0,
     status: 'Active',
   });
@@ -57,9 +49,9 @@ export default function AdminCategoriesPage() {
   const fetchCategories = async () => {
     setLoading(true);
     try {
-      const res = await fetch('/api/categories');
+      const res = await fetch('/api/categories', { cache: 'no-store' });
       const data = await res.json();
-      if (data.success && data.categories && data.categories.length > 0) {
+      if (data.success && Array.isArray(data.categories)) {
         setCategories(data.categories);
       }
     } catch (err) {
@@ -152,7 +144,7 @@ export default function AdminCategoriesPage() {
       name: '',
       slug: '',
       description: '',
-      image: '/images/logo.png',
+      image: '',
       itemCount: 0,
       status: 'Active',
     });
@@ -166,7 +158,7 @@ export default function AdminCategoriesPage() {
       name: cat.name || '',
       slug: cat.slug || '',
       description: cat.description || '',
-      image: cat.image || '/images/logo.png',
+      image: cat.image || '',
       itemCount: cat.itemCount || 0,
       status: cat.status || 'Active',
     });
@@ -192,6 +184,10 @@ export default function AdminCategoriesPage() {
     e.preventDefault();
     if (!formData.name.trim()) {
       setErrorMsg('Category name is required');
+      return;
+    }
+    if (!formData.image.trim()) {
+      setErrorMsg('Please upload a category image or provide an image URL');
       return;
     }
 
@@ -523,44 +519,19 @@ export default function AdminCategoriesPage() {
                 />
               </div>
 
-              {/* Preset Image Selector */}
-              <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                  Choose Category Cover Image
-                </label>
-                <div className="grid grid-cols-4 gap-2 mb-2">
-                  {IMAGE_PRESETS.map((p) => {
-                    const isSelected = formData.image === p.url;
-                    return (
-                      <button
-                        type="button"
-                        key={p.url}
-                        onClick={() => setFormData({ ...formData, image: p.url })}
-                        className={`relative h-14 rounded-xl overflow-hidden border-2 transition-all ${
-                          isSelected ? 'border-blue-600 ring-2 ring-blue-200 scale-95' : 'border-slate-200 opacity-70 hover:opacity-100'
-                        }`}
-                        title={p.label}
-                      >
-                        <Image src={p.url} alt={p.label} fill className="object-cover" />
-                        {isSelected && (
-                          <div className="absolute inset-0 bg-[#0052CC]/30 flex items-center justify-center">
-                            <Check className="w-4 h-4 text-white stroke-[3]" />
-                          </div>
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
-                <div className="flex items-center gap-2">
-                  <input
-                    type="text"
-                    placeholder="Or enter custom image URL or /images/... path"
-                    value={formData.image}
-                    onChange={(e) => setFormData({ ...formData, image: e.target.value })}
-                    className="flex-1 px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-700 font-mono focus:outline-none focus:border-blue-600"
-                  />
-                  <label className="px-3 py-1.5 bg-[#0052CC] hover:bg-[#003D99] text-white text-xs font-bold rounded-lg cursor-pointer shrink-0 transition-colors">
-                    {uploadingImage ? 'Uploading...' : 'Upload Image'}
+              {/* Uploaded Category Image Only */}
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <label className="block text-xs font-bold text-slate-700">
+                    Category Cover Image
+                  </label>
+                  <label className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#0052CC] hover:bg-[#003D99] text-white text-xs font-bold rounded-lg cursor-pointer shrink-0 transition-colors">
+                    {uploadingImage ? (
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                    ) : (
+                      <Upload className="w-3.5 h-3.5" />
+                    )}
+                    <span>{uploadingImage ? 'Uploading...' : 'Upload Image'}</span>
                     <input
                       type="file"
                       accept="image/*"
@@ -577,11 +548,39 @@ export default function AdminCategoriesPage() {
                         } else if (result.error) {
                           setErrorMsg(result.error);
                         }
+                        e.target.value = '';
                         setUploadingImage(false);
                       }}
                     />
                   </label>
                 </div>
+
+                {formData.image ? (
+                  <div className="relative h-36 w-full rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
+                    <Image src={formData.image} alt={formData.name || 'Category cover'} fill className="object-cover" />
+                    <button
+                      type="button"
+                      onClick={() => setFormData((prev) => ({ ...prev, image: '' }))}
+                      title="Remove category image"
+                      aria-label="Remove category image"
+                      className="absolute top-2 right-2 w-7 h-7 rounded-full bg-red-600 hover:bg-red-700 text-white flex items-center justify-center shadow-sm cursor-pointer transition-colors"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                ) : (
+                  <div className="p-4 rounded-xl border border-dashed border-slate-300 bg-slate-50 text-center text-xs text-slate-500">
+                    No category image uploaded yet. Click <strong>Upload Image</strong> or paste an image URL below.
+                  </div>
+                )}
+
+                <input
+                  type="text"
+                  placeholder="Optional: paste custom image URL"
+                  value={formData.image}
+                  onChange={(e) => setFormData({ ...formData, image: e.target.value })}
+                  className="w-full px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-700 font-mono focus:outline-none focus:border-blue-600"
+                />
               </div>
 
               <div className="grid grid-cols-2 gap-4">

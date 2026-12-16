@@ -15,7 +15,6 @@ import {
   ArrowUpRight,
   Phone,
 } from 'lucide-react';
-import { initialProducts } from '@/lib/data/initialData';
 import { useAdminHeader } from '@/context/AdminHeaderContext';
 
 export default function AdminDashboardPage() {
@@ -26,9 +25,9 @@ export default function AdminDashboardPage() {
     lowStock: 0,
   });
 
-  const [products, setProducts] = useState<any[]>(initialProducts);
+  const [products, setProducts] = useState<any[]>([]);
   const [enquiries, setEnquiries] = useState<any[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   const { setTitle, setActions } = useAdminHeader();
 

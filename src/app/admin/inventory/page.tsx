@@ -17,15 +17,14 @@ import {
   Loader2,
   TrendingDown,
 } from 'lucide-react';
-import { initialProducts } from '@/lib/data/initialData';
 import { useAdminHeader } from '@/context/AdminHeaderContext';
 import { DataTable, Column } from '@/components/admin/DataTable';
 
 export default function AdminInventoryPage() {
-  const [products, setProducts] = useState<any[]>(initialProducts);
+  const [products, setProducts] = useState<any[]>([]);
   const [filter, setFilter] = useState<'All' | 'Low Stock' | 'In Stock' | 'Out of Stock'>('All');
   const [search, setSearch] = useState('');
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   // Modal States for Stock CRUD
   const [editProduct, setEditProduct] = useState<any | null>(null);
@@ -37,7 +36,7 @@ export default function AdminInventoryPage() {
     stockQuantity: 10,
     stockStatus: 'In Stock',
     safetyThreshold: 5,
-    location: 'Main Yard - Bay A',
+    location: '',
     notes: '',
   });
 
@@ -49,9 +48,9 @@ export default function AdminInventoryPage() {
   async function fetchProducts() {
     setLoading(true);
     try {
-      const res = await fetch('/api/products');
+      const res = await fetch('/api/products?limit=500', { cache: 'no-store' });
       const data = await res.json();
-      if (data.success && data.products) {
+      if (data.success && Array.isArray(data.products)) {
         setProducts(data.products);
       }
     } catch (err) {
@@ -186,7 +185,7 @@ export default function AdminInventoryPage() {
       stockQuantity: prod.stockQuantity ?? 10,
       stockStatus: prod.stockStatus || 'In Stock',
       safetyThreshold: 5,
-      location: prod.specifications?.Location || 'Warehouse 1 / Yard Bay A',
+      location: prod.specifications?.Location || '',
       notes: prod.specifications?.StockNotes || '',
     });
   };

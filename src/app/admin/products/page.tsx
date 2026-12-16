@@ -10,28 +10,35 @@ import {
   Trash2,
   Loader2,
   X,
-  Check,
   AlertTriangle,
   RefreshCw,
   Filter,
+  Upload,
+  Star,
 } from 'lucide-react';
-import { initialProducts } from '@/lib/data/initialData';
 import { APPROVED_CATEGORIES } from '@/lib/brand';
 import { uploadAdminImage } from '@/lib/uploadClient';
 import { useAdminHeader } from '@/context/AdminHeaderContext';
 import { DataTable, Column } from '@/components/admin/DataTable';
 
-const PRODUCT_IMAGE_PRESETS = [
-  { label: 'Agriculture', url: '/images/cat-agriculture.jpg' },
-  { label: 'Home & Residential', url: '/images/cat-home.jpg' },
-  { label: 'Industrial', url: '/images/cat-industrial.jpg' },
-  { label: 'ZHI DIMENSION Logo', url: '/images/logo.png' },
-];
+interface ProductFormState {
+  name: string;
+  category: string;
+  shortDescription: string;
+  description: string;
+  images: string[];
+  stockStatus: string;
+  stockQuantity: number;
+  priceEstimate: string;
+  specMaterial: string;
+  specSize: string;
+  specStandards: string;
+}
 
 export default function AdminProductsPage() {
-  const [products, setProducts] = useState<any[]>(initialProducts);
-  const [categories, setCategories] = useState<string[]>([...APPROVED_CATEGORIES]);
-  const [loading, setLoading] = useState(false);
+  const [products, setProducts] = useState<any[]>([]);
+  const [categories, setCategories] = useState<string[]>([]);
+  const [loading, setLoading] = useState(true);
   const [filterCategory, setFilterCategory] = useState('All');
   const [search, setSearch] = useState('');
 
@@ -41,15 +48,18 @@ export default function AdminProductsPage() {
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [uploadingImage, setUploadingImage] = useState(false);
+  const [customImageUrl, setCustomImageUrl] = useState('');
+  const [formError, setFormError] = useState('');
+  const [existingSpecs, setExistingSpecs] = useState<Record<string, string>>({});
 
   const { setTitle, setControls, setActions } = useAdminHeader();
 
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState<ProductFormState>({
     name: '',
-    category: 'Agriculture',
+    category: '',
     shortDescription: '',
     description: '',
-    images: '',
+    images: [],
     stockStatus: 'In Stock',
     stockQuantity: 10,
     priceEstimate: '',
@@ -61,9 +71,9 @@ export default function AdminProductsPage() {
   async function fetchProducts() {
     setLoading(true);
     try {
-      const res = await fetch('/api/products');
+      const res = await fetch('/api/products?limit=500', { cache: 'no-store' });
       const data = await res.json();
-      if (data.success && data.products) {
+      if (data.success && Array.isArray(data.products)) {
         setProducts(data.products);
       }
     } catch (err) {
@@ -75,14 +85,19 @@ export default function AdminProductsPage() {
 
   async function fetchCategoriesList() {
     try {
-      const res = await fetch('/api/categories');
+      const res = await fetch('/api/categories', { cache: 'no-store' });
       const data = await res.json();
-      if (data.success && data.categories && data.categories.length > 0) {
-        const catNames = data.categories.map((c: any) => c.name);
-        setCategories(Array.from(new Set([...APPROVED_CATEGORIES, ...catNames])));
+      if (data.success && Array.isArray(data.categories) && data.categories.length > 0) {
+        const catNames = Array.from(
+          new Set<string>(data.categories.map((c: any) => String(c.name || '').trim()).filter(Boolean))
+        );
+        setCategories(catNames);
+      } else {
+        setCategories([...APPROVED_CATEGORIES]);
       }
     } catch (err) {
       console.error('Error fetching categories:', err);
+      setCategories([...APPROVED_CATEGORIES]);
     }
   }
 
@@ -94,7 +109,6 @@ export default function AdminProductsPage() {
   useEffect(() => {
     setTitle('Products Management');
 
-    // Controls injected into Layout Header
     setControls(
       <div className="flex items-center space-x-2 w-full">
         <div className="flex items-center space-x-1.5 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1 shrink-0">
@@ -156,14 +170,17 @@ export default function AdminProductsPage() {
 
   const handleOpenAdd = () => {
     setEditingId(null);
+    setFormError('');
+    setCustomImageUrl('');
+    setExistingSpecs({});
     setFormData({
       name: '',
-      category: categories[0] || 'Agriculture',
+      category: categories[0] || APPROVED_CATEGORIES[0] || '',
       shortDescription: '',
       description: '',
-      images: '',
+      images: [],
       stockStatus: 'In Stock',
-      stockQuantity: 20,
+      stockQuantity: 10,
       priceEstimate: '',
       specMaterial: '',
       specSize: '',
@@ -174,29 +191,67 @@ export default function AdminProductsPage() {
 
   const handleOpenEdit = (p: any) => {
     setEditingId(p._id || p.slug);
+    setFormError('');
+    setCustomImageUrl('');
+    const specs: Record<string, string> =
+      p.specifications && typeof p.specifications === 'object' ? { ...p.specifications } : {};
+    setExistingSpecs(specs);
     setFormData({
-      name: p.name,
-      category: p.category,
+      name: p.name || '',
+      category: p.category || categories[0] || '',
       shortDescription: p.shortDescription || '',
       description: p.description || '',
-      images: p.images ? p.images.join(', ') : '',
+      images: Array.isArray(p.images) ? p.images.filter(Boolean) : [],
       stockStatus: p.stockStatus || 'In Stock',
       stockQuantity: p.stockQuantity ?? 10,
-      priceEstimate: p.priceEstimate || 'On Request',
-      specMaterial: p.specifications?.Material || '',
-      specSize: p.specifications?.['Size Range'] || p.specifications?.Size || '',
-      specStandards: p.specifications?.Standards || '',
+      priceEstimate: p.priceEstimate || '',
+      specMaterial: specs.Material || '',
+      specSize: specs.Dimensions || specs['Size Range'] || specs.Size || '',
+      specStandards: specs.Standards || '',
     });
     setIsModalOpen(true);
+  };
+
+  const handleRemoveImage = (indexToRemove: number) => {
+    setFormData((prev) => ({
+      ...prev,
+      images: prev.images.filter((_, idx) => idx !== indexToRemove),
+    }));
+  };
+
+  const handleSetCoverImage = (indexToPromote: number) => {
+    if (indexToPromote <= 0 || indexToPromote >= formData.images.length) return;
+    setFormData((prev) => {
+      const next = [...prev.images];
+      const [picked] = next.splice(indexToPromote, 1);
+      return { ...prev, images: [picked, ...next] };
+    });
+  };
+
+  const handleAddImageUrl = () => {
+    const trimmed = customImageUrl.trim();
+    if (!trimmed) return;
+    if (formData.images.includes(trimmed)) {
+      setCustomImageUrl('');
+      return;
+    }
+    setFormData((prev) => ({
+      ...prev,
+      images: [...prev.images, trimmed],
+    }));
+    setCustomImageUrl('');
   };
 
   const handleDelete = async () => {
     if (!deleteId) return;
     setSubmitting(true);
     try {
-      await fetch(`/api/products/${deleteId}`, { method: 'DELETE' });
-      setProducts((prev) => prev.filter((p) => p._id !== deleteId && p.slug !== deleteId));
-      setDeleteId(null);
+      const res = await fetch(`/api/products/${deleteId}`, { method: 'DELETE' });
+      const data = await res.json();
+      if (data.success) {
+        setProducts((prev) => prev.filter((p) => p._id !== deleteId && p.slug !== deleteId));
+        setDeleteId(null);
+      }
     } catch (err) {
       console.error('Delete error:', err);
     } finally {
@@ -207,26 +262,35 @@ export default function AdminProductsPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitting(true);
+    setFormError('');
 
-    const imagesArray = formData.images
-      .split(',')
-      .map((s) => s.trim())
-      .filter(Boolean);
+    const mergedSpecs: Record<string, string> = { ...existingSpecs };
+    if (formData.specMaterial.trim()) mergedSpecs.Material = formData.specMaterial.trim();
+    else delete mergedSpecs.Material;
+
+    if (formData.specSize.trim()) {
+      mergedSpecs.Dimensions = formData.specSize.trim();
+      delete mergedSpecs['Size Range'];
+      delete mergedSpecs.Size;
+    } else {
+      delete mergedSpecs.Dimensions;
+      delete mergedSpecs['Size Range'];
+      delete mergedSpecs.Size;
+    }
+
+    if (formData.specStandards.trim()) mergedSpecs.Standards = formData.specStandards.trim();
+    else delete mergedSpecs.Standards;
 
     const payload = {
-      name: formData.name,
+      name: formData.name.trim(),
       category: formData.category,
-      shortDescription: formData.shortDescription,
-      description: formData.description || formData.shortDescription,
-      images: imagesArray,
+      shortDescription: formData.shortDescription.trim(),
+      description: (formData.description || formData.shortDescription).trim(),
+      images: formData.images.filter(Boolean),
       stockStatus: formData.stockStatus,
       stockQuantity: Number(formData.stockQuantity),
-      priceEstimate: formData.priceEstimate,
-      specifications: {
-        ...(formData.specMaterial ? { Material: formData.specMaterial } : {}),
-        ...(formData.specSize ? { Dimensions: formData.specSize } : {}),
-        ...(formData.specStandards ? { Standards: formData.specStandards } : {}),
-      },
+      priceEstimate: formData.priceEstimate.trim(),
+      specifications: mergedSpecs,
     };
 
     try {
@@ -238,8 +302,10 @@ export default function AdminProductsPage() {
         });
         const data = await res.json();
         if (data.success) {
-          fetchProducts();
+          await fetchProducts();
           setIsModalOpen(false);
+        } else {
+          setFormError(data.error || 'Failed to update product.');
         }
       } else {
         const res = await fetch('/api/products', {
@@ -249,49 +315,52 @@ export default function AdminProductsPage() {
         });
         const data = await res.json();
         if (data.success) {
-          fetchProducts();
+          await fetchProducts();
           setIsModalOpen(false);
+        } else {
+          setFormError(data.error || 'Failed to save product.');
         }
       }
-    } catch (err) {
-      console.error(err);
+    } catch (err: any) {
+      setFormError(err?.message || 'Unable to save product.');
     } finally {
       setSubmitting(false);
     }
   };
 
+  const categoryOptions = Array.from(
+    new Set([
+      ...categories,
+      ...(formData.category ? [formData.category] : []),
+    ])
+  );
+
   const filteredProducts = products.filter((p) => {
     const matchCat = filterCategory === 'All' || p.category === filterCategory;
     const matchSearch =
       !search ||
-      p.name.toLowerCase().includes(search.toLowerCase()) ||
-      p.category.toLowerCase().includes(search.toLowerCase()) ||
+      (p.name || '').toLowerCase().includes(search.toLowerCase()) ||
+      (p.category || '').toLowerCase().includes(search.toLowerCase()) ||
       (p.shortDescription && p.shortDescription.toLowerCase().includes(search.toLowerCase())) ||
       (p.priceEstimate && p.priceEstimate.toLowerCase().includes(search.toLowerCase()));
     return matchCat && matchSearch;
   });
 
-  // Table Columns Definition
   const columns: Column<any>[] = [
     {
       key: 'name',
       header: 'Product',
       sortable: true,
       render: (prod) => {
-        const img =
-          prod.images?.[0] || '/images/logo.png';
+        const img = prod.images?.[0] || '';
         return (
           <div className="flex items-center space-x-3">
-            <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-slate-100 border border-slate-200 shrink-0">
-              <Image
-                src={img}
-                alt={prod.name}
-                fill
-                className="object-cover"
-                onError={(e: any) => {
-                  e.target.src = '/images/logo.png';
-                }}
-              />
+            <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-slate-100 border border-slate-200 shrink-0 flex items-center justify-center">
+              {img ? (
+                <Image src={img} alt={prod.name} fill className="object-cover" />
+              ) : (
+                <Package className="w-5 h-5 text-slate-400" />
+              )}
             </div>
             <div>
               <p className="font-bold text-slate-900 text-sm">{prod.name}</p>
@@ -373,7 +442,6 @@ export default function AdminProductsPage() {
 
   return (
     <div className="h-full flex flex-col min-h-0">
-      {/* Products DataTable: Defaults to Card Layout with Cards|Table switcher */}
       <DataTable
         columns={columns}
         data={filteredProducts}
@@ -383,7 +451,7 @@ export default function AdminProductsPage() {
         emptyTitle="No products match your criteria"
         emptySubtitle="Try selecting another category or clearing your search."
         renderCard={(prod) => {
-          const img = prod.images?.[0] || '/images/logo.png';
+          const img = prod.images?.[0] || '';
           const isLow = prod.stockStatus === 'Low Stock';
           const isOut = prod.stockStatus === 'Out of Stock';
 
@@ -391,16 +459,12 @@ export default function AdminProductsPage() {
             <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-2xs hover:shadow-md hover:border-blue-200 transition-all flex flex-col justify-between space-y-3.5">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center space-x-3 min-w-0">
-                  <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-slate-100 border border-slate-200 shrink-0">
-                    <Image
-                      src={img}
-                      alt={prod.name}
-                      fill
-                      className="object-cover"
-                      onError={(e: any) => {
-                        e.target.src = '/images/logo.png';
-                      }}
-                    />
+                  <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-slate-100 border border-slate-200 shrink-0 flex items-center justify-center">
+                    {img ? (
+                      <Image src={img} alt={prod.name} fill className="object-cover" />
+                    ) : (
+                      <Package className="w-5 h-5 text-slate-400" />
+                    )}
                   </div>
                   <div className="min-w-0">
                     <h4 className="font-bold text-slate-900 text-sm leading-snug line-clamp-1">
@@ -474,7 +538,7 @@ export default function AdminProductsPage() {
                   {editingId ? 'Edit Product' : 'Add New Product'}
                 </h3>
                 <p className="text-xs text-slate-400 mt-0.5">
-                  Update product information, inventory stock, and technical specs.
+                  Update product information, uploaded images, inventory stock, and technical specs.
                 </p>
               </div>
               <button
@@ -486,6 +550,13 @@ export default function AdminProductsPage() {
             </div>
 
             <form onSubmit={handleSubmit} className="p-6 space-y-4 overflow-y-auto flex-1">
+              {formError && (
+                <div className="p-3 bg-red-50 border border-red-200 rounded-xl text-xs text-red-700 flex items-center space-x-2">
+                  <AlertTriangle className="w-4 h-4 shrink-0" />
+                  <span>{formError}</span>
+                </div>
+              )}
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">
@@ -504,11 +575,12 @@ export default function AdminProductsPage() {
                     Category *
                   </label>
                   <select
+                    required
                     value={formData.category}
                     onChange={(e) => setFormData({ ...formData, category: e.target.value })}
                     className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-blue-600 focus:bg-white text-slate-900"
                   >
-                    {categories.map((c) => (
+                    {categoryOptions.map((c) => (
                       <option key={c} value={c}>
                         {c}
                       </option>
@@ -530,65 +602,121 @@ export default function AdminProductsPage() {
                 />
               </div>
 
-              <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                  Product Image
-                </label>
-                <div className="grid grid-cols-4 gap-2 mb-2">
-                  {PRODUCT_IMAGE_PRESETS.map((p) => {
-                    const isSelected = formData.images.includes(p.url);
-                    return (
-                      <button
-                        type="button"
-                        key={p.url}
-                        onClick={() => setFormData({ ...formData, images: p.url })}
-                        className={`relative h-14 rounded-xl overflow-hidden border-2 transition-all ${
-                          isSelected
-                            ? 'border-blue-600 ring-2 ring-blue-200 scale-95'
-                            : 'border-slate-200 opacity-70 hover:opacity-100'
-                        }`}
-                        title={p.label}
-                      >
-                        <Image src={p.url} alt={p.label} fill className="object-cover" />
-                        {isSelected && (
-                          <div className="absolute inset-0 bg-[#0052CC]/30 flex items-center justify-center">
-                            <Check className="w-4 h-4 text-white stroke-[3]" />
-                          </div>
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
-                <div className="flex items-center gap-2">
-                  <input
-                    type="text"
-                    value={formData.images}
-                    onChange={(e) => setFormData({ ...formData, images: e.target.value })}
-                    placeholder="Or enter custom image URLs (comma-separated)"
-                    className="flex-1 px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs focus:outline-none focus:border-blue-600 text-slate-900 font-mono"
-                  />
-                  <label className="px-3 py-1.5 bg-[#0052CC] hover:bg-[#003D99] text-white text-xs font-bold rounded-lg cursor-pointer shrink-0 transition-colors">
-                    {uploadingImage ? 'Uploading...' : 'Upload Image'}
+              {/* Uploaded Product Images Only (with per-image Delete & Cover selection) */}
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <label className="block text-xs font-bold text-slate-700">
+                    Product Images ({formData.images.length})
+                  </label>
+                  <label className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#0052CC] hover:bg-[#003D99] text-white text-xs font-bold rounded-lg cursor-pointer shrink-0 transition-colors">
+                    {uploadingImage ? (
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                    ) : (
+                      <Upload className="w-3.5 h-3.5" />
+                    )}
+                    <span>{uploadingImage ? 'Uploading...' : 'Upload Image(s)'}</span>
                     <input
                       type="file"
                       accept="image/*"
+                      multiple
                       className="hidden"
                       disabled={uploadingImage}
                       onChange={async (e) => {
-                        const file = e.target.files?.[0];
-                        if (!file) return;
+                        const files = Array.from(e.target.files || []);
+                        if (files.length === 0) return;
                         setUploadingImage(true);
-                        const result = await uploadAdminImage(file);
-                        if (result.url) {
+                        setFormError('');
+                        const uploadedUrls: string[] = [];
+                        for (const file of files) {
+                          const result = await uploadAdminImage(file);
+                          if (result.url) {
+                            uploadedUrls.push(result.url);
+                          } else if (result.error) {
+                            setFormError(result.error);
+                          }
+                        }
+                        if (uploadedUrls.length > 0) {
                           setFormData((prev) => ({
                             ...prev,
-                            images: prev.images ? `${prev.images}, ${result.url}` : result.url!,
+                            images: [...prev.images, ...uploadedUrls],
                           }));
                         }
+                        e.target.value = '';
                         setUploadingImage(false);
                       }}
                     />
                   </label>
+                </div>
+
+                {formData.images.length > 0 ? (
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                    {formData.images.map((imgUrl, idx) => (
+                      <div
+                        key={`${imgUrl}-${idx}`}
+                        className={`group relative h-24 rounded-xl overflow-hidden border bg-slate-100 ${
+                          idx === 0 ? 'border-[#0052CC] ring-2 ring-[#0052CC]/20' : 'border-slate-200'
+                        }`}
+                      >
+                        <Image
+                          src={imgUrl}
+                          alt={`Product image ${idx + 1}`}
+                          fill
+                          className="object-cover"
+                        />
+                        <span className="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-slate-900/80 text-white text-[10px] font-bold">
+                          {idx === 0 ? '#1 Cover' : `#${idx + 1}`}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => handleRemoveImage(idx)}
+                          aria-label={`Delete image ${idx + 1}`}
+                          title={`Delete image #${idx + 1}`}
+                          className="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-red-600 hover:bg-red-700 text-white flex items-center justify-center shadow-sm cursor-pointer transition-colors"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                        {idx > 0 && (
+                          <button
+                            type="button"
+                            onClick={() => handleSetCoverImage(idx)}
+                            title="Set as main cover image"
+                            className="absolute bottom-1.5 left-1.5 px-2 py-0.5 rounded bg-white/90 hover:bg-white text-slate-800 text-[10px] font-bold inline-flex items-center gap-1 shadow-xs cursor-pointer"
+                          >
+                            <Star className="w-2.5 h-2.5 text-[#0052CC]" />
+                            <span>Set Cover</span>
+                          </button>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="p-4 rounded-xl border border-dashed border-slate-300 bg-slate-50 text-center text-xs text-slate-500">
+                    No product images uploaded yet. Click <strong>Upload Image(s)</strong> above to add one or multiple photos.
+                  </div>
+                )}
+
+                <div className="flex items-center gap-2">
+                  <input
+                    type="text"
+                    value={customImageUrl}
+                    onChange={(e) => setCustomImageUrl(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') {
+                        e.preventDefault();
+                        handleAddImageUrl();
+                      }
+                    }}
+                    placeholder="Optional: paste an image URL and click Add"
+                    className="flex-1 px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs focus:outline-none focus:border-blue-600 text-slate-900 font-mono"
+                  />
+                  <button
+                    type="button"
+                    onClick={handleAddImageUrl}
+                    disabled={!customImageUrl.trim()}
+                    className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 disabled:opacity-50 text-slate-800 text-xs font-bold rounded-lg cursor-pointer transition-colors shrink-0"
+                  >
+                    Add URL
+                  </button>
                 </div>
               </div>
 
@@ -623,7 +751,7 @@ export default function AdminProductsPage() {
                     type="text"
                     value={formData.priceEstimate}
                     onChange={(e) => setFormData({ ...formData, priceEstimate: e.target.value })}
-                    placeholder="e.g. ₹ 65 / kg"
+                    placeholder="e.g. On Request"
                     className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-blue-600 text-slate-900"
                   />
                 </div>
@@ -643,19 +771,19 @@ export default function AdminProductsPage() {
                       type="text"
                       value={formData.specMaterial}
                       onChange={(e) => setFormData({ ...formData, specMaterial: e.target.value })}
-                      placeholder="Mild Steel / Stainless"
+                      placeholder="Enter material"
                       className="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs"
                     />
                   </div>
                   <div>
                     <label className="block text-[11px] font-semibold text-slate-600 mb-1">
-                      Size Range
+                      Dimensions / Size
                     </label>
                     <input
                       type="text"
                       value={formData.specSize}
                       onChange={(e) => setFormData({ ...formData, specSize: e.target.value })}
-                      placeholder={'1/2" - 12"'}
+                      placeholder="Enter size / dimensions"
                       className="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs"
                     />
                   </div>
@@ -667,7 +795,7 @@ export default function AdminProductsPage() {
                       type="text"
                       value={formData.specStandards}
                       onChange={(e) => setFormData({ ...formData, specStandards: e.target.value })}
-                      placeholder="IS / ASTM"
+                      placeholder="Enter standards"
                       className="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs"
                     />
                   </div>
@@ -684,11 +812,11 @@ export default function AdminProductsPage() {
                 </button>
                 <button
                   type="submit"
-                  disabled={submitting}
-                  className="px-6 py-2 bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold rounded-lg shadow-xs transition-colors flex items-center space-x-1.5"
+                  disabled={submitting || uploadingImage}
+                  className="px-6 py-2 bg-[#0066FF] hover:bg-[#0052CC] disabled:opacity-60 text-white text-xs font-bold rounded-lg shadow-xs transition-colors flex items-center space-x-1.5"
                 >
                   {submitting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
-                  <span>{editingId ? 'Update Product' : 'Save to MongoDB'}</span>
+                  <span>{editingId ? 'Update Product' : 'Save Product'}</span>
                 </button>
               </div>
             </form>

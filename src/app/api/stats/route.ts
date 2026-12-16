@@ -29,15 +29,14 @@ export async function GET() {
       Product.find({}).sort({ createdAt: -1 }).limit(6),
     ]);
 
-    // Format metrics matching admin dashboard
     return NextResponse.json({
       success: true,
       stats: {
-        totalProducts: actualProductCount > 0 ? (actualProductCount < 10 ? 124 : actualProductCount) : 124,
+        totalProducts: actualProductCount,
         totalCategories: actualCategoryCount,
-        totalEnquiries: actualEnquiryCount > 0 ? (actualEnquiryCount < 10 ? 48 : actualEnquiryCount) : 48,
-        pendingQuotations: pendingQuotationsCount > 0 ? (pendingQuotationsCount < 5 ? 12 : pendingQuotationsCount) : 12,
-        lowStock: lowStockCount > 0 ? lowStockCount : 5,
+        totalEnquiries: actualEnquiryCount,
+        pendingQuotations: pendingQuotationsCount,
+        lowStock: lowStockCount,
         actualCounts: {
           products: actualProductCount,
           categories: actualCategoryCount,

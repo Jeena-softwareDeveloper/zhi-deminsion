@@ -19,31 +19,33 @@ import {
   Search,
 } from 'lucide-react';
 import { ZhiLogo } from '@/components/ZhiLogo';
-import { initialQuotations } from '@/lib/data/initialData';
+import { BRAND_INFO } from '@/lib/brand';
 import { useAdminHeader } from '@/context/AdminHeaderContext';
 import { DataTable, Column } from '@/components/admin/DataTable';
 
 function AdminQuotationsContent() {
   const searchParams = useSearchParams();
+  const preEnquiryId = searchParams.get('enquiryId') || '';
   const preCustomer = searchParams.get('customerName') || '';
   const prePhone = searchParams.get('phone') || '';
+  const preEmail = searchParams.get('email') || '';
   const preItem = searchParams.get('item') || searchParams.get('product') || '';
 
-  const [quotations, setQuotations] = useState<any[]>(initialQuotations);
-  const [loading, setLoading] = useState(false);
+  const [quotations, setQuotations] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
   const [isCreating, setIsCreating] = useState(Boolean(preCustomer));
   const [search, setSearch] = useState('');
 
   // Form State
   const [customerName, setCustomerName] = useState(preCustomer);
   const [phone, setPhone] = useState(prePhone);
-  const [email, setEmail] = useState('');
+  const [email, setEmail] = useState(preEmail);
   const [items, setItems] = useState([
     {
-      description: preItem || 'Steel Pipes 4" Mild Steel IS Standard',
-      quantity: 100,
-      unitRate: 450,
-      total: 45000,
+      description: preItem,
+      quantity: 1,
+      unitRate: 0,
+      total: 0,
     },
   ]);
   const [previewQuote, setPreviewQuote] = useState<any>(null);
@@ -126,7 +128,7 @@ function AdminQuotationsContent() {
   const addItem = () => {
     setItems([
       ...items,
-      { description: 'Item Description', quantity: 1, unitRate: 1000, total: 1000 },
+      { description: '', quantity: 1, unitRate: 0, total: 0 },
     ]);
   };
 
@@ -142,6 +144,7 @@ function AdminQuotationsContent() {
   const handleCreateQuotation = async (e: React.FormEvent) => {
     e.preventDefault();
     const payload = {
+      ...(preEnquiryId ? { enquiryId: preEnquiryId } : {}),
       customerName,
       phone,
       email,
@@ -489,16 +492,18 @@ function AdminQuotationsContent() {
               <div>
                 <ZhiLogo variant="light" />
                 <p className="text-xs text-slate-500 mt-2">
-                  76, Sathy-Athani Main Road, Vaniputhur 638506
+                  {BRAND_INFO.location}
                 </p>
-                <p className="text-xs text-slate-500">sales@zhidimension.com | +91 93443 35271 | +91 63799 23363</p>
+                <p className="text-xs text-slate-500">
+                  {BRAND_INFO.email} | {BRAND_INFO.phoneDisplay} | {BRAND_INFO.secondaryPhoneDisplay}
+                </p>
               </div>
               <div className="text-right">
                 <span className="text-xs font-mono font-bold bg-blue-100 text-blue-800 px-2 py-1 rounded">
                   {previewQuote.quoteNumber}
                 </span>
                 <p className="text-xs text-slate-500 mt-2">
-                  Date: {new Date().toISOString().split('T')[0]}
+                  Date: {(previewQuote.createdAt ? new Date(previewQuote.createdAt) : new Date()).toISOString().split('T')[0]}
                 </p>
                 <p className="text-xs text-emerald-700 font-bold">
                   Status: {previewQuote.status || 'Official'}

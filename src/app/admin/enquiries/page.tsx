@@ -17,15 +17,14 @@ import {
   Calendar,
   Clock,
 } from 'lucide-react';
-import { initialEnquiries } from '@/lib/data/initialData';
 import { useAdminHeader } from '@/context/AdminHeaderContext';
 import { DataTable, Column } from '@/components/admin/DataTable';
 
 export default function AdminEnquiriesPage() {
-  const [enquiries, setEnquiries] = useState<any[]>(initialEnquiries);
+  const [enquiries, setEnquiries] = useState<any[]>([]);
   const [statusFilter, setStatusFilter] = useState('All');
   const [search, setSearch] = useState('');
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [selected, setSelected] = useState<any>(null);
 
   const { setTitle, setControls, setActions } = useAdminHeader();
