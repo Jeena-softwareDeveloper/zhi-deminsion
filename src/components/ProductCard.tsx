@@ -37,7 +37,7 @@ export function ProductCard({ product }: ProductCardProps) {
   return (
     <div className="bg-white rounded-2xl overflow-hidden border border-slate-200 hover:border-[#0052CC]/40 hover:shadow-lg transition-all flex flex-col">
       {/* Actual Product Photograph */}
-      <Link href={`/products/${product.slug}`} className="relative h-56 w-full bg-slate-100 overflow-hidden block">
+      <Link href={`/products/${product.slug}`} className="relative h-64 sm:h-72 w-full bg-[#F8FAFC] overflow-hidden block border-b border-slate-100">
         {imageSrc && !imgError ? (
           <Image
             src={imageSrc}
@@ -45,7 +45,7 @@ export function ProductCard({ product }: ProductCardProps) {
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             onError={() => setImgError(true)}
-            className="object-cover"
+            className="object-contain p-2"
           />
         ) : (
           <div className="w-full h-full flex flex-col items-center justify-center text-slate-400 gap-2">

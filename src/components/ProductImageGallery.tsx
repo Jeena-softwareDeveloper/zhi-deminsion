@@ -23,7 +23,7 @@ export function ProductImageGallery({ name, images }: ProductImageGalleryProps) 
 
   return (
     <div className="lg:col-span-6 space-y-3 sm:space-y-4">
-      <div className="relative h-72 sm:h-[400px] lg:h-[480px] w-full rounded-2xl overflow-hidden bg-[#F8FAFC] border border-slate-200 shadow-xs">
+      <div className="relative h-80 sm:h-[420px] lg:h-[500px] w-full rounded-2xl overflow-hidden bg-[#F8FAFC] border border-slate-200 shadow-xs">
         {selectedImage && !imgError ? (
           <Image
             src={selectedImage}
@@ -32,7 +32,7 @@ export function ProductImageGallery({ name, images }: ProductImageGalleryProps) 
             priority
             sizes="(max-width: 1024px) 100vw, 50vw"
             onError={() => setImgError(true)}
-            className="object-cover"
+            className="object-contain p-2 sm:p-3"
           />
         ) : (
           <div className="w-full h-full flex flex-col items-center justify-center text-slate-400 gap-2">
@@ -49,7 +49,7 @@ export function ProductImageGallery({ name, images }: ProductImageGalleryProps) 
               key={idx}
               type="button"
               onClick={() => setSelectedImage(img)}
-              className={`relative w-20 h-16 rounded-xl overflow-hidden border-2 transition-all shrink-0 cursor-pointer ${
+              className={`relative w-20 h-20 rounded-xl overflow-hidden border-2 bg-[#F8FAFC] transition-all shrink-0 cursor-pointer ${
                 selectedImage === img
                   ? 'border-[#0052CC]'
                   : 'border-slate-200 opacity-75 hover:opacity-100'
@@ -60,7 +60,7 @@ export function ProductImageGallery({ name, images }: ProductImageGalleryProps) 
                 alt={`${name} view ${idx + 1}`}
                 fill
                 sizes="80px"
-                className="object-cover"
+                className="object-contain p-0.5"
               />
             </button>
           ))}
