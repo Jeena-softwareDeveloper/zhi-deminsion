@@ -169,7 +169,20 @@ export function HomeClient({ initialCategories, initialProducts }: HomeClientPro
         <div className="hidden md:block absolute inset-0 -z-10 backdrop-blur-md [mask-image:linear-gradient(to_right,black_26%,transparent_52%)]" />
         <div className="hidden md:block absolute inset-0 -z-10 bg-gradient-to-r from-white/88 via-white/55 to-white/0" />
 
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-10 pb-6 md:pt-20 md:pb-28 lg:pt-28 lg:pb-36 md:min-h-[560px] lg:min-h-[640px] xl:min-h-[680px] flex flex-col justify-center">
+        {/* Mobile Full Uncropped Product Showcase Image (Top) */}
+        <div className="md:hidden relative w-full aspect-[2/1]">
+          <Image
+            src="/images/Blue Agricultural Machine in Sunny Fields.png"
+            alt="ZHI DIMENSION agricultural machine, stainless workbench and heavy-duty shelving rack"
+            fill
+            priority
+            sizes="100vw"
+            className="object-contain object-top"
+          />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#EAF3FF] to-transparent" />
+        </div>
+
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-5 pb-10 md:pt-20 md:pb-28 lg:pt-28 lg:pb-36 md:min-h-[560px] lg:min-h-[640px] xl:min-h-[680px] flex flex-col justify-center">
           <div className="max-w-2xl space-y-5 sm:space-y-6">
             <h1
               className="animate-heroRise text-[38px] sm:text-[56px] lg:text-[68px] font-extrabold tracking-tight leading-[1.02] text-[#0B1320]"
@@ -239,19 +252,6 @@ export function HomeClient({ initialCategories, initialProducts }: HomeClientPro
               </div>
             </div>
           </div>
-        </div>
-
-        {/* Mobile Full Uncropped Product Showcase Image (2:1 natural aspect ratio) */}
-        <div className="md:hidden relative w-full aspect-[2/1] mt-2">
-          <Image
-            src="/images/Blue Agricultural Machine in Sunny Fields.png"
-            alt="ZHI DIMENSION agricultural machine, stainless workbench and heavy-duty shelving rack"
-            fill
-            priority
-            sizes="100vw"
-            className="object-contain object-bottom"
-          />
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-8 bg-gradient-to-b from-white to-transparent" />
         </div>
 
         <a
@@ -405,12 +405,14 @@ export function HomeClient({ initialCategories, initialProducts }: HomeClientPro
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
               {FEATURES.map(({ Icon, title, text }, i) => (
                 <Reveal key={title} delay={i * 80}>
-                  <div className="group h-full rounded-2xl border border-slate-200 p-5 hover:border-blue-200 hover:shadow-lg hover:-translate-y-0.5 transition-all">
-                    <span className="w-10 h-10 rounded-xl bg-[#EFF6FF] text-[#0052CC] flex items-center justify-center group-hover:bg-[#0052CC] group-hover:text-white transition-colors">
+                  <div className="group h-full rounded-2xl border border-slate-200 p-4 sm:p-5 hover:border-blue-200 hover:shadow-lg hover:-translate-y-0.5 transition-all flex items-start gap-3.5">
+                    <span className="w-10 h-10 rounded-xl bg-[#EFF6FF] text-[#0052CC] flex items-center justify-center shrink-0 group-hover:bg-[#0052CC] group-hover:text-white transition-colors">
                       <Icon className="w-5 h-5" />
                     </span>
-                    <h3 className="text-base font-bold text-[#0B1320] mt-3.5">{title}</h3>
-                    <p className="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">{text}</p>
+                    <div className="min-w-0">
+                      <h3 className="text-base font-bold text-[#0B1320] leading-snug">{title}</h3>
+                      <p className="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">{text}</p>
+                    </div>
                   </div>
                 </Reveal>
               ))}
