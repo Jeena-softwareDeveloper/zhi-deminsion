@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     absolute: 'About ZHI DIMENSION | Independent Product Manufacturing & Direct Supply in India',
   },
   description:
-    'Learn about ZHI DIMENSION, an independent product manufacturing brand at 76, Sathy-Athani Main Road, Vaniputhur 638506, Tamil Nadu. We design and manufacture practical products for agriculture, home & residential, and industrial applications.',
+    'Learn about ZHI DIMENSION, an independent product manufacturing brand at 18/1, Vaniputhur, Tamil Nadu 638506. We design and manufacture practical products for agriculture, home & residential, and industrial applications.',
   keywords: [
     'ZHI DIMENSION',
     'about ZHI DIMENSION',
@@ -130,7 +130,7 @@ const ABOUT_FAQS = [
   },
   {
     q: 'Where is ZHI DIMENSION located?',
-    a: 'ZHI DIMENSION operates from 76, Sathy-Athani Main Road, Vaniputhur 638506, Tamil Nadu, supporting direct product enquiries and commercial buyers across the region and nationwide.',
+    a: 'ZHI DIMENSION operates from 18/1, Vaniputhur, Tamil Nadu 638506, supporting direct product enquiries and commercial buyers across the region and nationwide.',
   },
 ];
 

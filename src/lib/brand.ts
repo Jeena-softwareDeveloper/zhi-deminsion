@@ -9,9 +9,9 @@ export const BRAND_INFO = {
   secondaryPhoneDisplay: '+91 63799 23363',
   email: 'sales@zhidimension.com',
   hours: 'Mon - Sat: 9:00 AM - 6:00 PM',
-  addressLine1: '76, Sathy-Athani Main Road',
-  addressLine2: 'Vaniputhur 638506',
-  location: '76, Sathy-Athani Main Road, Vaniputhur 638506',
+  addressLine1: '18/1',
+  addressLine2: 'Vaniputhur, Tamil Nadu 638506',
+  location: '18/1, Vaniputhur, Tamil Nadu 638506',
 } as const;
 
 export const APPROVED_CATEGORIES = [

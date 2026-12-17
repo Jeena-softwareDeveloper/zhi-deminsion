@@ -6,7 +6,6 @@ import Image from 'next/image';
 import {
   ArrowRight,
   ShieldCheck,
-  CheckCircle2,
   Truck,
   Package,
   PhoneCall,
@@ -19,7 +18,6 @@ import {
   Wrench,
   BadgeIndianRupee,
   ChevronDown,
-  Sparkles,
 } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 import { ProductCard, ProductCardData } from '@/components/ProductCard';
@@ -112,16 +110,6 @@ const FACTORY_PHOTOS = [
   },
 ];
 
-const MARQUEE_ITEMS = [
-  'Agriculture',
-  'Home & Residential',
-  'Industrial',
-  'Commercial Kitchen',
-  'Material Handling',
-  'Direct Manufacturer',
-  'Pan India Supply',
-];
-
 interface HomeClientProps {
   initialCategories: PublicCategory[];
   initialProducts: PublicProduct[];
@@ -167,20 +155,21 @@ export function HomeClient({ initialCategories, initialProducts }: HomeClientPro
   return (
     <div className="flex flex-col bg-white text-slate-900">
       {/* 1. HERO */}
-      <section className="relative isolate overflow-hidden bg-[#EAF3FF]">
+      <section className="relative isolate overflow-hidden bg-gradient-to-b from-[#EAF3FF] via-[#F5F9FF] to-white md:bg-[#EAF3FF]">
+        {/* Desktop / Tablet Full-Bleed Background */}
         <Image
           src="/images/Blue Agricultural Machine in Sunny Fields.png"
           alt="ZHI DIMENSION agricultural machine, stainless workbench and heavy-duty shelving rack"
           fill
           priority
           sizes="100vw"
-          className="object-cover object-[70%_80%] -z-20"
+          className="hidden md:block object-cover object-[78%_bottom] lg:object-[72%_85%] -z-20"
         />
-        {/* Light frosted blur behind the text, fading out towards the products */}
-        <div className="absolute inset-0 -z-10 backdrop-blur-md [mask-image:linear-gradient(to_bottom,black_55%,transparent_85%)] sm:[mask-image:linear-gradient(to_right,black_30%,transparent_58%)]" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-white/85 via-white/65 to-white/0 sm:bg-gradient-to-r sm:from-white/85 sm:via-white/55 sm:to-white/0" />
+        {/* Light frosted blur behind the text on tablet/desktop, fading out towards the products */}
+        <div className="hidden md:block absolute inset-0 -z-10 backdrop-blur-md [mask-image:linear-gradient(to_right,black_26%,transparent_52%)]" />
+        <div className="hidden md:block absolute inset-0 -z-10 bg-gradient-to-r from-white/88 via-white/55 to-white/0" />
 
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-14 pb-24 sm:pt-20 sm:pb-28 lg:pt-28 lg:pb-36 min-h-[560px] sm:min-h-[620px] lg:min-h-[680px] flex flex-col justify-center">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-10 pb-6 md:pt-20 md:pb-28 lg:pt-28 lg:pb-36 md:min-h-[560px] lg:min-h-[640px] xl:min-h-[680px] flex flex-col justify-center">
           <div className="max-w-2xl space-y-5 sm:space-y-6">
             <h1
               className="animate-heroRise text-[38px] sm:text-[56px] lg:text-[68px] font-extrabold tracking-tight leading-[1.02] text-[#0B1320]"
@@ -220,18 +209,6 @@ export function HomeClient({ initialCategories, initialProducts }: HomeClientPro
                 Enquire on WhatsApp
               </a>
             </div>
-
-            <ul
-              className="animate-heroRise flex flex-wrap gap-x-6 gap-y-2 pt-2 text-sm font-semibold text-slate-700"
-              style={{ animationDelay: '320ms' }}
-            >
-              {['Quality Manufacturing', 'Pan India Supply', 'Direct Pricing'].map((item) => (
-                <li key={item} className="inline-flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#16A34A]" />
-                  {item}
-                </li>
-              ))}
-            </ul>
           </div>
 
           {/* Floating glass info cards */}
@@ -264,34 +241,35 @@ export function HomeClient({ initialCategories, initialProducts }: HomeClientPro
           </div>
         </div>
 
+        {/* Mobile Full Uncropped Product Showcase Image (2:1 natural aspect ratio) */}
+        <div className="md:hidden relative w-full aspect-[2/1] mt-2">
+          <Image
+            src="/images/Blue Agricultural Machine in Sunny Fields.png"
+            alt="ZHI DIMENSION agricultural machine, stainless workbench and heavy-duty shelving rack"
+            fill
+            priority
+            sizes="100vw"
+            className="object-contain object-bottom"
+          />
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-8 bg-gradient-to-b from-white to-transparent" />
+        </div>
+
         <a
           href="#categories"
           aria-label="Scroll to categories"
-          className="hidden sm:flex absolute bottom-6 left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-white/70 border border-white text-[#0B1E46] hover:bg-white backdrop-blur-md shadow-sm items-center justify-center transition-colors"
+          className="hidden md:flex absolute bottom-6 left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-white/70 border border-white text-[#0B1E46] hover:bg-white backdrop-blur-md shadow-sm items-center justify-center transition-colors"
         >
           <ChevronDown className="w-5 h-5 animate-rocket-down" />
         </a>
       </section>
 
-      {/* 2. MARQUEE TICKER */}
-      <div className="bg-white border-y border-slate-200 text-[#0B1E46] py-3.5 overflow-hidden select-none" aria-hidden="true">
-        <div className="flex w-max animate-marquee">
-          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, i) => (
-            <span key={i} className="flex items-center gap-6 px-6 text-sm font-bold tracking-wide uppercase whitespace-nowrap">
-              {item}
-              <Sparkles className="w-4 h-4 text-[#0052CC]" />
-            </span>
-          ))}
-        </div>
-      </div>
-
-      {/* 3. STATS */}
-      <section className="relative bg-white border-b border-slate-200/80">
+      {/* 2. STATS */}
+      <section className="relative bg-white border-y border-slate-200/80">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10 py-10 sm:py-14">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {[
-              { Icon: Package, value: products.length, suffix: '+', label: 'Products Manufactured' },
-              { Icon: Building2, value: categories.length, suffix: '', label: 'Product Categories' },
+              { Icon: Award, value: 0, suffix: '', text: 'Quality', label: 'Quality Manufacturing' },
+              { Icon: BadgeIndianRupee, value: 0, suffix: '', text: 'Direct', label: 'Direct Factory Pricing' },
               { Icon: Factory, value: 100, suffix: '%', label: 'Direct from Factory' },
               { Icon: Truck, value: 0, suffix: '', text: 'Pan India', label: 'Direct Supply' },
             ].map(({ Icon, value, suffix, label, text }, i) => (
