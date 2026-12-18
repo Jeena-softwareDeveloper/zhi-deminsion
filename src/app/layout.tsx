@@ -38,8 +38,16 @@ export const metadata: Metadata = {
   },
   description: DEFAULT_DESCRIPTION,
   icons: {
-    icon: '/images/logo.png',
-    apple: '/images/logo.png',
+    icon: [
+      { url: '/favicon.ico', sizes: '48x48', type: 'image/x-icon' },
+      { url: '/icon-48.png', sizes: '48x48', type: 'image/png' },
+      { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/icon-512.png', sizes: '512x512', type: 'image/png' },
+    ],
+    shortcut: '/favicon.ico',
+    apple: [
+      { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
+    ],
   },
   keywords: [
     'ZHI DIMENSION',
@@ -103,9 +111,6 @@ export default function RootLayout({
       lang="en"
       className={`${notoSerif.variable} ${jetbrainsMono.variable}`}
     >
-      <head>
-        <link rel="icon" href="/images/logo.png" />
-      </head>
       <body
         className={`${notoSerif.className} font-sans text-slate-900 bg-white selection:bg-[#0052CC] selection:text-white`}
       >

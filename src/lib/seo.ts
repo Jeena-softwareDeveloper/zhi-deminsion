@@ -72,7 +72,7 @@ export function buildOrganizationJsonLd() {
     '@id': `${SITE_URL}/#organization`,
     name: BRAND_INFO.name,
     url: SITE_URL,
-    logo: absoluteUrl('/images/logo.png'),
+    logo: absoluteUrl('/icon-512.png'),
     image: absoluteUrl(DEFAULT_OG_IMAGE),
     description:
       'ZHI DIMENSION is an independent product manufacturing brand developing practical, durable products for agriculture, home & residential, commercial kitchens, material handling, and industrial applications.',
